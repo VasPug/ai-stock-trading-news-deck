@@ -1,32 +1,44 @@
 # AI News Desk
 
-A private Apollo-1 Beta take-home that turns technology news into an auditable **fictional** portfolio decision. Apollo interprets the article and applies declared rules; a Python service records the decision and safely reserves $100 when eligible. There is no brokerage connection or real fill.
+An Apollo-1 Beta take-home that turns technology news into a fictional portfolio decision, with a $100 reservation when eligible. No brokerage connection or real fill.
 
-**Review path:** [architecture](docs/design.md) → [results](docs/results.md) → [how to run it](docs/runbook.md) → [raw evidence](evidence/README.md). [Private Apollo draft v0.3](https://apollo.aui.io/?org=6b0f45706184ce2cb7d232f9&account=6b0f45706184ce2cb7d232fb&agent=6b10af3ac3660743a44c30a5&version=6b10af3ac3660743a44c30a6%40v0.3) requires organization access.
+## Did it make money?
 
-## What it does
+**No real money was made.** The three retained historical decisions placed **zero orders**: $0 trading P&L, with a small Apollo call cost.
 
-1. A worker saves a BBC technology RSS excerpt and delivers its event ID to Apollo.
-2. Apollo identifies a watched company or marks it unresolved/outside, classifies the development, and quotes exact supporting text. Declared rules choose an order, no trade, dependency block, or review.
-3. The service checks the order rules again inside a SQLite transaction. It stores a receipt; retries return the same result.
+Two separate offline replays assume historical execution:
 
-A simulated purchase needs trusted news no more than 24 hours old, a favorable supported interpretation, 20 completed closes with SMA5 > SMA20, a quote no more than 15 minutes old, at least $100 available, and post-order ticker exposure at most 10%. Missing or future timestamps fail. See the [declarations](ai-news-desk/bundle/src), [worker](desk/worker.py), and [ledger](desk/ledger.py).
+- **Three-event replay:** one hypothetical $100 trade made **$8.07** after assumed costs over five sessions. Original receipts still say no trade. [Details](docs/profitability-results.md).
+- **16-event experiment:** the active baseline made **$21.78** on nine earlier events, then **lost $24.86** on seven later events: a **$3.09 combined loss** before Apollo costs. [Details](docs/quant-experiment-results.md).
 
-## What the evidence says
+These are selected retrospective samples, not evidence of a profitable strategy.
 
-| Check | Result |
-|---|---|
-| Final scripted Apollo regression | 24/24 passed |
-| Changing-evidence demonstration | Two linked-attempt runs passed all six state assertions |
-| Historical receipts | Three no-trade decisions; $0 actual trading P&L |
-| Expanded hypothetical strategy replay | Baseline +$21.78 on earlier events, −$24.86 on later validation |
+## Current rules
 
-The [results scorecard](docs/results.md) links every claim to full reports and retained failures. The positive three-event replay is hypothetical; the later loss does not support an investment-edge claim.
+Apollo may request a simulated order only when **all** checks pass:
 
-## Run and status
+1. The company is NVDA, MSFT, GOOGL, AMZN, META, AMD, or AAPL; the source is BBC technology RSS (or synthetic wire in tests), and the article is no more than 24 hours old.
+2. The development is clearly favorable and supported by an exact article passage.
+3. At least 20 completed daily closes exist, with the five-day average above the 20-day average (**SMA5 > SMA20**).
+4. A valid quote is no more than 15 minutes old; at least $100 is available; the order leaves ticker exposure at or below 10% of marked portfolio value.
 
-`make check` runs local tests, lint, formatting, and offline report checks. See the [runbook](docs/runbook.md) for setup and the [submission guide](docs/submission-guide.md) for reviewer commands.
+Missing or future timestamps fail. Unclear evidence goes to review; other failures produce no trade or a dependency block. The service rechecks rules in SQLite and makes retries idempotent. [Architecture](docs/design.md) · [Apollo declarations](ai-news-desk/bundle/src) · [Ledger](desk/ledger.py).
 
-The private draft and CLI delivery were demonstrated. Stable hosting, reviewer organization access, and live Events API verification remain open. Live market quotes are unavailable, so live articles cannot qualify for a simulated purchase. Generic conversational requests and same-thread recovery have documented failures.
+## Experiments tried
 
-AI assistance: Codex helped create and review code, declarations, fixtures, and docs; Apollo assisted design and evaluation. Raw evidence is retained.
+**Hypothetical net P&L** on the same 16 Apollo interpretations: $100 trades, five-session exits, assumed trading costs. Only baseline is active.
+
+| Rule | Earlier 9 events | Later 7 events | Decision |
+|---|---:|---:|---|
+| Baseline: favorable evidence + SMA trend | **+$21.78** | **−$24.86** | Retained |
+| Baseline + RSI14 between 50 and 70 | +$21.29 | −$24.86 | Rejected |
+| Baseline + Bollinger20 guard | +$21.78 | −$25.80 | Rejected |
+| Baseline + event-specific confirmation | +$21.78 | −$25.80 | Rejected |
+
+The baseline stayed because no candidate improved it. **None made money in validation.** [Full protocol, per-event results, and sensitivity checks](docs/quant-experiment-results.md).
+
+## Where it stands
+
+Scripted rule regression: **24/24 passed**. Live RSS delivery through the CLI produced receipts, but no live market quotes or history are available, so live purchases remain blocked. Generic requests and same-thread recovery failed; stable hosting and live Events API delivery remain unverified. [Results scorecard](docs/results.md) · [Runbook](docs/runbook.md) · [Raw evidence](evidence/README.md).
+
+[Private Apollo draft v0.3](https://apollo.aui.io/?org=6b0f45706184ce2cb7d232f9&account=6b0f45706184ce2cb7d232fb&agent=6b10af3ac3660743a44c30a5&version=6b10af3ac3660743a44c30a6%40v0.3) requires organization access. AI assistance: Codex helped create and review code, declarations, fixtures, and docs; Apollo assisted design and evaluation. Raw evidence is retained.

@@ -1,67 +1,32 @@
 # AI News Desk
 
-A private Apollo-1 Beta take-home: interpret technology news, apply explicit rules, and record an auditable fictional decision. Apollo controls interpretation and policy; a small Python service guarantees atomic $100 reservations. No brokerage connection or actual fills. A separate historical backtest measures hypothetical profit and loss.
+A private Apollo-1 Beta take-home that turns technology news into an auditable **fictional** portfolio decision. Apollo interprets the article and applies declared rules; a Python service records the decision and safely reserves $100 when eligible. There is no brokerage connection or real fill.
 
-**Start here:** [design](docs/design.md) · [results](docs/evaluation-results.md) · [strategy experiments](docs/quant-experiment-results.md) · [profitability](docs/profitability-results.md) · [changing-evidence demo](docs/adaptation-results.md) · [submission guide](docs/submission-guide.md).
+**Review path:** [architecture](docs/design.md) → [results](docs/results.md) → [how to run it](docs/runbook.md) → [raw evidence](evidence/README.md). [Private Apollo draft v0.3](https://apollo.aui.io/?org=6b0f45706184ce2cb7d232f9&account=6b0f45706184ce2cb7d232fb&agent=6b10af3ac3660743a44c30a5&version=6b10af3ac3660743a44c30a6%40v0.3) requires organization access.
 
-[Open the private Apollo draft (v0.3)](https://apollo.aui.io/?org=6b0f45706184ce2cb7d232f9&account=6b0f45706184ce2cb7d232fb&agent=6b10af3ac3660743a44c30a5&version=6b10af3ac3660743a44c30a6%40v0.3). Organization access is required.
+## What it does
 
-## Review in five minutes
+1. A worker saves a BBC technology RSS excerpt and delivers its event ID to Apollo.
+2. Apollo identifies a watched company or marks it unresolved/outside, classifies the development, and quotes exact supporting text. Declared rules choose an order, no trade, dependency block, or review.
+3. The service checks the order rules again inside a SQLite transaction. It stores a receipt; retries return the same result.
 
-1. Read [the short design note](docs/design.md).
-2. Follow one [changing-evidence transcript](docs/adaptation-results.md): stale quote blocks → a trusted fresh snapshot arrives → one $100 reservation → retries and overrides add nothing. Recovery uses a new processing attempt linked to the same event; same-thread resumption failed and is documented.
-3. Inspect [Apollo's declarations](ai-news-desk/bundle/src) and [the transactional ledger](desk/ledger.py).
-4. Run the local checks below. No accounts, credentials or network calls are needed for tests.
-5. Consult the [evidence index](evidence/README.md) for raw traces, receipts, costs and failures.
+A simulated purchase needs trusted news no more than 24 hours old, a favorable supported interpretation, 20 completed closes with SMA5 > SMA20, a quote no more than 15 minutes old, at least $100 available, and post-order ticker exposure at most 10%. Missing or future timestamps fail. See the [declarations](ai-news-desk/bundle/src), [worker](desk/worker.py), and [ledger](desk/ledger.py).
 
-## Run the checks
+## What the evidence says
 
-Python 3.9+; the service and tests use only the standard library. Development dependencies are pinned.
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r requirements-dev.txt
-make check
-```
-
-GitHub Actions runs the same checks. Apollo evaluations and live news polling are opt-in and never run in CI. [Service, worker and Apollo setup](docs/runbook.md).
-
-## Evidence and limits
-
-| Check | Recorded result | What it establishes |
-|---|---|---|
-| Final native Apollo regression | 24/24 passed | Three-turn conversations with code-graded writes and sandbox state |
-| Changing-evidence demonstration | Two independent runs passed all six assertions | Trusted evidence changes eligibility; one reservation; prior receipt retained |
-| Historical checks | 3/3 passed | Narrow issuer-excerpt interpretation and pre-event daily-price calculations |
-| Profitability, five-session replay | Conditional signal +$8.07 on $100; matched SPY −$2.16; buy all three events +$8.42 | One hypothetical selected trade after slippage/commissions; original agent receipts made no trades ($0 trading P&L) |
-| Expanded quant comparison | Baseline +$21.78 on earlier events, −$24.86 on later validation; all three challengers tied or worsened profit | 16 actual Apollo interpretations; RSI14, Bollinger20 and event-specific candidates rejected; active baseline retained |
-| Live RSS delivery | Six receipt-confirmed CLI deliveries in the captured sample | Live ingestion and real runtime/ledger integration |
-| Exploratory evaluation | Failures retained | Generic wording can request clarification; it is not the verified worker contract |
-| Local suite | See [latest output](evidence/local-tests.txt) and CI | Concurrency, freshness, payload checks, retry/recovery and trace handling |
-
-Synthetic scenarios test edge cases; historical summaries and prices are labeled separately. Live quotes/history are unavailable, so live articles cannot qualify for a purchase. [Profitability](docs/profitability-results.md) and [expanded experiments](docs/quant-experiment-results.md) use explicit hypothetical execution assumptions. The later validation loses money; these samples do not establish an investment edge. Run `make profitability` or `make experiments` offline; `make check` detects stale results. [Full evaluation specification](docs/evaluation-spec.md).
-
-## Rules
-
-Seven tickers: NVDA, MSFT, GOOGL, AMZN, META, AMD, AAPL. Purchases require trusted news ≤24 hours old, favorable interpretation supported by exact text, 20 completed closes with SMA5 > SMA20, a quote ≤15 minutes old, $100 available cash, and post-order ticker exposure ≤10% of marked portfolio value. Missing/future timestamps fail. The ledger rechecks constraints at commit and reserves each event/ticker once.
-
-RSI14, Bollinger20 and event-conditioned rules are implemented as research variants. They remain disabled in the active agent because the [comparison](docs/quant-experiment-results.md) did not improve on baseline; adding indicators is not itself an improvement.
-
-## Code map
-
-| Path | Responsibility |
+| Check | Result |
 |---|---|
-| [Apollo program](ai-news-desk/bundle/src) | Facts, model derivations, deterministic policies and three write capabilities |
-| [ledger.py](desk/ledger.py) | Snapshots, atomic reservations, revision-bound decisions and audit history |
-| [service.py](desk/service.py) | Authenticated HTTP adapter; isolated synthetic conversations |
-| [worker.py](desk/worker.py) | One RSS feed, durable outbox, CLI or Events API delivery |
-| [historical.py](desk/historical.py) | Provenance-backed historical excerpt/price replay |
-| [backtest.py](desk/backtest.py) | Separate hypothetical P&L, costs, baselines and daily equity curves |
-| [strategy.py](desk/strategy.py) / [experiments.py](desk/experiments.py) | RSI/Bollinger research candidates, event rules, frozen comparison and promotion checks |
-| [tests](tests) / [native scenarios](ai-news-desk/bundle/build/scenarios.yaml) | Local invariants/integration checks and Apollo conversation tests |
-| [scripts](scripts) | Reproduction, sandbox provisioning, evidence reports and packaging |
+| Final scripted Apollo regression | 24/24 passed |
+| Changing-evidence demonstration | Two linked-attempt runs passed all six state assertions |
+| Historical receipts | Three no-trade decisions; $0 actual trading P&L |
+| Expanded hypothetical strategy replay | Baseline +$21.78 on earlier events, −$24.86 on later validation |
 
-The private draft and local CLI demo are verified. Stable hosting, reviewer organization access and live Events API verification remain deployment tasks. Generic conversational autonomy and same-thread recovery are known limitations. [Review findings](docs/code-review.md) · [improvement log](docs/improvement-log.md) · [platform feedback](docs/platform-feedback.md) · [next week](docs/next-week.md).
+The [results scorecard](docs/results.md) links every claim to full reports and retained failures. The positive three-event replay is hypothetical; the later loss does not support an investment-edge claim.
 
-AI assistance: OpenAI Codex generated and reviewed code, declarations, fixtures and documentation. Apollo's advisor and native callers/judges assisted design and evaluation. Raw evidence is retained for independent review. No personal portfolio data was used.
+## Run and status
+
+`make check` runs local tests, lint, formatting, and offline report checks. See the [runbook](docs/runbook.md) for setup and the [submission guide](docs/submission-guide.md) for reviewer commands.
+
+The private draft and CLI delivery were demonstrated. Stable hosting, reviewer organization access, and live Events API verification remain open. Live market quotes are unavailable, so live articles cannot qualify for a simulated purchase. Generic conversational requests and same-thread recovery have documented failures.
+
+AI assistance: Codex helped create and review code, declarations, fixtures, and docs; Apollo assisted design and evaluation. Raw evidence is retained.

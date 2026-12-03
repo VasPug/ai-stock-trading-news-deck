@@ -1,34 +1,18 @@
-# Submission guide
+# Reviewer guide
 
-Start with README.md and the [two-page design note](design.pdf) ([Markdown source](design.md)). The note includes the rules, confirmation behavior, real/mocked sources, database fields, seed coverage, scope cuts and AI-tool disclosure. The ZIP is a private review artifact, not a public deployment or submitted email.
+This is a private review artifact, not a public deployment. Start with the [README](../README.md), then follow this five-minute path:
 
-## What to inspect
+1. Read the [two-page design note](design.pdf) ([Markdown](design.md)); see the [architecture diagram](architecture.md) and [results scorecard](results.md).
+2. Inspect one [changing-evidence demo](adaptation-results.md): stale quote → blocked receipt → trusted refresh → one $100 reservation → retries add nothing.
+3. Check the [Apollo declarations](../ai-news-desk/bundle/src), [transactional ledger](../desk/ledger.py), and [raw evidence index](../evidence/README.md).
 
-| Evidence | Location | What it establishes |
-|---|---|---|
-| Evaluation scorecards | docs/evaluation-results.md and docs/adaptation-results.md | Passed, failed and unrun cases, version context and limits |
-| Raw Apollo traces and conversations | ai-news-desk/tmp/regressions/, ai-news-desk/tmp/evaluations/ | Actual inputs, interpretations, rules, actions and receipts |
-| Changing-evidence demo | evidence/adaptation-*/ | Original article, provider update, raw turn traces, linked threads, assertions and ledger state |
-| Local tests | tests/ and evidence/local-tests.txt | Atomic reservations, concurrency, freshness, provenance, HTTP and retries |
-| Historical replay | fixtures/historical/ and evidence/historical-results.json | Sourced short news excerpts and pre-event daily closes; no intraday or returns claim |
-| Profitability | docs/profitability-results.md, docs/profitability-method.md, evidence/profitability-results.json, fixtures/profitability/ | Conditional historical P&L, actual no-trade result, costs, baseline/sensitivity comparisons, trades, daily equity and hashes |
-| Quant experiments | docs/quant-experiment-results.md, docs/experiment-log.md, evidence/experiments/quant-v1/ | RSI/Bollinger/event-rule comparisons, chronological split, rejected candidates, real Apollo captures and platform notes |
-| Live worker | evidence/worker/, live-ledger.json and live-metrics.json | Actual live RSS delivery through CLI, persistent outcomes and reported usage |
-| Engineering iteration | docs/improvement-log.md | Failed attempts and fixes, including retained same-thread recovery failures |
-| Costs and latency | Raw trace usage/took_ms, evaluation spend/timing, metrics.json and runs.jsonl | Reported USD and separate runtime/client/evaluation latency; unavailable values remain unknown |
-| Platform feedback and next steps | docs/platform-feedback.md and docs/next-week.md | Reproduction details, known limitations, deferred integrations |
+| If you want to verify… | Open… |
+|---|---|
+| Final Apollo pass and retained exploratory failures | [Evaluation results](evaluation-results.md) and [native traces](../ai-news-desk/tmp/) |
+| Actual ledger writes and changing-evidence assertions | [Adaptation evidence](../evidence/adaptation-summary.json) |
+| Hypothetical returns, losing validation, and assumptions | [Profitability](profitability-results.md), [quant comparison](quant-experiment-results.md), and their linked raw data |
+| Local invariants and live CLI delivery | [Tests](../tests/), [test output](../evidence/local-tests.txt), and [worker evidence](../evidence/README.md) |
 
-## Reviewer commands
+Run `make check` for offline verification; see the [runbook](runbook.md) for service, Apollo, worker, and packaging commands.
 
-```sh
-python3 -m unittest discover -s tests -v
-python3 scripts/report_evidence.py
-python3 scripts/report_profitability.py --check  # offline, no account needed
-python3 scripts/report_experiments.py --check  # offline strategy comparison
-python3 scripts/demo_adaptation.py  # needs authenticated Apollo CLI and the desk service
-python3 scripts/package_submission.py
-```
-
-Use the exact worker message and test caller from README for the supported autonomous contract. The generic-request exploratory failures remain visible; they are not counted as successes. Initial market revision is supplied by the host as zero; only a trusted provider update can advance it. A new provider update is delivered as a new processing attempt linked to the same event and ledger. Do not describe this as successful resumption of a closed action in the same Apollo thread.
-
-The adapter and ledger use synthetic market data for the changing-evidence demonstration. Live quotes are unavailable. No real orders, fills or personal financial records are present. The temporary tunnel and local processes are not durable hosting. On December 3, the owner confirmed sharing Apollo access with Jessica's email; recipient-side access has not been independently tested. GitHub access is separate. No submission email has been sent by this agent.
+**Limits to keep in view:** No real orders, fills, personal portfolio data, or live market quotes. The profitable three-event replay is conditional and retrospective; the larger validation period loses money. Generic-request and same-thread recovery failures remain in the evidence. The supported worker sends an explicit outcome request and uses a new processing attempt after a trusted update. Stable hosting and live Events API verification remain open. The owner confirmed sharing Apollo access with Jessica on December 3; recipient-side access has not been independently tested. GitHub access is separate.

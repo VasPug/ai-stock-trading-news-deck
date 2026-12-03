@@ -1,12 +1,21 @@
-# Local operation and reproduction
+# Runbook
 
-## Tests
+Python 3.9+; runtime code uses the standard library. Work from the repository root unless a command says otherwise.
 
-Run `make check` in a virtual environment with `requirements-dev.txt` installed. Tests use temporary SQLite databases and loopback HTTP servers. They do not call Apollo, GitHub or live news providers.
+## Offline checks
 
-## Desk service
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements-dev.txt
+make check
+```
 
-Run from the repository root. Keep credentials and mutable state under ignored `.runtime/`. To generate a token only if one does not already exist:
+`make check` runs tests, Ruff, and reproducibility checks for the generated profit and experiment reports. It makes no Apollo or live news calls.
+
+## Local desk and Apollo
+
+Keep credentials and mutable files in ignored `.runtime/`. Generate a token once, then start the loopback service:
 
 ```sh
 mkdir -p .runtime
@@ -14,20 +23,15 @@ python3 -c 'import secrets,pathlib; p=pathlib.Path(".runtime/desk-token"); p.exi
 DESK_TOKEN="$(cat .runtime/desk-token)" DESK_FIXTURE_SESSIONS=.runtime/sessions python3 -m desk.service
 ```
 
-Synthetic cases are seeded lazily into an isolated database per conversation. Live/archive events use shared storage. The service binds loopback and requires bearer authentication even behind a tunnel. Expose only this API with HTTPS; configure `ai-news-desk/bundle/src/connections.yaml` to the host. The checked-in demonstration tunnel is temporary and may be unavailable on another machine.
-
-Inside `ai-news-desk`, authenticate with `apollo login` and store the same token with `apollo vault set DESK_TOKEN` via stdin. Never copy credentials into YAML. Tested platform: CLI 0.1.122, Beta engine 0.11.24.
+Point `ai-news-desk/bundle/src/connections.yaml` at an HTTPS endpoint for this service. Its checked-in temporary tunnel may be unavailable. In a separate shell at `ai-news-desk/`, run `apollo login`, put the same token in `apollo vault set DESK_TOKEN` via stdin, then run `apollo validate`. Tested platform: CLI 0.1.122, Beta engine 0.11.24.
 
 ```sh
-cd ai-news-desk
-apollo login
-apollo validate
 apollo chat 'Evaluate this news event. Submit a simulated order if eligible. Create a review case if interpretation is uncertain. Record a no-trade or blocked-dependency decision otherwise.' --local . --caller accepted --trace
 ```
 
-Test identities supply `event.id` and `event.market_revision=0`. Direct host calls must supply both. Only trusted provider updates advance the revision; conversational claims do not.
+Direct host calls must supply both `event.id` and `event.market_revision=0`. Only a trusted provider update may advance the revision.
 
-## Worker
+## Worker and evidence
 
 From the repository root:
 
@@ -36,24 +40,8 @@ python3 -m desk.worker --once --transport cli --limit 3
 python3 -m desk.worker --transport cli --limit 3
 ```
 
-The second command polls every 15 minutes; Ctrl-C stops it. Use one worker per outbox. CLI delivery runs the private draft using existing login and saves traces in `evidence/worker/`. A queue acknowledgement does not establish completion: a persistent decision receipt does. Three delivery attempts exhaust an item for operator inspection.
+Run one worker per outbox. Continuous mode polls every 15 minutes; stop with Ctrl-C. A queue acknowledgment is only delivery: completion requires a persisted ledger receipt. Three failed attempts exhaust an item for inspection. The Events API transport has local tests but has not been live verified; without `APOLLO_AGENT_API_KEY`, it ingests only.
 
-The Events API transport is implemented but not live-verified. It requires a tested live revision and `APOLLO_AGENT_API_KEY`. Without a key, `--transport events` explicitly runs ingestion only. Live market data stays unavailable and is never replaced with fixtures.
+To reproduce the changing-evidence demo, run `python3 scripts/demo_adaptation.py` with the authenticated service, tunnel, and Apollo login active. To rebuild evidence summaries, run `python3 scripts/report_adaptation.py` and `python3 scripts/report_evidence.py`. The demo uses synthetic market data. The trusted update adapter does not fetch live quotes automatically.
 
-## Evaluations
-
-```sh
-python3 scripts/demo_adaptation.py
-python3 scripts/report_adaptation.py
-python3 scripts/report_evidence.py
-```
-
-The demo needs the service/tunnel and Apollo login. It seeds a fresh event, captures every turn, appends a trusted synthetic market update, and asserts actual ledger effects. Failed runs remain alongside successful ones. The current adapter does not fetch new live market snapshots automatically.
-
-Native regression uses separate Apollo mockdb stand-ins. After `apollo mockdb provision`, `python3 scripts/provision_sandbox.py` seeds those stand-ins via the CLI and uses the CLI-managed mockdb runtime key for the vault. It never establishes multi-record transaction guarantees. Run `apollo evaluate` first if the platform requires exploratory evaluation for the current program, then `apollo regress`, check `--status`, and `--pull` the evidence. Details: [evaluation specification](evaluation-spec.md).
-
-The local operator method `Desk.void_simulation(event_id, ticker)` releases a fictional reservation while keeping a terminal tombstone. It is not exposed to Apollo or over HTTP. Never edit a committed receipt to make an evaluation pass.
-
-## Package
-
-`python3 scripts/package_submission.py` creates an allowlisted ZIP under ignored `artifacts/`. It excludes mutable databases, tokens, vendor scaffolding and `secrets.yaml`. [Submission guide](submission-guide.md) lists the evidence reviewers should inspect. Nothing is emailed automatically.
+`python3 scripts/package_submission.py` creates an allowlisted ZIP under ignored `artifacts/`. It excludes tokens, mutable databases, and vendor scaffolding. [Reviewer guide](submission-guide.md).

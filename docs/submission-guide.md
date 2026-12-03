@@ -12,6 +12,7 @@ Start with README.md and docs/design.md. The ZIP is a private review artifact, n
 | Local tests | tests/ and evidence/local-tests.txt | Atomic reservations, concurrency, freshness, provenance, HTTP and retries |
 | Historical replay | fixtures/historical/ and evidence/historical-results.json | Sourced short news excerpts and pre-event daily closes; no intraday or returns claim |
 | Profitability | docs/profitability-results.md, docs/profitability-method.md, evidence/profitability-results.json, fixtures/profitability/ | Conditional historical P&L, actual no-trade result, costs, baseline/sensitivity comparisons, trades, daily equity and hashes |
+| Quant experiments | docs/quant-experiment-results.md, docs/experiment-log.md, evidence/experiments/quant-v1/ | RSI/Bollinger/event-rule comparisons, chronological split, rejected candidates, real Apollo captures and platform notes |
 | Live worker | evidence/worker/, live-ledger.json and live-metrics.json | Actual live RSS delivery through CLI, persistent outcomes and reported usage |
 | Engineering iteration | docs/improvement-log.md | Failed attempts and fixes, including retained same-thread recovery failures |
 | Costs and latency | Raw trace usage/took_ms, evaluation spend/timing, metrics.json and runs.jsonl | Reported USD and separate runtime/client/evaluation latency; unavailable values remain unknown |
@@ -23,6 +24,7 @@ Start with README.md and docs/design.md. The ZIP is a private review artifact, n
 python3 -m unittest discover -s tests -v
 python3 scripts/report_evidence.py
 python3 scripts/report_profitability.py --check  # offline, no account needed
+python3 scripts/report_experiments.py --check  # offline strategy comparison
 python3 scripts/demo_adaptation.py  # needs authenticated Apollo CLI and the desk service
 python3 scripts/package_submission.py
 ```

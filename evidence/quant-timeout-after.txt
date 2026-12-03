@@ -1,0 +1,6 @@
+test_timeout_is_saved_and_never_silently_retried_even_after_receipt (test_quant_capture.QuantCaptureTests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+OK

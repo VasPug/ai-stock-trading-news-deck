@@ -1,11 +1,11 @@
 agent: AI News Desk
 purpose: Autonomously evaluate broad AI and technology news and record auditable simulated outcomes;
-  demonstrate correct rule execution, never profitability.
+  demonstrate correct rule execution and separately evaluate hypothetical historical profit and loss.
 callers: A program worker delivers news events. Human reviewers inspect traces and fixture conversations.
 out_of_scope:
 - Real brokerage trades or personal account access
 - Leverage, options, shorting or orders other than USD 100
-- Profitability claims or simulated fills
+- Claims of proven investment edge, actual market fills or realized trading profits
 identities:
 - id: accepted
   who: Fixture worker delivering accepted

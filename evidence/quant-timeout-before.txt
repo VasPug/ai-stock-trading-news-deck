@@ -1,0 +1,41 @@
+test_timeout_is_saved_and_never_silently_retried_even_after_receipt (test_quant_capture.QuantCaptureTests) ...
+======================================================================
+ERROR: test_timeout_is_saved_and_never_silently_retried_even_after_receipt (test_quant_capture.QuantCaptureTests) (committed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_quant_capture.py", line 35, in test_timeout_is_saved_and_never_silently_retried_even_after_receipt
+    capture.main()
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/scripts/capture_quant_interpretations.py", line 80, in main
+    proc = subprocess.run(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_quant_capture.py", line 31, in timeout
+    raise subprocess.TimeoutExpired("apollo",120,output=b"partial output",stderr=b"timed out")
+subprocess.TimeoutExpired: Command 'apollo' timed out after 120 seconds
+
+======================================================================
+ERROR: test_timeout_is_saved_and_never_silently_retried_even_after_receipt (test_quant_capture.QuantCaptureTests) (committed=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_quant_capture.py", line 35, in test_timeout_is_saved_and_never_silently_retried_even_after_receipt
+    capture.main()
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/scripts/capture_quant_interpretations.py", line 80, in main
+    proc = subprocess.run(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_quant_capture.py", line 31, in timeout
+    raise subprocess.TimeoutExpired("apollo",120,output=b"partial output",stderr=b"timed out")
+subprocess.TimeoutExpired: Command 'apollo' timed out after 120 seconds
+
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+FAILED (errors=2)

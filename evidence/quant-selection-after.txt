@@ -1,0 +1,12 @@
+test_archived_experiment_keeps_complete_cohort_and_actual_receipts_separate (test_experiments.SelectionTests) ... ok
+test_better_return_with_worse_drawdown_or_sparse_trades_cannot_promote (test_experiments.SelectionTests) ... ok
+test_boundary_improvement_is_not_rounded_into_promotion (test_experiments.SelectionTests) ... ok
+test_challenger_promotes_only_when_all_frozen_gates_pass (test_experiments.SelectionTests) ... ok
+test_changing_news_after_inference_invalidates_comparison (test_experiments.SelectionTests) ... ok
+test_training_tie_keeps_simpler_baseline (test_experiments.SelectionTests) ... ok
+test_validation_cannot_choose_a_different_challenger (test_experiments.SelectionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.164s
+
+OK

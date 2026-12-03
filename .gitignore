@@ -17,3 +17,4 @@ ai-news-desk/CLAUDE.md
 ai-news-desk/mockdb-guide.md
 # Retain committed samples; keep future background captures out of review commits.
 evidence/worker/*.json
+ai-news-desk/bundle/build/certification.yaml

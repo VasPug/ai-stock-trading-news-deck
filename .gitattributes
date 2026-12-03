@@ -3,3 +3,5 @@ evidence/** linguist-generated=true
 evidence/README.md linguist-generated=false
 ai-news-desk/tmp/** linguist-generated=true
 fixtures/historical/*-yahoo.json linguist-generated=true
+fixtures/profitability/*-yahoo.json linguist-generated=true
+fixtures/experiments/*-yahoo.json linguist-generated=true

@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "data": {
+    "regression_id": "reg-d285b37d50af",
+    "evaluation_id": "reg-d285b37d50af",
+    "kind": "regression",
+    "status": "queued",
+    "queued_ahead": 0,
+    "scope": "scenarios",
+    "total_trials": 5,
+    "scenarios": [
+      "accepted",
+      "msft-product",
+      "amd-acquisition",
+      "meta-regulation",
+      "macro-conflict"
+    ],
+    "effort": "medium",
+    "explain": false,
+    "judge_model": "openai:gpt-6.1-sol",
+    "jev_model": "typesafe-ai/jev",
+    "warnings": []
+  }
+}

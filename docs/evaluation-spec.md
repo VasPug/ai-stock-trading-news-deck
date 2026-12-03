@@ -60,6 +60,10 @@ Exclude publication-day and later closes conservatively. Unknown precise publica
 
 The owner subsequently requested profitability evaluation. The implemented [profitability method](profitability-method.md) and [results](profitability-results.md) supersede the original exclusion of P&L measurement. Report strict observed-receipt P&L ($0 with no trades) separately from conditional signal replay using next-session daily bars. Primary exit is five sessions, with one/twenty-session and cost sensitivity. Archive inputs, receipts, trades, equity curves and hashes; reproduce offline in CI. Preserve losing and skipped cases, cash and buy-all baselines, and timing-matched SPY. Positive P&L is not an automatic acceptance threshold. A larger chronological holdout and forward paper trading remain necessary to assess predictive performance.
 
+## Quant experiment addendum
+
+Compare the existing SMA rule with RSI14, Bollinger20 and event-conditioned combinations using the [frozen protocol](quant-experiment-plan.md). All candidates must share the same actual Apollo interpretations and execution assumptions. Select using earlier dates only; validation cannot choose a replacement winner. Keep variants that tie or regress in the report; an indicator is not deployed merely because it is familiar. The [first comparison](quant-experiment-results.md) retained baseline and exposed later-period losses. Track financial metrics offline with hashes and platform run annotations; native policy verdicts remain distinct from P&L.
+
 ## Demonstration transport
 
 The supported Apollo CLI provides the verified private-draft worker transport. The Events API transport is implemented and locally tested, but live verification requires its agent key and a live revision. No evaluation result from CLI delivery is labeled an Events API pass. Both transports must reconcile a persistent decision receipt before reporting completion.

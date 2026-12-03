@@ -13,6 +13,7 @@ Raw evidence is intentionally retained, including failures. Start with the summa
 | What changed during development? | [Improvement log](../docs/improvement-log.md), retained `*-before.txt`/`*-after.txt` and failed responses |
 | What data supports the historical checks? | [Historical results](historical-results.json), [sourced fixtures](../fixtures/historical/) |
 | Did the signal make hypothetical money? | [Profitability results](../docs/profitability-results.md), [method](../docs/profitability-method.md), [trades/equity/costs/hashes](profitability-results.json), [outcome prices](../fixtures/profitability/) |
+| Did more indicators improve the baseline? | [Comparison](../docs/quant-experiment-results.md), [experiment log](../docs/experiment-log.md), [complete experiment evidence](experiments/quant-v1/) |
 | Which source files were packaged? | [Source hashes](submission-source-hashes.json) |
 
 The `ai-news-desk/tmp/` name comes from Apollo's download convention; those files are deliberate review artifacts, not disposable caches. Native sandbox writes prove routing. Separate SQLite and HTTP tests prove transaction behavior. Old run counts, versions and timings remain historical snapshots rather than being rewritten after fixes.

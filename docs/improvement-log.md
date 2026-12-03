@@ -2,6 +2,14 @@
 
 Append observations; retain failed runs. This records measured development, not a reconstructed success story.
 
+## Quant candidates — December 2, 2026
+
+Added RSI14, Bollinger20 and event-dependent research rules under a protocol committed before return calculations. Compared four variants on 16 sourced summaries interpreted once by Apollo; nine earlier events select, seven later validate. [Full experiment history](experiment-log.md) retains every candidate and all source/code hashes.
+
+Baseline earned +$21.7779 earlier but lost $24.8645 later. RSI reduced earlier profit by $0.4885 and tied later; Bollinger and event-confirmation tied earlier and worsened later profit by $0.9383. No new rule was promoted. The later loss is retained prominently; the earlier three-event positive result did not generalize to this small expansion.
+
+Sixteen capture calls reported $0.037374484. Five existing Apollo event-routing scenarios passed in `reg-d285b37d50af`, at $0.03747949 reported run cost, and carry an external experiment annotation. The private draft remains v0.3; research results are synced to its build bundle without changing the live branch. Independent review found and verified a timeout-evidence fix; historical successful captures were preserved.
+
 ## Profitability evaluation — December 2, 2026
 
 The owner identified a missing evaluation dimension: rule correctness alone did not answer whether the signal made money. Added a separate offline historical P&L engine and [scorecard](profitability-results.md), without changing Apollo's live policy or original receipts. Method, entry/exit assumptions and costs were documented before inspecting forward returns. No new model calls or tuned labels were used.

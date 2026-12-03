@@ -1,0 +1,18 @@
+{
+  "label": "quant-baseline-regression",
+  "started_at": "2026-12-03T05:08:45.620719+00:00",
+  "command": [
+    "apollo",
+    "--json",
+    "regress",
+    "--scenarios",
+    "accepted,msft-product,amd-acquisition,meta-regulation,macro-conflict",
+    "--message",
+    "quant-v1: RSI14, Bollinger20 and event-confirmation compared on frozen 16-event chronological corpus; baseline retained; this run checks unchanged event routing, not investment returns."
+  ],
+  "exit_code": 0,
+  "client_wall_s": 1.477154875,
+  "authored_tree_sha256": "15a1de5924816512f07a30ea32d061a52b2a135f527c921da3f5e5d9d982aa8e",
+  "traces": [],
+  "evidence": "evidence/20261203T050847Z-quant-baseline-regression"
+}

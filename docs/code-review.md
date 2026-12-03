@@ -1,5 +1,11 @@
 # Code review
 
+## Quant experiment addition
+
+Independent read-only review checked Wilder RSI, Bollinger population variance, event rules, chronological selection, all 16 Apollo captures, source/data integrity and result claims. It found no mathematical or selection-fairness defect. It found a P2 capture issue: an Apollo subprocess timeout escaped before saving failure evidence, allowing an unnoticed retry. Timeout/startup failures now retain inputs, partial output, timestamps and any already-committed receipt, and block automatic resume. A regression test covers timeout both before and after a real SQLite receipt. A P3 start-time labeling error was also fixed for future captures; the original evidence remains unchanged and its limitation is recorded in the experiment log.
+
+Follow-up review confirmed both fixes and the focused regression test, with no remaining findings. Candidate indicators were not promoted because their measured profit tied or worsened the baseline. Five unchanged baseline event-routing scenarios passed in Apollo; external P&L remains a separate scorecard.
+
 ## Profitability addition
 
 A separate read-only review checked the backtest arithmetic, future-data separation, baselines and actual-versus-conditional claims. It found one P2 issue: deleting a full dated price bar shifted entry and exit instead of failing. The report now supplies a shared archived SPY session calendar; missing entry or interior ticker bars raise an error. A regression test reproduces both cases, with before/after output in `evidence/profitability-calendar-before.txt` and `evidence/profitability-tests-after.txt`.

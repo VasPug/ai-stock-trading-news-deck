@@ -1,0 +1,32 @@
+test_archive_symbol_and_array_alignment_are_validated (test_backtest.BacktestTests) ... ok
+test_daily_drawdown_includes_open_positions_and_initial_capital (test_backtest.BacktestTests) ... ok
+test_duplicate_events_and_excess_exposure_are_rejected (test_backtest.BacktestTests) ... ok
+test_full_archived_report_reconciles_fractional_trades (test_backtest.BacktestTests) ... ERROR
+test_invalid_horizon_and_cost_assumptions_are_rejected (test_backtest.BacktestTests) ... ok
+test_losing_trade_and_profit_factor (test_backtest.BacktestTests) ... ok
+test_missing_future_bars_and_bad_prices_fail_instead_of_dropping (test_backtest.BacktestTests) ... ok
+test_next_session_open_and_fifth_session_close_with_costs (test_backtest.BacktestTests) ... ok
+test_no_trades_does_not_invent_win_rate_or_return_on_deployment (test_backtest.BacktestTests) ... ok
+test_one_session_exit_and_publication_day_are_not_lookahead (test_backtest.BacktestTests) ... ok
+test_signal_uses_actual_interpretation_and_strictly_prior_closes (test_backtest.BacktestTests) ... ok
+
+======================================================================
+ERROR: test_full_archived_report_reconciles_fractional_trades (test_backtest.BacktestTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_backtest.py", line 22, in test_full_archived_report_reconciles_fractional_trades
+    report = build_report()
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/scripts/report_profitability.py", line 54, in build_report
+    horizons = {str(h): {name: replay(events, prices, horizon=h)
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/scripts/report_profitability.py", line 54, in <dictcomp>
+    horizons = {str(h): {name: replay(events, prices, horizon=h)
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/scripts/report_profitability.py", line 54, in <dictcomp>
+    horizons = {str(h): {name: replay(events, prices, horizon=h)
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/desk/backtest.py", line 157, in replay
+    raise ValueError("Portfolio cash does not reconcile")
+ValueError: Portfolio cash does not reconcile
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.026s
+
+FAILED (errors=1)

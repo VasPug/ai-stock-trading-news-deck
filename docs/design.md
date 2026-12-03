@@ -2,7 +2,7 @@
 
 ## Problem and scope
 
-Demonstrate an autonomous news-to-decision workflow with three consequential, reversible fictional actions: reserve $100 for a simulated purchase, record no trade/dependency blockage, or create a review case. The demonstration optimizes for understandable boundaries and evidence of rule execution. It does not predict returns. Coverage is limited to seven technology stocks and one live RSS feed.
+Demonstrate an autonomous news-to-decision workflow with three consequential, reversible fictional actions: reserve $100 for a simulated purchase, record no trade/dependency blockage, or create a review case. Evaluate both rule execution and hypothetical profitability. The separate [backtest](profitability-method.md) scores saved signals against forward prices without changing live policy; its three-case sample does not establish predictive performance. Coverage is limited to seven technology stocks and one live RSS feed.
 
 ## Architecture
 

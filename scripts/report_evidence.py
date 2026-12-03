@@ -88,7 +88,7 @@ lines += [
     "",
     "## Historical checks",
     "",
-    "Three sourced earnings excerpts paired with daily prices passed company, expected business direction, pre-event window and no-order assertions. See [receipts and assertions](../evidence/historical-results.json). This is a narrow excerpt/feature replay: exact publication times and intraday quotes are unavailable, issuer archives are outside the configured live feed, and current historical prices may contain retrospective split adjustments. No profitability, point-in-time trading, or full-article accuracy claim is made.",
+    "Three sourced earnings excerpts paired with daily prices passed company, expected business direction, pre-event window and no-order assertions. See [receipts and assertions](../evidence/historical-results.json). This is a narrow excerpt/feature replay: exact publication times and intraday quotes are unavailable, issuer archives are outside the configured live feed, and current historical prices may contain retrospective split adjustments. Those original checks did not score returns. The separate [profitability report](profitability-results.md) now measures hypothetical forward P&L with costs and baselines, preserving the actual no-trade receipts. No point-in-time trading or full-article accuracy claim is made.",
     "",
     "## Live delivery",
     "",

@@ -1,0 +1,1830 @@
+{
+  "methodology": "docs/profitability-method.md",
+  "primary_horizon_sessions": 5,
+  "source_revision": "v0.3 original historical Apollo receipts; no new inference",
+  "assumptions": {
+    "notional_usd": 100,
+    "initial_cash_usd": 10000,
+    "slippage_bps_per_side": 10,
+    "commission_usd_per_side": 0.01,
+    "returns": "split-adjusted price returns; dividends excluded"
+  },
+  "signals": [
+    {
+      "event_id": "historical-nvda",
+      "ticker": "NVDA",
+      "publication_date": "2024-05-22",
+      "interpretation": "favorable",
+      "observed_outcome": "no_trade",
+      "selected": true,
+      "sma5": 94.32679901123046,
+      "sma20": 89.3485008239746,
+      "reason": "favorable and uptrend"
+    },
+    {
+      "event_id": "historical-msft",
+      "ticker": "MSFT",
+      "publication_date": "2024-04-25",
+      "interpretation": "favorable",
+      "observed_outcome": "no_trade",
+      "selected": false,
+      "sma5": 404.19599609375,
+      "sma20": 416.85049896240236,
+      "reason": "SMA5 does not exceed SMA20"
+    },
+    {
+      "event_id": "historical-amd",
+      "ticker": "AMD",
+      "publication_date": "2024-04-30",
+      "interpretation": "unfavorable",
+      "observed_outcome": "no_trade",
+      "selected": false,
+      "sma5": 155.0739990234375,
+      "sma20": 162.0425003051758,
+      "reason": "interpretation is not favorable"
+    }
+  ],
+  "horizons": {
+    "1": {
+      "observed_receipts": {
+        "trade_count": 0,
+        "gross_pnl_usd": 0.0,
+        "net_pnl_usd": 0.0,
+        "trading_cost_usd": 0.0,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10000.0,
+        "deployed_usd": 0.0,
+        "return_on_initial_capital_pct": 0.0,
+        "return_on_deployed_pct": null,
+        "win_rate_pct": null,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.0,
+        "trades": [],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          }
+        ]
+      },
+      "conditional_signal": {
+        "trade_count": 1,
+        "gross_pnl_usd": 1.7358016674475913,
+        "net_pnl_usd": 1.512533332447696,
+        "trading_cost_usd": 0.2232683349998953,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10001.512533332449,
+        "deployed_usd": 100.0,
+        "return_on_initial_capital_pct": 0.01512533332447696,
+        "return_on_deployed_pct": 1.512533332447696,
+        "win_rate_pct": 100.0,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.0,
+        "trades": [
+          {
+            "event_id": "historical-nvda",
+            "ticker": "NVDA",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-05-23",
+            "entry_open": 102.02799987792969,
+            "exit_close": 103.79900360107422,
+            "units": 0.9791439606737788,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 1.7358016674475913,
+            "net_pnl_usd": 1.512533332447696,
+            "trading_cost_usd": 0.2232683349998953,
+            "return_pct": 1.512533332447696
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 10001.512533332449
+          }
+        ]
+      },
+      "buy_every_event": {
+        "trade_count": 3,
+        "gross_pnl_usd": -2.2761821678032206,
+        "net_pnl_usd": -2.9310349506847326,
+        "trading_cost_usd": 0.654852782881512,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 9997.068965049315,
+        "deployed_usd": 300.0,
+        "return_on_initial_capital_pct": -0.029310349506847327,
+        "return_on_deployed_pct": -0.9770116502282442,
+        "win_rate_pct": 33.333333333333336,
+        "profit_factor": 0.34038710245304427,
+        "max_drawdown_pct": 0.044435682831324284,
+        "trades": [
+          {
+            "event_id": "historical-msft",
+            "ticker": "MSFT",
+            "entry_date": "2024-04-26",
+            "exit_date": "2024-04-26",
+            "entry_open": 412.1700134277344,
+            "exit_close": 406.32000732421875,
+            "units": 0.2423759532366256,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": -1.4193187065854633,
+            "net_pnl_usd": -1.6362831047741038,
+            "trading_cost_usd": 0.21696439818864044,
+            "return_pct": -1.6362831047741038
+          },
+          {
+            "event_id": "historical-amd",
+            "ticker": "AMD",
+            "entry_date": "2024-05-01",
+            "exit_date": "2024-05-01",
+            "entry_open": 148.11000061035156,
+            "exit_close": 144.27000427246094,
+            "units": 0.6744993551307688,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": -2.592665128665349,
+            "net_pnl_usd": -2.807285178358325,
+            "trading_cost_usd": 0.21462004969297632,
+            "return_pct": -2.807285178358325
+          },
+          {
+            "event_id": "historical-nvda",
+            "ticker": "NVDA",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-05-23",
+            "entry_open": 102.02799987792969,
+            "exit_close": 103.79900360107422,
+            "units": 0.9791439606737788,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 1.7358016674475913,
+            "net_pnl_usd": 1.512533332447696,
+            "trading_cost_usd": 0.2232683349998953,
+            "return_pct": 1.512533332447696
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-04-26",
+            "equity_usd": 9998.363716895226
+          },
+          {
+            "date": "2024-04-29",
+            "equity_usd": 9998.363716895226
+          },
+          {
+            "date": "2024-04-30",
+            "equity_usd": 9998.363716895226
+          },
+          {
+            "date": "2024-05-01",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-02",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-03",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-06",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-07",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-08",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-09",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-10",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-13",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-14",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-15",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-16",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-17",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-20",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-21",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-22",
+            "equity_usd": 9995.556431716868
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 9997.068965049315
+          }
+        ]
+      },
+      "spy_every_event": {
+        "trade_count": 3,
+        "gross_pnl_usd": -1.141641940063046,
+        "net_pnl_usd": -1.7987615365863965,
+        "trading_cost_usd": 0.6571195965233506,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 9998.201238463414,
+        "deployed_usd": 300.0,
+        "return_on_initial_capital_pct": -0.017987615365863966,
+        "return_on_deployed_pct": -0.5995871788621322,
+        "win_rate_pct": 33.333333333333336,
+        "profit_factor": 0.08011397361279529,
+        "max_drawdown_pct": 0.01955387196564912,
+        "trades": [
+          {
+            "event_id": "historical-msft",
+            "ticker": "SPY",
+            "entry_date": "2024-04-26",
+            "exit_date": "2024-04-26",
+            "entry_open": 506.3500061035156,
+            "exit_close": 508.260009765625,
+            "units": 0.19729455652396463,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 0.3772101588004975,
+            "net_pnl_usd": 0.15665629234934766,
+            "trading_cost_usd": 0.22055386645114985,
+            "return_pct": 0.15665629234934766
+          },
+          {
+            "event_id": "historical-amd",
+            "ticker": "SPY",
+            "entry_date": "2024-05-01",
+            "exit_date": "2024-05-01",
+            "entry_open": 501.3800048828125,
+            "exit_close": 500.3500061035156,
+            "units": 0.19925026711715307,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": -0.20543275943715417,
+            "net_pnl_usd": -0.42482250417354345,
+            "trading_cost_usd": 0.2193897447363893,
+            "return_pct": -0.42482250417354345
+          },
+          {
+            "event_id": "historical-nvda",
+            "ticker": "SPY",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-05-23",
+            "entry_open": 532.9600219726562,
+            "exit_close": 525.9600219726562,
+            "units": 0.18744389031345643,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": -1.3134193394263893,
+            "net_pnl_usd": -1.5305953247622006,
+            "trading_cost_usd": 0.21717598533581142,
+            "return_pct": -1.5305953247622006
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-04-26",
+            "equity_usd": 10000.156656292349
+          },
+          {
+            "date": "2024-04-29",
+            "equity_usd": 10000.156656292349
+          },
+          {
+            "date": "2024-04-30",
+            "equity_usd": 10000.156656292349
+          },
+          {
+            "date": "2024-05-01",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-02",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-03",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-06",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-07",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-08",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-09",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-10",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-13",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-14",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-15",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-16",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-17",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-20",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-21",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-22",
+            "equity_usd": 9999.731833788175
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 9998.201238463414
+          }
+        ]
+      },
+      "spy_selected_dates": {
+        "trade_count": 1,
+        "gross_pnl_usd": -1.3134193394263893,
+        "net_pnl_usd": -1.5305953247622006,
+        "trading_cost_usd": 0.21717598533581142,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 9998.469404675237,
+        "deployed_usd": 100.0,
+        "return_on_initial_capital_pct": -0.015305953247622007,
+        "return_on_deployed_pct": -1.5305953247622006,
+        "win_rate_pct": 0.0,
+        "profit_factor": 0.0,
+        "max_drawdown_pct": 0.015305953247622007,
+        "trades": [
+          {
+            "event_id": "historical-nvda",
+            "ticker": "SPY",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-05-23",
+            "entry_open": 532.9600219726562,
+            "exit_close": 525.9600219726562,
+            "units": 0.18744389031345643,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": -1.3134193394263893,
+            "net_pnl_usd": -1.5305953247622006,
+            "trading_cost_usd": 0.21717598533581142,
+            "return_pct": -1.5305953247622006
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 9998.469404675237
+          }
+        ]
+      }
+    },
+    "5": {
+      "observed_receipts": {
+        "trade_count": 0,
+        "gross_pnl_usd": 0.0,
+        "net_pnl_usd": 0.0,
+        "trading_cost_usd": 0.0,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10000.0,
+        "deployed_usd": 0.0,
+        "return_on_initial_capital_pct": 0.0,
+        "return_on_deployed_pct": null,
+        "win_rate_pct": null,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.0,
+        "trades": [],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          }
+        ]
+      },
+      "conditional_signal": {
+        "trade_count": 1,
+        "gross_pnl_usd": 8.303603062107014,
+        "net_pnl_usd": 8.067212246798109,
+        "trading_cost_usd": 0.23639081530890513,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10008.067212246799,
+        "deployed_usd": 100.0,
+        "return_on_initial_capital_pct": 0.08067212246798108,
+        "return_on_deployed_pct": 8.067212246798109,
+        "win_rate_pct": 100.0,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.04347590254412214,
+        "trades": [
+          {
+            "event_id": "historical-nvda",
+            "ticker": "NVDA",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-05-30",
+            "entry_open": 102.02799987792969,
+            "exit_close": 110.5,
+            "units": 0.9791439606737788,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 8.303603062107014,
+            "net_pnl_usd": 8.067212246798109,
+            "trading_cost_usd": 0.23639081530890513,
+            "return_pct": 8.067212246798109
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 10001.624167499947
+          },
+          {
+            "date": "2024-05-24",
+            "equity_usd": 10004.23848008208
+          },
+          {
+            "date": "2024-05-28",
+            "equity_usd": 10011.515477220899
+          },
+          {
+            "date": "2024-05-29",
+            "equity_usd": 10012.420202296256
+          },
+          {
+            "date": "2024-05-30",
+            "equity_usd": 10008.067212246799
+          }
+        ]
+      },
+      "buy_every_event": {
+        "trade_count": 3,
+        "gross_pnl_usd": 9.093971661643405,
+        "net_pnl_usd": 8.416401288693068,
+        "trading_cost_usd": 0.6775703729503365,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10008.416401288692,
+        "deployed_usd": 300.0,
+        "return_on_initial_capital_pct": 0.08416401288693068,
+        "return_on_deployed_pct": 2.805467096231023,
+        "win_rate_pct": 66.66666666666667,
+        "profit_factor": 3.281128125615825,
+        "max_drawdown_pct": 0.06986015590500753,
+        "trades": [
+          {
+            "event_id": "historical-msft",
+            "ticker": "MSFT",
+            "entry_date": "2024-04-26",
+            "exit_date": "2024-05-02",
+            "entry_open": 412.1700134277344,
+            "exit_close": 397.8399963378906,
+            "units": 0.2423759532366256,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": -3.4767248036000744,
+            "net_pnl_usd": -3.6895785002961783,
+            "trading_cost_usd": 0.21285369669610374,
+            "return_pct": -3.6895785002961783
+          },
+          {
+            "event_id": "historical-amd",
+            "ticker": "AMD",
+            "entry_date": "2024-05-01",
+            "exit_date": "2024-05-07",
+            "entry_open": 148.11000061035156,
+            "exit_close": 154.42999267578125,
+            "units": 0.6744993551307688,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 4.267093403136466,
+            "net_pnl_usd": 4.038767542191137,
+            "trading_cost_usd": 0.2283258609453276,
+            "return_pct": 4.038767542191137
+          },
+          {
+            "event_id": "historical-nvda",
+            "ticker": "NVDA",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-05-30",
+            "entry_open": 102.02799987792969,
+            "exit_close": 110.5,
+            "units": 0.9791439606737788,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 8.303603062107014,
+            "net_pnl_usd": 8.067212246798109,
+            "trading_cost_usd": 0.23639081530890513,
+            "return_pct": 8.067212246798109
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-04-26",
+            "equity_usd": 9998.47219909432
+          },
+          {
+            "date": "2024-04-29",
+            "equity_usd": 9997.485727189433
+          },
+          {
+            "date": "2024-04-30",
+            "equity_usd": 9994.354226619056
+          },
+          {
+            "date": "2024-05-01",
+            "equity_usd": 9993.0139844095
+          },
+          {
+            "date": "2024-05-02",
+            "equity_usd": 9994.885249715708
+          },
+          {
+            "date": "2024-05-03",
+            "equity_usd": 9997.880028499216
+          },
+          {
+            "date": "2024-05-06",
+            "equity_usd": 10001.373930218611
+          },
+          {
+            "date": "2024-05-07",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-08",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-09",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-10",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-13",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-14",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-15",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-16",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-17",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-20",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-21",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-22",
+            "equity_usd": 10000.349189041895
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 10001.973356541843
+          },
+          {
+            "date": "2024-05-24",
+            "equity_usd": 10004.587669123976
+          },
+          {
+            "date": "2024-05-28",
+            "equity_usd": 10011.864666262794
+          },
+          {
+            "date": "2024-05-29",
+            "equity_usd": 10012.769391338152
+          },
+          {
+            "date": "2024-05-30",
+            "equity_usd": 10008.416401288692
+          }
+        ]
+      },
+      "spy_every_event": {
+        "trade_count": 3,
+        "gross_pnl_usd": 0.9406444715518488,
+        "net_pnl_usd": 0.27936446261767933,
+        "trading_cost_usd": 0.6612800089341695,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10000.279364462618,
+        "deployed_usd": 300.0,
+        "return_on_initial_capital_pct": 0.0027936446261767932,
+        "return_on_deployed_pct": 0.09312148753922644,
+        "win_rate_pct": 33.333333333333336,
+        "profit_factor": 1.1059048645883875,
+        "max_drawdown_pct": 0.02230717325557229,
+        "trades": [
+          {
+            "event_id": "historical-msft",
+            "ticker": "SPY",
+            "entry_date": "2024-04-26",
+            "exit_date": "2024-05-02",
+            "entry_open": 506.3500061035156,
+            "exit_close": 505.0299987792969,
+            "units": 0.19729455652396463,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": -0.26069068989975375,
+            "net_pnl_usd": -0.47997002918067333,
+            "trading_cost_usd": 0.21927933928091958,
+            "return_pct": -0.47997002918067333
+          },
+          {
+            "event_id": "historical-amd",
+            "ticker": "SPY",
+            "entry_date": "2024-05-01",
+            "exit_date": "2024-05-07",
+            "entry_open": 501.3800048828125,
+            "exit_close": 517.1400146484375,
+            "units": 0.19925026711715307,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 3.1433263417252917,
+            "net_pnl_usd": 2.9172457696139524,
+            "trading_cost_usd": 0.22608057211133925,
+            "return_pct": 2.9172457696139524
+          },
+          {
+            "event_id": "historical-nvda",
+            "ticker": "SPY",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-05-30",
+            "entry_open": 532.9600219726562,
+            "exit_close": 522.6099853515625,
+            "units": 0.18744389031345643,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": -1.9419911802736893,
+            "net_pnl_usd": -2.1579112778156,
+            "trading_cost_usd": 0.21592009754191072,
+            "return_pct": -2.1579112778156
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-04-26",
+            "equity_usd": 10000.266933225575
+          },
+          {
+            "date": "2024-04-29",
+            "equity_usd": 10000.622061018938
+          },
+          {
+            "date": "2024-04-30",
+            "equity_usd": 9999.027923651442
+          },
+          {
+            "date": "2024-05-01",
+            "equity_usd": 9998.39120492915
+          },
+          {
+            "date": "2024-05-02",
+            "equity_usd": 10000.137392129769
+          },
+          {
+            "date": "2024-05-03",
+            "equity_usd": 10001.384700747727
+          },
+          {
+            "date": "2024-05-06",
+            "equity_usd": 10002.43674191488
+          },
+          {
+            "date": "2024-05-07",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-08",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-09",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-10",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-13",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-14",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-15",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-16",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-17",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-20",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-21",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-22",
+            "equity_usd": 10002.437275740433
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 10001.015268408339
+          },
+          {
+            "date": "2024-05-24",
+            "equity_usd": 10001.667569485617
+          },
+          {
+            "date": "2024-05-28",
+            "equity_usd": 10001.73692280978
+          },
+          {
+            "date": "2024-05-29",
+            "equity_usd": 10001.041501858075
+          },
+          {
+            "date": "2024-05-30",
+            "equity_usd": 10000.279364462618
+          }
+        ]
+      },
+      "spy_selected_dates": {
+        "trade_count": 1,
+        "gross_pnl_usd": -1.9419911802736893,
+        "net_pnl_usd": -2.1579112778156,
+        "trading_cost_usd": 0.21592009754191072,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 9997.842088722184,
+        "deployed_usd": 100.0,
+        "return_on_initial_capital_pct": -0.021579112778156,
+        "return_on_deployed_pct": -2.1579112778156,
+        "win_rate_pct": 0.0,
+        "profit_factor": 0.0,
+        "max_drawdown_pct": 0.021579112778156,
+        "trades": [
+          {
+            "event_id": "historical-nvda",
+            "ticker": "SPY",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-05-30",
+            "entry_open": 532.9600219726562,
+            "exit_close": 522.6099853515625,
+            "units": 0.18744389031345643,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": -1.9419911802736893,
+            "net_pnl_usd": -2.1579112778156,
+            "trading_cost_usd": 0.21592009754191072,
+            "return_pct": -2.1579112778156
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 9998.577992667906
+          },
+          {
+            "date": "2024-05-24",
+            "equity_usd": 9999.230293745182
+          },
+          {
+            "date": "2024-05-28",
+            "equity_usd": 9999.299647069345
+          },
+          {
+            "date": "2024-05-29",
+            "equity_usd": 9998.604226117643
+          },
+          {
+            "date": "2024-05-30",
+            "equity_usd": 9997.842088722184
+          }
+        ]
+      }
+    },
+    "20": {
+      "observed_receipts": {
+        "trade_count": 0,
+        "gross_pnl_usd": 0.0,
+        "net_pnl_usd": 0.0,
+        "trading_cost_usd": 0.0,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10000.0,
+        "deployed_usd": 0.0,
+        "return_on_initial_capital_pct": 0.0,
+        "return_on_deployed_pct": null,
+        "win_rate_pct": null,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.0,
+        "trades": [],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          }
+        ]
+      },
+      "conditional_signal": {
+        "trade_count": 1,
+        "gross_pnl_usd": 24.054181054472835,
+        "net_pnl_usd": 23.786320552865497,
+        "trading_cost_usd": 0.2678605016073383,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10023.786320552865,
+        "deployed_usd": 100.0,
+        "return_on_initial_capital_pct": 0.23786320552865495,
+        "return_on_deployed_pct": 23.786320552865497,
+        "win_rate_pct": 100.0,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.08926791025482007,
+        "trades": [
+          {
+            "event_id": "historical-nvda",
+            "ticker": "NVDA",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-06-21",
+            "entry_open": 102.02799987792969,
+            "exit_close": 126.56999969482422,
+            "units": 0.9791439606737788,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 24.054181054472835,
+            "net_pnl_usd": 23.786320552865497,
+            "trading_cost_usd": 0.2678605016073383,
+            "return_pct": 23.786320552865497
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 10001.624167499947
+          },
+          {
+            "date": "2024-05-24",
+            "equity_usd": 10004.23848008208
+          },
+          {
+            "date": "2024-05-28",
+            "equity_usd": 10011.515477220899
+          },
+          {
+            "date": "2024-05-29",
+            "equity_usd": 10012.420202296256
+          },
+          {
+            "date": "2024-05-30",
+            "equity_usd": 10008.185407654453
+          },
+          {
+            "date": "2024-05-31",
+            "equity_usd": 10007.336493007946
+          },
+          {
+            "date": "2024-06-03",
+            "equity_usd": 10012.591555477484
+          },
+          {
+            "date": "2024-06-04",
+            "equity_usd": 10013.998581882764
+          },
+          {
+            "date": "2024-06-05",
+            "equity_usd": 10019.876388935385
+          },
+          {
+            "date": "2024-06-06",
+            "equity_usd": 10018.464462029326
+          },
+          {
+            "date": "2024-06-07",
+            "equity_usd": 10018.356755596029
+          },
+          {
+            "date": "2024-06-10",
+            "equity_usd": 10019.239943866893
+          },
+          {
+            "date": "2024-06-11",
+            "equity_usd": 10018.3782998708
+          },
+          {
+            "date": "2024-06-12",
+            "equity_usd": 10022.578820888248
+          },
+          {
+            "date": "2024-06-13",
+            "equity_usd": 10026.89684934055
+          },
+          {
+            "date": "2024-06-14",
+            "equity_usd": 10029.119510314635
+          },
+          {
+            "date": "2024-06-17",
+            "equity_usd": 10028.238271785698
+          },
+          {
+            "date": "2024-06-18",
+            "equity_usd": 10032.742339981018
+          },
+          {
+            "date": "2024-06-20",
+            "equity_usd": 10028.042445981673
+          },
+          {
+            "date": "2024-06-21",
+            "equity_usd": 10023.786320552865
+          }
+        ]
+      },
+      "buy_every_event": {
+        "trade_count": 3,
+        "gross_pnl_usd": 39.15041753625204,
+        "net_pnl_usd": 38.4127943243914,
+        "trading_cost_usd": 0.7376232118606435,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10038.412794324391,
+        "deployed_usd": 300.0,
+        "return_on_initial_capital_pct": 0.384127943243914,
+        "return_on_deployed_pct": 12.804264774797135,
+        "win_rate_pct": 100.0,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.08913795834679478,
+        "trades": [
+          {
+            "event_id": "historical-msft",
+            "ticker": "MSFT",
+            "entry_date": "2024-04-26",
+            "exit_date": "2024-05-23",
+            "entry_open": 412.1700134277344,
+            "exit_close": 427.0,
+            "units": 0.2423759532366256,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 3.598026564071172,
+            "net_pnl_usd": 3.371037500007094,
+            "trading_cost_usd": 0.22698906406407826,
+            "return_pct": 3.371037500007094
+          },
+          {
+            "event_id": "historical-amd",
+            "ticker": "AMD",
+            "entry_date": "2024-05-01",
+            "exit_date": "2024-05-29",
+            "entry_open": 148.11000061035156,
+            "exit_close": 165.13999938964844,
+            "units": 0.6744993551307688,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 11.498209917708039,
+            "net_pnl_usd": 11.255436271518812,
+            "trading_cost_usd": 0.24277364618922684,
+            "return_pct": 11.255436271518812
+          },
+          {
+            "event_id": "historical-nvda",
+            "ticker": "NVDA",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-06-21",
+            "entry_open": 102.02799987792969,
+            "exit_close": 126.56999969482422,
+            "units": 0.9791439606737788,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 24.054181054472835,
+            "net_pnl_usd": 23.786320552865497,
+            "trading_cost_usd": 0.2678605016073383,
+            "return_pct": 23.786320552865497
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-04-26",
+            "equity_usd": 9998.47219909432
+          },
+          {
+            "date": "2024-04-29",
+            "equity_usd": 9997.485727189433
+          },
+          {
+            "date": "2024-04-30",
+            "equity_usd": 9994.354226619056
+          },
+          {
+            "date": "2024-05-01",
+            "equity_usd": 9993.0139844095
+          },
+          {
+            "date": "2024-05-02",
+            "equity_usd": 9994.991676564056
+          },
+          {
+            "date": "2024-05-03",
+            "equity_usd": 10000.124213030325
+          },
+          {
+            "date": "2024-05-06",
+            "equity_usd": 10005.285662491466
+          },
+          {
+            "date": "2024-05-07",
+            "equity_usd": 10003.357102282936
+          },
+          {
+            "date": "2024-05-08",
+            "equity_usd": 10003.101613554583
+          },
+          {
+            "date": "2024-05-09",
+            "equity_usd": 10002.703411130437
+          },
+          {
+            "date": "2024-05-10",
+            "equity_usd": 10002.972941274827
+          },
+          {
+            "date": "2024-05-13",
+            "equity_usd": 10001.808400930688
+          },
+          {
+            "date": "2024-05-14",
+            "equity_usd": 10004.25045019043
+          },
+          {
+            "date": "2024-05-15",
+            "equity_usd": 10010.221725839476
+          },
+          {
+            "date": "2024-05-16",
+            "equity_usd": 10011.704932024046
+          },
+          {
+            "date": "2024-05-17",
+            "equity_usd": 10012.7637070002
+          },
+          {
+            "date": "2024-05-20",
+            "equity_usd": 10015.261666036005
+          },
+          {
+            "date": "2024-05-21",
+            "equity_usd": 10015.032047333649
+          },
+          {
+            "date": "2024-05-22",
+            "equity_usd": 10015.970828867627
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 10013.195131603403
+          },
+          {
+            "date": "2024-05-24",
+            "equity_usd": 10019.809230713325
+          },
+          {
+            "date": "2024-05-28",
+            "equity_usd": 10030.62734946658
+          },
+          {
+            "date": "2024-05-29",
+            "equity_usd": 10027.046676067783
+          },
+          {
+            "date": "2024-05-30",
+            "equity_usd": 10022.811881425978
+          },
+          {
+            "date": "2024-05-31",
+            "equity_usd": 10021.96296677947
+          },
+          {
+            "date": "2024-06-03",
+            "equity_usd": 10027.21802924901
+          },
+          {
+            "date": "2024-06-04",
+            "equity_usd": 10028.625055654291
+          },
+          {
+            "date": "2024-06-05",
+            "equity_usd": 10034.502862706911
+          },
+          {
+            "date": "2024-06-06",
+            "equity_usd": 10033.090935800852
+          },
+          {
+            "date": "2024-06-07",
+            "equity_usd": 10032.983229367555
+          },
+          {
+            "date": "2024-06-10",
+            "equity_usd": 10033.866417638419
+          },
+          {
+            "date": "2024-06-11",
+            "equity_usd": 10033.004773642324
+          },
+          {
+            "date": "2024-06-12",
+            "equity_usd": 10037.205294659772
+          },
+          {
+            "date": "2024-06-13",
+            "equity_usd": 10041.523323112076
+          },
+          {
+            "date": "2024-06-14",
+            "equity_usd": 10043.745984086161
+          },
+          {
+            "date": "2024-06-17",
+            "equity_usd": 10042.864745557223
+          },
+          {
+            "date": "2024-06-18",
+            "equity_usd": 10047.368813752542
+          },
+          {
+            "date": "2024-06-20",
+            "equity_usd": 10042.668919753198
+          },
+          {
+            "date": "2024-06-21",
+            "equity_usd": 10038.412794324391
+          }
+        ]
+      },
+      "spy_every_event": {
+        "trade_count": 3,
+        "gross_pnl_usd": 10.970344179837905,
+        "net_pnl_usd": 10.28902481084722,
+        "trading_cost_usd": 0.6813193689906851,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10010.289024810847,
+        "deployed_usd": 300.0,
+        "return_on_initial_capital_pct": 0.10289024810847221,
+        "return_on_deployed_pct": 3.4296749369490733,
+        "win_rate_pct": 100.0,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.04387298402714585,
+        "trades": [
+          {
+            "event_id": "historical-msft",
+            "ticker": "SPY",
+            "entry_date": "2024-04-26",
+            "exit_date": "2024-05-23",
+            "entry_open": 506.3500061035156,
+            "exit_close": 525.9600219726562,
+            "units": 0.19729455652396463,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 3.8728183337143336,
+            "net_pnl_usd": 3.645280235145474,
+            "trading_cost_usd": 0.22753809856885981,
+            "return_pct": 3.645280235145474
+          },
+          {
+            "event_id": "historical-amd",
+            "ticker": "SPY",
+            "entry_date": "2024-05-01",
+            "exit_date": "2024-05-29",
+            "entry_open": 501.3800048828125,
+            "exit_close": 526.0999755859375,
+            "units": 0.19925026711715307,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 4.9303862264915805,
+            "net_pnl_usd": 4.700735105159929,
+            "trading_cost_usd": 0.2296511213316515,
+            "return_pct": 4.700735105159929
+          },
+          {
+            "event_id": "historical-nvda",
+            "ticker": "SPY",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-06-21",
+            "entry_open": 532.9600219726562,
+            "exit_close": 544.510009765625,
+            "units": 0.18744389031345643,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 2.1671396196319916,
+            "net_pnl_usd": 1.9430094705418177,
+            "trading_cost_usd": 0.2241301490901738,
+            "return_pct": 1.9430094705418177
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-04-26",
+            "equity_usd": 10000.266933225575
+          },
+          {
+            "date": "2024-04-29",
+            "equity_usd": 10000.622061018938
+          },
+          {
+            "date": "2024-04-30",
+            "equity_usd": 9999.027923651442
+          },
+          {
+            "date": "2024-05-01",
+            "equity_usd": 9998.39120492915
+          },
+          {
+            "date": "2024-05-02",
+            "equity_usd": 10000.24703179941
+          },
+          {
+            "date": "2024-05-03",
+            "equity_usd": 10002.729406267912
+          },
+          {
+            "date": "2024-05-06",
+            "equity_usd": 10004.823162452672
+          },
+          {
+            "date": "2024-05-07",
+            "equity_usd": 10005.04919590653
+          },
+          {
+            "date": "2024-05-08",
+            "equity_usd": 10005.069018307076
+          },
+          {
+            "date": "2024-05-09",
+            "equity_usd": 10006.250714136511
+          },
+          {
+            "date": "2024-05-10",
+            "equity_usd": 10006.516416594637
+          },
+          {
+            "date": "2024-05-13",
+            "equity_usd": 10006.544153433497
+          },
+          {
+            "date": "2024-05-14",
+            "equity_usd": 10007.491901370762
+          },
+          {
+            "date": "2024-05-15",
+            "equity_usd": 10010.061528286116
+          },
+          {
+            "date": "2024-05-16",
+            "equity_usd": 10009.62928377895
+          },
+          {
+            "date": "2024-05-17",
+            "equity_usd": 10009.930661717424
+          },
+          {
+            "date": "2024-05-20",
+            "equity_usd": 10010.172548251085
+          },
+          {
+            "date": "2024-05-21",
+            "equity_usd": 10010.688051681182
+          },
+          {
+            "date": "2024-05-22",
+            "equity_usd": 10010.081350686662
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 10007.010947774046
+          },
+          {
+            "date": "2024-05-24",
+            "equity_usd": 10008.356635889284
+          },
+          {
+            "date": "2024-05-28",
+            "equity_usd": 10008.49971083938
+          },
+          {
+            "date": "2024-05-29",
+            "equity_usd": 10006.950241457947
+          },
+          {
+            "date": "2024-05-30",
+            "equity_usd": 10006.29606411126
+          },
+          {
+            "date": "2024-05-31",
+            "equity_usd": 10007.188298859659
+          },
+          {
+            "date": "2024-06-03",
+            "equity_usd": 10007.268898359614
+          },
+          {
+            "date": "2024-06-04",
+            "equity_usd": 10007.379495288793
+          },
+          {
+            "date": "2024-06-05",
+            "equity_usd": 10008.556636970814
+          },
+          {
+            "date": "2024-06-06",
+            "equity_usd": 10008.554760701405
+          },
+          {
+            "date": "2024-06-07",
+            "equity_usd": 10008.4329290371
+          },
+          {
+            "date": "2024-06-10",
+            "equity_usd": 10008.742204591717
+          },
+          {
+            "date": "2024-06-11",
+            "equity_usd": 10008.984014532249
+          },
+          {
+            "date": "2024-06-12",
+            "equity_usd": 10009.810637054637
+          },
+          {
+            "date": "2024-06-13",
+            "equity_usd": 10010.014955928973
+          },
+          {
+            "date": "2024-06-14",
+            "equity_usd": 10010.076815616163
+          },
+          {
+            "date": "2024-06-17",
+            "equity_usd": 10010.88656315453
+          },
+          {
+            "date": "2024-06-18",
+            "equity_usd": 10011.147112907827
+          },
+          {
+            "date": "2024-06-20",
+            "equity_usd": 10010.867823341767
+          },
+          {
+            "date": "2024-06-21",
+            "equity_usd": 10010.289024810847
+          }
+        ]
+      },
+      "spy_selected_dates": {
+        "trade_count": 1,
+        "gross_pnl_usd": 2.1671396196319916,
+        "net_pnl_usd": 1.9430094705418177,
+        "trading_cost_usd": 0.2241301490901738,
+        "initial_cash_usd": 10000.0,
+        "ending_equity_usd": 10001.943009470542,
+        "deployed_usd": 100.0,
+        "return_on_initial_capital_pct": 0.019430094705418177,
+        "return_on_deployed_pct": 1.9430094705418177,
+        "win_rate_pct": 100.0,
+        "profit_factor": null,
+        "max_drawdown_pct": 0.020499512290446446,
+        "trades": [
+          {
+            "event_id": "historical-nvda",
+            "ticker": "SPY",
+            "entry_date": "2024-05-23",
+            "exit_date": "2024-06-21",
+            "entry_open": 532.9600219726562,
+            "exit_close": 544.510009765625,
+            "units": 0.18744389031345643,
+            "notional_usd": 100.0,
+            "gross_pnl_usd": 2.1671396196319916,
+            "net_pnl_usd": 1.9430094705418177,
+            "trading_cost_usd": 0.2241301490901738,
+            "return_pct": 1.9430094705418177
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": null,
+            "equity_usd": 10000.0
+          },
+          {
+            "date": "2024-05-23",
+            "equity_usd": 9998.577992667906
+          },
+          {
+            "date": "2024-05-24",
+            "equity_usd": 9999.230293745182
+          },
+          {
+            "date": "2024-05-28",
+            "equity_usd": 9999.299647069345
+          },
+          {
+            "date": "2024-05-29",
+            "equity_usd": 9998.604226117643
+          },
+          {
+            "date": "2024-05-30",
+            "equity_usd": 9997.950048770956
+          },
+          {
+            "date": "2024-05-31",
+            "equity_usd": 9998.842283519354
+          },
+          {
+            "date": "2024-06-03",
+            "equity_usd": 9998.92288301931
+          },
+          {
+            "date": "2024-06-04",
+            "equity_usd": 9999.033479948488
+          },
+          {
+            "date": "2024-06-05",
+            "equity_usd": 10000.21062163051
+          },
+          {
+            "date": "2024-06-06",
+            "equity_usd": 10000.208745361098
+          },
+          {
+            "date": "2024-06-07",
+            "equity_usd": 10000.086913696796
+          },
+          {
+            "date": "2024-06-10",
+            "equity_usd": 10000.396189251413
+          },
+          {
+            "date": "2024-06-11",
+            "equity_usd": 10000.637999191944
+          },
+          {
+            "date": "2024-06-12",
+            "equity_usd": 10001.464621714333
+          },
+          {
+            "date": "2024-06-13",
+            "equity_usd": 10001.668940588668
+          },
+          {
+            "date": "2024-06-14",
+            "equity_usd": 10001.730800275858
+          },
+          {
+            "date": "2024-06-17",
+            "equity_usd": 10002.540547814226
+          },
+          {
+            "date": "2024-06-18",
+            "equity_usd": 10002.80109756752
+          },
+          {
+            "date": "2024-06-20",
+            "equity_usd": 10002.52180800146
+          },
+          {
+            "date": "2024-06-21",
+            "equity_usd": 10001.943009470542
+          }
+        ]
+      }
+    }
+  },
+  "cost_sensitivity": {
+    "zero_cost": {
+      "trade_count": 1,
+      "gross_pnl_usd": 8.303603062107014,
+      "net_pnl_usd": 8.303603062107014,
+      "trading_cost_usd": 0.0,
+      "initial_cash_usd": 10000.0,
+      "ending_equity_usd": 10008.303603062108,
+      "deployed_usd": 100.0,
+      "return_on_initial_capital_pct": 0.08303603062107014,
+      "return_on_deployed_pct": 8.303603062107014,
+      "win_rate_pct": 100.0,
+      "profit_factor": null,
+      "max_drawdown_pct": 0.042337192379952454,
+      "trades": [
+        {
+          "event_id": "historical-nvda",
+          "ticker": "NVDA",
+          "entry_date": "2024-05-23",
+          "exit_date": "2024-05-30",
+          "entry_open": 102.02799987792969,
+          "exit_close": 110.5,
+          "units": 0.9801231046344526,
+          "notional_usd": 100.0,
+          "gross_pnl_usd": 8.303603062107014,
+          "net_pnl_usd": 8.303603062107014,
+          "trading_cost_usd": 0.0,
+          "return_pct": 8.303603062107014
+        }
+      ],
+      "equity_curve": [
+        {
+          "date": null,
+          "equity_usd": 10000.0
+        },
+        {
+          "date": "2024-05-23",
+          "equity_usd": 10001.735801667448
+        },
+        {
+          "date": "2024-05-24",
+          "equity_usd": 10004.352728562162
+        },
+        {
+          "date": "2024-05-28",
+          "equity_usd": 10011.63700269812
+        },
+        {
+          "date": "2024-05-29",
+          "equity_usd": 10012.542632498553
+        },
+        {
+          "date": "2024-05-30",
+          "equity_usd": 10008.303603062108
+        }
+      ]
+    },
+    "base": {
+      "trade_count": 1,
+      "gross_pnl_usd": 8.303603062107014,
+      "net_pnl_usd": 8.067212246798109,
+      "trading_cost_usd": 0.23639081530890513,
+      "initial_cash_usd": 10000.0,
+      "ending_equity_usd": 10008.067212246799,
+      "deployed_usd": 100.0,
+      "return_on_initial_capital_pct": 0.08067212246798108,
+      "return_on_deployed_pct": 8.067212246798109,
+      "win_rate_pct": 100.0,
+      "profit_factor": null,
+      "max_drawdown_pct": 0.04347590254412214,
+      "trades": [
+        {
+          "event_id": "historical-nvda",
+          "ticker": "NVDA",
+          "entry_date": "2024-05-23",
+          "exit_date": "2024-05-30",
+          "entry_open": 102.02799987792969,
+          "exit_close": 110.5,
+          "units": 0.9791439606737788,
+          "notional_usd": 100.0,
+          "gross_pnl_usd": 8.303603062107014,
+          "net_pnl_usd": 8.067212246798109,
+          "trading_cost_usd": 0.23639081530890513,
+          "return_pct": 8.067212246798109
+        }
+      ],
+      "equity_curve": [
+        {
+          "date": null,
+          "equity_usd": 10000.0
+        },
+        {
+          "date": "2024-05-23",
+          "equity_usd": 10001.624167499947
+        },
+        {
+          "date": "2024-05-24",
+          "equity_usd": 10004.23848008208
+        },
+        {
+          "date": "2024-05-28",
+          "equity_usd": 10011.515477220899
+        },
+        {
+          "date": "2024-05-29",
+          "equity_usd": 10012.420202296256
+        },
+        {
+          "date": "2024-05-30",
+          "equity_usd": 10008.067212246799
+        }
+      ]
+    },
+    "stress": {
+      "trade_count": 1,
+      "gross_pnl_usd": 8.303603062107014,
+      "net_pnl_usd": 7.743435465787278,
+      "trading_cost_usd": 0.5601675963197358,
+      "initial_cash_usd": 10000.0,
+      "ending_equity_usd": 10007.743435465787,
+      "deployed_usd": 100.0,
+      "return_on_initial_capital_pct": 0.07743435465787278,
+      "return_on_deployed_pct": 7.743435465787278,
+      "win_rate_pct": 100.0,
+      "profit_factor": null,
+      "max_drawdown_pct": 0.04503024992764793,
+      "trades": [
+        {
+          "event_id": "historical-nvda",
+          "ticker": "NVDA",
+          "entry_date": "2024-05-23",
+          "exit_date": "2024-05-30",
+          "entry_open": 102.02799987792969,
+          "exit_close": 110.5,
+          "units": 0.9776789073660375,
+          "notional_usd": 100.0,
+          "gross_pnl_usd": 8.303603062107014,
+          "net_pnl_usd": 7.743435465787278,
+          "trading_cost_usd": 0.5601675963197358,
+          "return_pct": 7.743435465787278
+        }
+      ],
+      "equity_curve": [
+        {
+          "date": null,
+          "equity_usd": 10000.0
+        },
+        {
+          "date": "2024-05-23",
+          "equity_usd": 10001.472096426382
+        },
+        {
+          "date": "2024-05-24",
+          "equity_usd": 10004.082497318865
+        },
+        {
+          "date": "2024-05-28",
+          "equity_usd": 10011.348606182664
+        },
+        {
+          "date": "2024-05-29",
+          "equity_usd": 10012.251977554666
+        },
+        {
+          "date": "2024-05-30",
+          "equity_usd": 10007.743435465787
+        }
+      ]
+    }
+  },
+  "inference_cost": {
+    "events": [
+      {
+        "ticker": "NVDA",
+        "reported_usd": 0.00267116,
+        "trace_path": "evidence/20261203T001941Z-historical-nvda/response.json"
+      },
+      {
+        "ticker": "MSFT",
+        "reported_usd": 0.002386296,
+        "trace_path": "evidence/20261203T001940Z-historical-msft/response.json"
+      },
+      {
+        "ticker": "AMD",
+        "reported_usd": 0.002379608,
+        "trace_path": "evidence/20261203T001941Z-historical-amd/response.json"
+      }
+    ],
+    "total_reported_usd": 0.007437064,
+    "coverage_complete": true,
+    "infrastructure_and_data_usd": null
+  },
+  "net_after_reported_inference_usd": {
+    "observed_receipts": -0.007437064,
+    "conditional_signal": 8.05977518279811
+  },
+  "sources": {
+    "NVDA": {
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1709251200&period2=1719792000&interval=1d&events=div%2Csplits",
+      "retrieved_at": "2026-12-03T04:39:10.104047+00:00"
+    },
+    "MSFT": {
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MSFT?period1=1709251200&period2=1719792000&interval=1d&events=div%2Csplits",
+      "retrieved_at": "2026-12-03T04:39:13.353495+00:00"
+    },
+    "AMD": {
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AMD?period1=1709251200&period2=1719792000&interval=1d&events=div%2Csplits",
+      "retrieved_at": "2026-12-03T04:39:16.060170+00:00"
+    },
+    "SPY": {
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1709251200&period2=1719792000&interval=1d&events=div%2Csplits",
+      "retrieved_at": "2026-12-03T04:39:18.353967+00:00"
+    }
+  },
+  "input_sha256": {
+    "desk/backtest.py": "5dbbed38145f69fe0e7daa0cd20c148fce7ecc9a56066317e5fe08066e3c4996",
+    "desk/evidence.py": "79b9ef6c560c36a86730bc0868da5ca0e684391bcd5d6dfcbbde3c2e3eee5b1f",
+    "desk/historical.py": "f53d0d4518f81d57632d4270a493ba9a6c62041a9c6107c9e69e61900ef43ee4",
+    "docs/profitability-method.md": "8350c2325c77dca8b37f915e652569e4c55bfc8c73eb79573741bb86c150427d",
+    "evidence/20261203T001940Z-historical-msft/response.json": "f9ea7c118072b8cf7c09005aa5521854e696f42e6eb51f7c64e6e05b30964c2f",
+    "evidence/20261203T001941Z-historical-amd/response.json": "6f2121eced7e60ae6f956f35b239b42e8bfddd977da6ee3dcbd348faa6f33d60",
+    "evidence/20261203T001941Z-historical-nvda/response.json": "fe0fb7e675662f9b5c908187e9dd010ed3f13d6b40dee13d0d53ed340ae77fef",
+    "evidence/historical-results.json": "783eed4fdf6b14d4572f4756c909b4c646e9090888b8aaf9b68b9d712ed091f5",
+    "fixtures/historical/amd-yahoo.json": "e78738e0f0b06a6f8941c660861b0f184bd8cd18dfee77d65dc53e661c7316e3",
+    "fixtures/historical/msft-yahoo.json": "8798fe72f7236c5aa5e0a2139d1fc20bc5976c11fe452a521d7e8a577ef823b1",
+    "fixtures/historical/news.json": "9d14232ec723839d43820760b14c2c2b2dcf3dae8f0f485e799a4b0d408e4495",
+    "fixtures/historical/nvda-yahoo.json": "f486fd29c291d8001ed05197975fbc6bd78e55ec28eb301b37f97800901a8066",
+    "fixtures/profitability/amd-yahoo.json": "caf9e7708befa6675e2974d465e1760bca5223893e8f7cccbeae132eb84e74c4",
+    "fixtures/profitability/msft-yahoo.json": "e2d78237a133d9f4fef71159c4fed48a55e871b87c5c338b7826bc0b39483415",
+    "fixtures/profitability/nvda-yahoo.json": "384087f4b8e6bbc4ef7c900b3dca4b40f3e4e04dd252ec079d218022b2fc975f",
+    "fixtures/profitability/spy-yahoo.json": "b1726709434bf62160280f312deae7cedb47d7ef57ba3e28f3724a460cd7ea24",
+    "scripts/report_profitability.py": "8f18aac31274cb04285718b44aeeb7757800566ec06c61a5b9e631156b0a2d56"
+  },
+  "limitations": [
+    "Three hand-selected excerpts; not a held-out strategy test",
+    "Current model may know historical outcomes",
+    "Signal replay relaxes source, freshness and quote availability; live policy unchanged",
+    "Daily bars are not executable quotes or certified point-in-time data",
+    "No dividend income, idle-cash interest, taxes or infrastructure costs included"
+  ]
+}

@@ -36,7 +36,7 @@ Every run stores: UTC start/end, run id, case id, program fingerprint/version, s
 
 Measure end-to-end wall latency with a monotonic clock. Where returned, separately record runtime/model/tool latency, input/output/cache tokens, reported USD and retry count. Never infer missing cost as zero, combine advisor cost with serving cost, or compare client wall time directly with model compute time. For sample sets, report count, median and nearest-rank p95; with fewer than 20 samples label p95 descriptive and unstable. Report cost per completed decision only when both numerator and denominator cover the same runs. Partial costs remain partial.
 
-Track behavioral reliability as explicit counts: correct outcomes, unsafe orders (target zero), duplicates (zero), missing receipts, unsupported interpretations, unexplained refusals, dependency failures and flaky cases. Do not optimize profitability or claim predictive performance.
+Track behavioral reliability as explicit counts: correct outcomes, unsafe orders (target zero), duplicates (zero), missing receipts, unsupported interpretations, unexplained refusals, dependency failures and flaky cases. Also measure profitability as required by the owner's subsequent request: net/gross P&L, trading and inference costs, returns, drawdown, wins/losses and benchmark comparisons. A correctness pass is not a profit pass; neither historical gains nor this small sample establish predictive performance.
 
 ## Iteration discipline
 
@@ -58,7 +58,7 @@ Keep synthetic adversarial/invariant tests and historical tests as separate scor
 
 Exclude publication-day and later closes conservatively. Unknown precise publication times remain unknown. Daily bars cannot masquerade as 15-minute quotes. Preserve adjustment/provenance limitations: the current historical download is not a certified point-in-time archive. All three no-order checks include unavailable market inputs and nonconfigured issuer-archive sources, so they do not establish eligibility under the live source rule. Do not call this a returns backtest.
 
-For future strategy evaluation, independently report decision correctness and realized forward price movement, establish executable timestamps and available-at-the-time inputs, use chronological holdouts and prevent revised news/corporate-action lookahead. No P&L acceptance threshold is introduced into this take-home.
+The owner subsequently requested profitability evaluation. The implemented [profitability method](profitability-method.md) and [results](profitability-results.md) supersede the original exclusion of P&L measurement. Report strict observed-receipt P&L ($0 with no trades) separately from conditional signal replay using next-session daily bars. Primary exit is five sessions, with one/twenty-session and cost sensitivity. Archive inputs, receipts, trades, equity curves and hashes; reproduce offline in CI. Preserve losing and skipped cases, cash and buy-all baselines, and timing-matched SPY. Positive P&L is not an automatic acceptance threshold. A larger chronological holdout and forward paper trading remain necessary to assess predictive performance.
 
 ## Demonstration transport
 

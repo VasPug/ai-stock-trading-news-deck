@@ -2,6 +2,21 @@
 
 Append observations; retain failed runs. This records measured development, not a reconstructed success story.
 
+## Profitability evaluation — December 2, 2026
+
+The owner identified a missing evaluation dimension: rule correctness alone did not answer whether the signal made money. Added a separate offline historical P&L engine and [scorecard](profitability-results.md), without changing Apollo's live policy or original receipts. Method, entry/exit assumptions and costs were documented before inspecting forward returns. No new model calls or tuned labels were used.
+
+| Experiment | Measurement | Result / next step |
+|---|---|---|
+| Primary five-session conditional signal replay | $100 notional, next-session open, 10bps + $0.01 each side | One NVDA trade: +$8.0672 net trading P&L (+8.0672% deployed; +0.0807% of initial $10,000). After the three original inference calls: +$8.0598. Actual retained receipts: no trades, $0 trading P&L, −$0.007437064 after inference. |
+| Baselines and missed opportunities | Same dates, notional, exits and trading costs | Selected-date SPY −$2.1579. Buying all three event tickers +$8.4164. Rejected AMD would have earned +$4.0388; rejected MSFT would have lost $3.6896. Do not hide missed winners. |
+| Holding/cost sensitivity | One, five and twenty sessions; zero/base/stress costs | All retained in JSON and Markdown; five sessions remains primary, not whichever return is largest. Three chosen events are not evidence of investment edge. |
+| Initial arithmetic integration | Fractional quantities in multiple baseline trades | Decimal associativity produced a $4.95e-24 cash reconciliation difference. Added full-archive regression and an explicit $1e-18 reconciliation tolerance; no cent-scale discrepancy accepted. |
+| Independent review | Remove entry or interior dated price bar | Review found silent date shifting. Shared SPY session calendar now makes missing required ticker sessions fail. Red/green evidence retained; follow-up reviewer confirmed fix with no remaining blocker. |
+| Verification | Full suite, formatting/lint, offline regenerated evidence | 54 tests pass, including 12 profitability tests. Initial sandbox run blocked seven existing HTTP socket tests; rerun with local socket permission passed. `make check` now checks report reproducibility. |
+
+Next: a larger predeclared chronological sample and unseen forward paper trading, executable quotes, dividend handling and realistic execution costs. Infrastructure/data costs remain unmeasured; these results are hypothetical price returns.
+
 | Date | Revision / experiment | Hypothesis or change | Evidence | Result / next step |
 |---|---|---|---|---|
 | 2026-12-02 | Empty Beta baseline v0.1 | Verify supported authoring surface | `apollo validate`: valid, zero findings; runtime 0.11.24 | Structural baseline only; no behavior implemented |

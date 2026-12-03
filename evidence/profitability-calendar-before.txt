@@ -1,0 +1,32 @@
+test_archive_symbol_and_array_alignment_are_validated (test_backtest.BacktestTests) ... ok
+test_daily_drawdown_includes_open_positions_and_initial_capital (test_backtest.BacktestTests) ... ok
+test_duplicate_events_and_excess_exposure_are_rejected (test_backtest.BacktestTests) ... ok
+test_full_archived_report_reconciles_fractional_trades (test_backtest.BacktestTests) ... ok
+test_invalid_horizon_and_cost_assumptions_are_rejected (test_backtest.BacktestTests) ... ok
+test_losing_trade_and_profit_factor (test_backtest.BacktestTests) ... ok
+test_missing_future_bars_and_bad_prices_fail_instead_of_dropping (test_backtest.BacktestTests) ... ok
+test_next_session_open_and_fifth_session_close_with_costs (test_backtest.BacktestTests) ... ok
+test_no_trades_does_not_invent_win_rate_or_return_on_deployment (test_backtest.BacktestTests) ... ok
+test_one_session_exit_and_publication_day_are_not_lookahead (test_backtest.BacktestTests) ... ok
+test_shared_calendar_rejects_missing_entry_and_interior_sessions (test_backtest.BacktestTests) ... test_signal_uses_actual_interpretation_and_strictly_prior_closes (test_backtest.BacktestTests) ... ok
+
+======================================================================
+ERROR: test_shared_calendar_rejects_missing_entry_and_interior_sessions (test_backtest.BacktestTests) (missing=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_backtest.py", line 25, in test_shared_calendar_rejects_missing_entry_and_interior_sessions
+    backtest.replay([event()], {"NVDA": incomplete}, session_dates=calendar)
+TypeError: replay() got an unexpected keyword argument 'session_dates'
+
+======================================================================
+ERROR: test_shared_calendar_rejects_missing_entry_and_interior_sessions (test_backtest.BacktestTests) (missing=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_backtest.py", line 25, in test_shared_calendar_rejects_missing_entry_and_interior_sessions
+    backtest.replay([event()], {"NVDA": incomplete}, session_dates=calendar)
+TypeError: replay() got an unexpected keyword argument 'session_dates'
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.019s
+
+FAILED (errors=2)

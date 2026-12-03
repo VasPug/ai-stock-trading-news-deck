@@ -1,8 +1,8 @@
 # AI News Desk
 
-A private Apollo-1 Beta take-home: interpret technology news, apply explicit rules, and record an auditable fictional decision. Apollo controls interpretation and policy; a small Python service guarantees atomic $100 reservations. No brokerage connection, fills or profitability claims.
+A private Apollo-1 Beta take-home: interpret technology news, apply explicit rules, and record an auditable fictional decision. Apollo controls interpretation and policy; a small Python service guarantees atomic $100 reservations. No brokerage connection or actual fills. A separate historical backtest measures hypothetical profit and loss.
 
-**Start here:** [design](docs/design.md) · [results](docs/evaluation-results.md) · [changing-evidence demo](docs/adaptation-results.md) · [submission guide](docs/submission-guide.md).
+**Start here:** [design](docs/design.md) · [results](docs/evaluation-results.md) · [profitability](docs/profitability-results.md) · [changing-evidence demo](docs/adaptation-results.md) · [submission guide](docs/submission-guide.md).
 
 [Open the private Apollo draft (v0.3)](https://apollo.aui.io/?org=6b0f45706184ce2cb7d232f9&account=6b0f45706184ce2cb7d232fb&agent=6b10af3ac3660743a44c30a5&version=6b10af3ac3660743a44c30a6%40v0.3). Organization access is required.
 
@@ -34,11 +34,12 @@ GitHub Actions runs the same checks. Apollo evaluations and live news polling ar
 | Final native Apollo regression | 24/24 passed | Three-turn conversations with code-graded writes and sandbox state |
 | Changing-evidence demonstration | Two independent runs passed all six assertions | Trusted evidence changes eligibility; one reservation; prior receipt retained |
 | Historical checks | 3/3 passed | Narrow issuer-excerpt interpretation and pre-event daily-price calculations |
+| Profitability, five-session replay | Conditional signal +$8.07 on $100; matched SPY −$2.16; buy all three events +$8.42 | One hypothetical selected trade after slippage/commissions; original agent receipts made no trades ($0 trading P&L) |
 | Live RSS delivery | Six receipt-confirmed CLI deliveries in the captured sample | Live ingestion and real runtime/ledger integration |
 | Exploratory evaluation | Failures retained | Generic wording can request clarification; it is not the verified worker contract |
 | Local suite | See [latest output](evidence/local-tests.txt) and CI | Concurrency, freshness, payload checks, retry/recovery and trace handling |
 
-Synthetic scenarios test edge cases; historical excerpts and prices are labeled separately. Live quotes/history are unavailable, so live articles cannot qualify for a purchase. The three historical samples are not a returns backtest. [Full evaluation specification](docs/evaluation-spec.md).
+Synthetic scenarios test edge cases; historical excerpts and prices are labeled separately. Live quotes/history are unavailable, so live articles cannot qualify for a purchase. The separate [profitability report](docs/profitability-results.md) uses original interpretations, future price archives and explicit hypothetical execution assumptions. Three selected cases and one qualifying trade do not establish an investment edge. Run `make profitability` offline; `make check` detects stale results. [Full evaluation specification](docs/evaluation-spec.md).
 
 ## Rules
 
@@ -53,6 +54,7 @@ Seven tickers: NVDA, MSFT, GOOGL, AMZN, META, AMD, AAPL. Purchases require trust
 | [service.py](desk/service.py) | Authenticated HTTP adapter; isolated synthetic conversations |
 | [worker.py](desk/worker.py) | One RSS feed, durable outbox, CLI or Events API delivery |
 | [historical.py](desk/historical.py) | Provenance-backed historical excerpt/price replay |
+| [backtest.py](desk/backtest.py) | Separate hypothetical P&L, costs, baselines and daily equity curves |
 | [tests](tests) / [native scenarios](ai-news-desk/bundle/build/scenarios.yaml) | Local invariants/integration checks and Apollo conversation tests |
 | [scripts](scripts) | Reproduction, sandbox provisioning, evidence reports and packaging |
 

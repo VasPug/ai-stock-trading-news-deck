@@ -1,5 +1,13 @@
 # Code review
 
+## Profitability addition
+
+A separate read-only review checked the backtest arithmetic, future-data separation, baselines and actual-versus-conditional claims. It found one P2 issue: deleting a full dated price bar shifted entry and exit instead of failing. The report now supplies a shared archived SPY session calendar; missing entry or interior ticker bars raise an error. A regression test reproduces both cases, with before/after output in `evidence/profitability-calendar-before.txt` and `evidence/profitability-tests-after.txt`.
+
+Follow-up review confirmed the fix, all 12 focused tests and the offline report check; no remaining review blocker. Full suite: 54 tests passed. The three-case sample, hypothetical execution, exclusion of dividends and lack of a chronological holdout remain explicit methodology limits.
+
+## Initial submission review
+
 An independent read-only Codex reviewer inspected the Python service, ledger, worker, scripts and tests before the first GitHub push. The review found two correctness issues; neither required an architectural rewrite.
 
 | Finding | Fix | Regression evidence |

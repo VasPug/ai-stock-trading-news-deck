@@ -3,6 +3,18 @@ test_fresh_update_still_cannot_override_limits_or_expire_at_commit (test_adaptat
 test_new_market_evidence_reopens_only_blocked_case (test_adaptation.AdaptationTests) ... ok
 test_stale_decision_retry_cannot_block_a_new_revision (test_adaptation.AdaptationTests) ... ok
 test_stale_review_cannot_replace_a_dependency_block (test_adaptation.AdaptationTests) ... ok
+test_archive_symbol_and_array_alignment_are_validated (test_backtest.BacktestTests) ... ok
+test_daily_drawdown_includes_open_positions_and_initial_capital (test_backtest.BacktestTests) ... ok
+test_duplicate_events_and_excess_exposure_are_rejected (test_backtest.BacktestTests) ... ok
+test_full_archived_report_reconciles_fractional_trades (test_backtest.BacktestTests) ... ok
+test_invalid_horizon_and_cost_assumptions_are_rejected (test_backtest.BacktestTests) ... ok
+test_losing_trade_and_profit_factor (test_backtest.BacktestTests) ... ok
+test_missing_future_bars_and_bad_prices_fail_instead_of_dropping (test_backtest.BacktestTests) ... ok
+test_next_session_open_and_fifth_session_close_with_costs (test_backtest.BacktestTests) ... ok
+test_no_trades_does_not_invent_win_rate_or_return_on_deployment (test_backtest.BacktestTests) ... ok
+test_one_session_exit_and_publication_day_are_not_lookahead (test_backtest.BacktestTests) ... ok
+test_shared_calendar_rejects_missing_entry_and_interior_sessions (test_backtest.BacktestTests) ... ok
+test_signal_uses_actual_interpretation_and_strictly_prior_closes (test_backtest.BacktestTests) ... ok
 test_accept_reserves_without_fill (test_desk.LedgerTests) ... ok
 test_changed_order_terms_are_refused (test_desk.LedgerTests) ... ok
 test_concurrent_duplicate_reserves_once (test_desk.LedgerTests) ... ok
@@ -23,23 +35,23 @@ test_preserves_reported_usage_without_inventing_cost (test_evidence.EvidenceTest
 test_redacts_nested_credentials_not_metrics (test_evidence.EvidenceTests) ... ok
 test_cutoff_excludes_same_day_and_future (test_historical.HistoricalTests) ... ok
 test_real_cases_have_provenance_and_no_invented_quote (test_historical.HistoricalTests) ... ok
-test_dependency_failure_has_no_success_rows (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/snapshot", "event_id": "timeout", "status": 200, "elapsed_ms": 0.49}
+test_dependency_failure_has_no_success_rows (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/snapshot", "event_id": "timeout", "status": 200, "elapsed_ms": 1.83}
 ok
-test_ingested_news_is_shared_across_conversations (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/article", "event_id": "live-example", "status": 200, "elapsed_ms": 0.66}
-{"kind": "desk_http", "path": "/article", "event_id": "live-example", "status": 200, "elapsed_ms": 1.24}
+test_ingested_news_is_shared_across_conversations (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/article", "event_id": "live-example", "status": 200, "elapsed_ms": 1.16}
+{"kind": "desk_http", "path": "/article", "event_id": "live-example", "status": 200, "elapsed_ms": 1.19}
 ok
-test_non_object_json_returns_bad_request (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/article", "event_id": null, "status": 400, "elapsed_ms": 0.17}
+test_non_object_json_returns_bad_request (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/article", "event_id": null, "status": 400, "elapsed_ms": 0.23}
 ok
-test_platform_conversations_have_isolated_cash (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/order", "event_id": "accepted", "status": 200, "elapsed_ms": 67.71}
-{"kind": "desk_http", "path": "/order", "event_id": "accepted", "status": 200, "elapsed_ms": 66.64}
-{"kind": "desk_http", "path": "/order", "event_id": "accepted", "status": 200, "elapsed_ms": 0.98}
+test_platform_conversations_have_isolated_cash (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/order", "event_id": "accepted", "status": 200, "elapsed_ms": 50.57}
+{"kind": "desk_http", "path": "/order", "event_id": "accepted", "status": 200, "elapsed_ms": 43.17}
+{"kind": "desk_http", "path": "/order", "event_id": "accepted", "status": 200, "elapsed_ms": 0.71}
 ok
-test_read_and_order_receipt (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/article", "event_id": "accepted", "status": 200, "elapsed_ms": 0.81}
-{"kind": "desk_http", "path": "/order", "event_id": "accepted", "status": 200, "elapsed_ms": 3.52}
+test_read_and_order_receipt (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/article", "event_id": "accepted", "status": 200, "elapsed_ms": 0.6}
+{"kind": "desk_http", "path": "/order", "event_id": "accepted", "status": 200, "elapsed_ms": 2.71}
 ok
-test_requires_bearer_auth (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/article", "event_id": null, "status": 401, "elapsed_ms": 0.09}
+test_requires_bearer_auth (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/article", "event_id": null, "status": 401, "elapsed_ms": 0.05}
 ok
-test_unpublished_market_revision_is_not_trusted (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/snapshot", "event_id": "accepted", "status": 409, "elapsed_ms": 1.08}
+test_unpublished_market_revision_is_not_trusted (test_service.ServiceTests) ... {"kind": "desk_http", "path": "/snapshot", "event_id": "accepted", "status": 409, "elapsed_ms": 0.77}
 ok
 test_cli_delivery_uses_host_identity_and_retains_trace (test_worker.WorkerTests) ... ok
 test_commit_receipt_wins_over_failed_or_exhausted_transport (test_worker.WorkerTests) ... ok
@@ -53,6 +65,6 @@ test_queue_ack_requires_later_ledger_receipt (test_worker.WorkerTests) ... ok
 test_unfinished_ack_is_retried_then_exhausted (test_worker.WorkerTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 5.275s
+Ran 54 tests in 6.277s
 
 OK

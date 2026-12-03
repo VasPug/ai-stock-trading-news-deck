@@ -49,12 +49,4 @@ Apollo mockdb has **articles** (id, title, body, source, url, published_at, news
 
 The 24 synthetic event records cover acceptance, cash/exposure limits, ambiguity, unsupported/adverse/irrelevant news, stale/future/missing timestamps, untrusted sources, downtrend, missing/invalid market data, duplicate closes, injection and multiple event types. The timeout fixture deliberately fails a market dependency. Native tests use 24 articles and 72 ticker snapshots; local tests add concurrent duplicates and commit/retry cases. Fixtures and setup instructions are in `fixtures/` and `docs/runbook.md`.
 
-## Reliability, evaluation and limits
-
-SQLite `BEGIN IMMEDIATE` and unique event/ticker keys make reservations atomic. The service rechecks constraints at commit; retries return the original receipt. The durable outbox requires a ledger receipt, retries failures up to three times, and assumes one worker. Trusted market revisions can reopen a blocked event through a new processing attempt; same-thread closed-action recovery failed and remains documented.
-
-Evidence includes 68 passing local tests, a 24-case native regression and five additional passing regression scenarios. Failed exploratory conversations remain marked with explanations. Traces retain decisions, tool calls, writes, usage, cost, runtime/client latency and source/program hashes. Four frozen strategy variants used 16 historical events: baseline hypothetical net P&L was +$21.78 earlier and -$24.86 in later validation on $100 trades. RSI, Bollinger and event-specific filters did not improve both periods, so baseline stayed active. Actual historical receipts placed no orders. This small retrospective sample establishes no trading edge.
-
-Real brokerage access/fills, live market feeds and distributed workers were cut to keep the demo small. Events API transport is implemented but not live-verified; CLI delivery is verified. The temporary tunnel needs stable hosting for a durable demo. Generic requests can ask for clarification. Another week would add stable hosting, larger timestamped evaluations and forward paper trading before considering brokerage integration.
-
 **AI assistance:** OpenAI Codex generated and reviewed Python code, Apollo declarations, fixtures, tests and documentation. Apollo's advisor assisted design; native simulated callers/judges assisted evaluation. Raw evidence and failed attempts are retained for review. See `docs/evaluation-results.md`, `docs/experiment-log.md` and `docs/platform-feedback.md` for details.

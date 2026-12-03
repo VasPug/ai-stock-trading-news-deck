@@ -2,7 +2,7 @@
 
 **Chosen rule: `baseline`.** Baseline has the best training profit, with simpler rules winning ties.
 
-[Frozen protocol](https://github.com/VasPug/apollo-ai-news-desk/blob/main/docs/quant-experiment-plan.md) · [Full machine-readable experiment](https://github.com/VasPug/apollo-ai-news-desk/blob/main/evidence/experiments/quant-v1/results.json)
+[Frozen protocol](https://github.com/VasPug/ai-stock-trading-news-deck/blob/main/docs/quant-experiment-plan.md) · [Full machine-readable experiment](https://github.com/VasPug/ai-stock-trading-news-deck/blob/main/evidence/experiments/quant-v1/results.json)
 
 Four predeclared variants share the same 16 actual Apollo interpretations and execution assumptions. Nine events before July 2024 select a challenger; seven later events validate it. All use $100 notional, five-session exits, 10bps slippage and $0.01 commission per side. These are conditional historical price returns, excluding dividends; no actual historical receipt placed an order.
 
@@ -56,6 +56,6 @@ Training selected `baseline`. Validation did not select a replacement winner.
 
 ## Reproduce and track
 
-Run `python3 scripts/report_experiments.py --check` offline; omit `--check` to regenerate. Raw Apollo captures and the frozen comparison are under `evidence/experiments/quant-v1/`. Read [experiment history](https://github.com/VasPug/apollo-ai-news-desk/blob/main/docs/experiment-log.md) for platform links, selection decisions and subsequent changes.
+Run `python3 scripts/report_experiments.py --check` offline; omit `--check` to regenerate. Raw Apollo captures and the frozen comparison are under `evidence/experiments/quant-v1/`. Read [experiment history](https://github.com/VasPug/ai-stock-trading-news-deck/blob/main/docs/experiment-log.md) for platform links, selection decisions and subsequent changes.
 
 Native event-routing regression: reg-d285b37d50af, five passed, zero failed/unrun; external P&L comparison attached as a run annotation. No program declarations or live branch changed.

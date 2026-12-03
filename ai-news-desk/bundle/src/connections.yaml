@@ -1,0 +1,113 @@
+connections:
+- id: desk
+  base_url: https://financing-immune-cities-basin.trycloudflare.com
+  auth:
+    method: bearer
+    token_env: DESK_TOKEN
+  headers:
+    X-Fixture-Session: '{session_id}'
+  operations:
+    article:
+      method: POST
+      path: /article
+      variables:
+      - name: event_id
+        in: body
+      rows: $.rows
+      timeout: 10
+    snapshot:
+      method: POST
+      path: /snapshot
+      variables:
+      - name: event_id
+        in: body
+      - name: ticker
+        in: body
+      - name: revision
+        in: body
+      rows: $.rows
+      timeout: 10
+    order:
+      method: POST
+      path: /order
+      variables:
+      - name: event_id
+        in: body
+      - name: ticker
+        in: body
+      - name: sentiment
+        in: body
+      - name: evidence
+        in: body
+      - name: event_type
+        in: body
+      - name: program_version
+        in: body
+      - name: outcome
+        in: body
+      - name: reason
+        in: body
+      - name: amount_cents
+        in: body
+      - name: simulated
+        in: body
+      - name: market_revision
+        in: body
+      rows: $.rows
+      timeout: 10
+    review:
+      method: POST
+      path: /review
+      variables:
+      - name: event_id
+        in: body
+      - name: ticker
+        in: body
+      - name: sentiment
+        in: body
+      - name: evidence
+        in: body
+      - name: event_type
+        in: body
+      - name: program_version
+        in: body
+      - name: outcome
+        in: body
+      - name: reason
+        in: body
+      - name: amount_cents
+        in: body
+      - name: simulated
+        in: body
+      - name: market_revision
+        in: body
+      rows: $.rows
+      timeout: 10
+    decision:
+      method: POST
+      path: /decision
+      variables:
+      - name: event_id
+        in: body
+      - name: ticker
+        in: body
+      - name: sentiment
+        in: body
+      - name: evidence
+        in: body
+      - name: event_type
+        in: body
+      - name: program_version
+        in: body
+      - name: outcome
+        in: body
+      - name: reason
+        in: body
+      - name: amount_cents
+        in: body
+      - name: simulated
+        in: body
+      - name: market_revision
+        in: body
+      rows: $.rows
+      timeout: 10

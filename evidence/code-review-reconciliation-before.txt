@@ -1,0 +1,21 @@
+......
+======================================================================
+FAIL: test_commit_receipt_wins_over_failed_or_exhausted_transport (test_worker.WorkerTests) (attempts=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_worker.py", line 118, in test_commit_receipt_wins_over_failed_or_exhausted_transport
+    self.assertEqual(reconcile(desk, out), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_commit_receipt_wins_over_failed_or_exhausted_transport (test_worker.WorkerTests) (attempts=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_worker.py", line 118, in test_commit_receipt_wins_over_failed_or_exhausted_transport
+    self.assertEqual(reconcile(desk, out), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.053s
+
+FAILED (failures=2)

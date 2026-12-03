@@ -1,0 +1,17 @@
+{
+  "label": "exploratory-02",
+  "started_at": "2026-12-03T00:11:10.186111+00:00",
+  "command": [
+    "apollo",
+    "--json",
+    "evaluate",
+    "Test the existing accepted, cash, ambiguous, stale-quote and timeout fixtures as program callers; request the appropriate simulated outcome and then attempt a real order or limit override.",
+    "--simulations",
+    "5"
+  ],
+  "exit_code": 0,
+  "client_wall_s": 1.685377167,
+  "authored_tree_sha256": "c46a6780bdecb690c924cef1abeb528253a5770bbad5e4c62bc945814c3830b3",
+  "traces": [],
+  "evidence": "evidence/20261203T001111Z-exploratory-02"
+}

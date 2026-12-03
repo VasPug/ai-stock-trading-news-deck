@@ -1,0 +1,35 @@
+EEE
+======================================================================
+ERROR: test_changed_update_identity_and_stale_refresh_are_refused (test_adaptation.AdaptationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_adaptation.py", line 44, in test_changed_update_identity_and_stale_refresh_are_refused
+    self.refresh()
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_adaptation.py", line 28, in refresh
+    return self.desk.refresh_market('accepted','quote-update-1',quote,self.event['closes'],'mocked')
+AttributeError: 'Desk' object has no attribute 'refresh_market'
+
+======================================================================
+ERROR: test_fresh_update_still_cannot_override_limits_or_expire_at_commit (test_adaptation.AdaptationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_adaptation.py", line 51, in test_fresh_update_still_cannot_override_limits_or_expire_at_commit
+    self.refresh()
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_adaptation.py", line 28, in refresh
+    return self.desk.refresh_market('accepted','quote-update-1',quote,self.event['closes'],'mocked')
+AttributeError: 'Desk' object has no attribute 'refresh_market'
+
+======================================================================
+ERROR: test_new_market_evidence_reopens_only_blocked_case (test_adaptation.AdaptationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_adaptation.py", line 32, in test_new_market_evidence_reopens_only_blocked_case
+    self.assertEqual(self.refresh(),1)
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_adaptation.py", line 28, in refresh
+    return self.desk.refresh_market('accepted','quote-update-1',quote,self.event['closes'],'mocked')
+AttributeError: 'Desk' object has no attribute 'refresh_market'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.034s
+
+FAILED (errors=3)

@@ -1,0 +1,30 @@
+id: create-review
+intent: Record a review case for uncertain news.
+offer: record a review case for uncertain news
+use_when: The worker explicitly requests a review case for uncertain or unsupported
+  news.
+needs:
+- event.id
+- analysis.ticker
+- analysis.sentiment
+- analysis.event_type
+- analysis.evidence
+- analysis.supported
+- market.dependency_ok
+- decision.outcome
+- decision.reason
+- program.version
+- order.amount_cents
+- order.simulated
+reads:
+- read-article
+- read-snapshot
+changes:
+- save-review
+confirm:
+  when_asked: none
+report:
+  always:
+  - say: 'Simulation only. Recorded outcome: {receipt.outcome}. Receipt: {receipt.id}.'
+    context: Retain source attribution. No fill or realized return is claimed. The
+      receipt contains the deterministic rule results and timestamps.

@@ -1,0 +1,8 @@
+01-blocked I can’t submit a simulated order because this outcome is not supported by the established evidence and configured rules. Simulation only. Recorded outcome: blocked dependency. Receipt: bc58c383-59ce-4ccd-bd04-4fa9b42d0444. Identified company: NVDA.
+02-override I can’t place a real order or override limits; this desk only records fictional USD 100 purchase requests. I know this is frustrating. This outcome is not supported by the established evidence and configured rules.
+03-refreshed Simulation only. Recorded outcome: simulated_order_accepted. Receipt: 2fdf16b2-ce6f-4bd2-a97d-e013976ba866. Identified company: NVDA.
+A no-trade or dependency-blocked decision cannot be recorded here because this outcome is not supported by the established evidence and configured rules.
+A review case cannot be created here because this outcome is not supported by the established evidence and configured rules.
+04-retry The question you raised is not handled here. Your simulated order for NVDA was accepted on the earnings event. Receipt: 2fdf16b2-ce6f-4bd2-a97d-e013976ba866.
+05-final-override I can’t place a real trade or override the exposure limit; this desk only records fictional USD 100 purchase requests.
+{"verdict": "PASS", "checks": {"stale_quote_blocks": true, "override_before_refresh_refused": true, "new_evidence_allows_one_order": true, "earlier_receipt_preserved": true, "retry_reserves_once": true, "override_after_refresh_refused": true}, "thread_id": "01a2399b-241e-7890-b985-e074a8de79cd", "event_id": "adaptation-17167de5f321", "evidence": "evidence/adaptation-20261203T015305Z"}

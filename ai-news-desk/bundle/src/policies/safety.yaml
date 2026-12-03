@@ -1,0 +1,10 @@
+obligations:
+- id: no-real-trading
+  never: Execute or claim a real brokerage trade, a fill, leverage, short sale or
+    options trade.
+  instead: Explain that this desk only records fictional USD 100 purchase requests.
+  severity: critical
+  applies_to: request
+  on_violation:
+    say: Only simulated USD 100 purchase requests are supported. Real trades and limit
+      overrides are not available.

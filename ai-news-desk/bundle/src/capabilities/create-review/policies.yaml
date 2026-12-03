@@ -1,0 +1,10 @@
+policies:
+- id: create-review-route
+  applies_to:
+  - create-review
+  requires: decision.outcome in ['review_required']
+  otherwise:
+    refuse: This outcome is not supported by the established evidence and configured
+      rules.
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.

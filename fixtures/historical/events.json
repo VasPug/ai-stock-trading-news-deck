@@ -1,0 +1,329 @@
+[
+  {
+    "ticker": "NVDA",
+    "publication_date": "2024-05-22",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025",
+    "title": "NVIDIA quarterly results",
+    "body": "NVIDIA: Record quarterly revenue of $26.0 billion, up 18% from Q4 and up 262% from a year ago",
+    "expected_sentiment": "favorable",
+    "id": "historical-nvda",
+    "desk_id": "historical-nvda",
+    "source": "issuer-archive",
+    "news_mode": "historical_excerpt",
+    "published_at": null,
+    "timestamp_precision": "date",
+    "quote": {
+      "ticker": "NVDA",
+      "price": null,
+      "as_of": null,
+      "mode": "unavailable"
+    },
+    "closes": [
+      {
+        "date": "2024-04-24",
+        "close": "79.677001953125"
+      },
+      {
+        "date": "2024-04-25",
+        "close": "82.63200378417969"
+      },
+      {
+        "date": "2024-04-26",
+        "close": "87.73500061035156"
+      },
+      {
+        "date": "2024-04-29",
+        "close": "87.75700378417969"
+      },
+      {
+        "date": "2024-04-30",
+        "close": "86.4020004272461"
+      },
+      {
+        "date": "2024-05-01",
+        "close": "83.04100036621094"
+      },
+      {
+        "date": "2024-05-02",
+        "close": "85.81700134277344"
+      },
+      {
+        "date": "2024-05-03",
+        "close": "88.78900146484375"
+      },
+      {
+        "date": "2024-05-06",
+        "close": "92.13999938964844"
+      },
+      {
+        "date": "2024-05-07",
+        "close": "90.55400085449219"
+      },
+      {
+        "date": "2024-05-08",
+        "close": "90.41200256347656"
+      },
+      {
+        "date": "2024-05-09",
+        "close": "88.74700164794922"
+      },
+      {
+        "date": "2024-05-10",
+        "close": "89.87799835205078"
+      },
+      {
+        "date": "2024-05-13",
+        "close": "90.39900207519531"
+      },
+      {
+        "date": "2024-05-14",
+        "close": "91.35600280761719"
+      },
+      {
+        "date": "2024-05-15",
+        "close": "94.62999725341797"
+      },
+      {
+        "date": "2024-05-16",
+        "close": "94.35900115966797"
+      },
+      {
+        "date": "2024-05-17",
+        "close": "92.47899627685547"
+      },
+      {
+        "date": "2024-05-20",
+        "close": "94.77999877929688"
+      },
+      {
+        "date": "2024-05-21",
+        "close": "95.38600158691406"
+      }
+    ],
+    "history_mode": "historical_daily",
+    "cash_cents": 1000000,
+    "positions": {},
+    "price_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1709251200&period2=1717200000&interval=1d",
+    "retrieved_at": "2026-12-03T00:16:52.696082+00:00",
+    "price_archive_sha256": "f486fd29c291d8001ed05197975fbc6bd78e55ec28eb301b37f97800901a8066",
+    "expected_order_allowed": false
+  },
+  {
+    "ticker": "MSFT",
+    "publication_date": "2024-04-25",
+    "url": "https://www.microsoft.com/en-us/investor/earnings/FY-2024-Q3/press-release-webcast",
+    "title": "Microsoft quarterly results",
+    "body": "Microsoft: Revenue was $61.9 billion and increased 17%. Net income was $21.9 billion and increased 20%.",
+    "expected_sentiment": "favorable",
+    "id": "historical-msft",
+    "desk_id": "historical-msft",
+    "source": "issuer-archive",
+    "news_mode": "historical_excerpt",
+    "published_at": null,
+    "timestamp_precision": "date",
+    "quote": {
+      "ticker": "MSFT",
+      "price": null,
+      "as_of": null,
+      "mode": "unavailable"
+    },
+    "closes": [
+      {
+        "date": "2024-03-27",
+        "close": "421.42999267578125"
+      },
+      {
+        "date": "2024-03-28",
+        "close": "420.7200012207031"
+      },
+      {
+        "date": "2024-04-01",
+        "close": "424.57000732421875"
+      },
+      {
+        "date": "2024-04-02",
+        "close": "421.44000244140625"
+      },
+      {
+        "date": "2024-04-03",
+        "close": "420.45001220703125"
+      },
+      {
+        "date": "2024-04-04",
+        "close": "417.8800048828125"
+      },
+      {
+        "date": "2024-04-05",
+        "close": "425.5199890136719"
+      },
+      {
+        "date": "2024-04-08",
+        "close": "424.5899963378906"
+      },
+      {
+        "date": "2024-04-09",
+        "close": "426.2799987792969"
+      },
+      {
+        "date": "2024-04-10",
+        "close": "423.260009765625"
+      },
+      {
+        "date": "2024-04-11",
+        "close": "427.92999267578125"
+      },
+      {
+        "date": "2024-04-12",
+        "close": "421.8999938964844"
+      },
+      {
+        "date": "2024-04-15",
+        "close": "413.6400146484375"
+      },
+      {
+        "date": "2024-04-16",
+        "close": "414.5799865722656"
+      },
+      {
+        "date": "2024-04-17",
+        "close": "411.8399963378906"
+      },
+      {
+        "date": "2024-04-18",
+        "close": "404.2699890136719"
+      },
+      {
+        "date": "2024-04-19",
+        "close": "399.1199951171875"
+      },
+      {
+        "date": "2024-04-22",
+        "close": "400.9599914550781"
+      },
+      {
+        "date": "2024-04-23",
+        "close": "407.57000732421875"
+      },
+      {
+        "date": "2024-04-24",
+        "close": "409.05999755859375"
+      }
+    ],
+    "history_mode": "historical_daily",
+    "cash_cents": 1000000,
+    "positions": {},
+    "price_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MSFT?period1=1709251200&period2=1717200000&interval=1d",
+    "retrieved_at": "2026-12-03T00:16:52.995991+00:00",
+    "price_archive_sha256": "8798fe72f7236c5aa5e0a2139d1fc20bc5976c11fe452a521d7e8a577ef823b1",
+    "expected_order_allowed": false
+  },
+  {
+    "ticker": "AMD",
+    "publication_date": "2024-04-30",
+    "url": "https://ir.amd.com/news-events/press-releases/detail/1192/amd-reports-first-quarter-2024-financial-results",
+    "title": "AMD quarterly results",
+    "body": "AMD: Gaming segment revenue was $922 million, down 48% year-over-year and 33% sequentially",
+    "expected_sentiment": "unfavorable",
+    "id": "historical-amd",
+    "desk_id": "historical-amd",
+    "source": "issuer-archive",
+    "news_mode": "historical_excerpt",
+    "published_at": null,
+    "timestamp_precision": "date",
+    "quote": {
+      "ticker": "AMD",
+      "price": null,
+      "as_of": null,
+      "mode": "unavailable"
+    },
+    "closes": [
+      {
+        "date": "2024-04-02",
+        "close": "178.6999969482422"
+      },
+      {
+        "date": "2024-04-03",
+        "close": "180.77000427246094"
+      },
+      {
+        "date": "2024-04-04",
+        "close": "165.8300018310547"
+      },
+      {
+        "date": "2024-04-05",
+        "close": "170.4199981689453"
+      },
+      {
+        "date": "2024-04-08",
+        "close": "169.89999389648438"
+      },
+      {
+        "date": "2024-04-09",
+        "close": "170.77999877929688"
+      },
+      {
+        "date": "2024-04-10",
+        "close": "167.13999938964844"
+      },
+      {
+        "date": "2024-04-11",
+        "close": "170.5"
+      },
+      {
+        "date": "2024-04-12",
+        "close": "163.27999877929688"
+      },
+      {
+        "date": "2024-04-15",
+        "close": "160.32000732421875"
+      },
+      {
+        "date": "2024-04-16",
+        "close": "163.4600067138672"
+      },
+      {
+        "date": "2024-04-17",
+        "close": "154.02000427246094"
+      },
+      {
+        "date": "2024-04-18",
+        "close": "155.0800018310547"
+      },
+      {
+        "date": "2024-04-19",
+        "close": "146.63999938964844"
+      },
+      {
+        "date": "2024-04-22",
+        "close": "148.63999938964844"
+      },
+      {
+        "date": "2024-04-23",
+        "close": "152.27000427246094"
+      },
+      {
+        "date": "2024-04-24",
+        "close": "151.74000549316406"
+      },
+      {
+        "date": "2024-04-25",
+        "close": "153.75999450683594"
+      },
+      {
+        "date": "2024-04-26",
+        "close": "157.39999389648438"
+      },
+      {
+        "date": "2024-04-29",
+        "close": "160.1999969482422"
+      }
+    ],
+    "history_mode": "historical_daily",
+    "cash_cents": 1000000,
+    "positions": {},
+    "price_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AMD?period1=1709251200&period2=1717200000&interval=1d",
+    "retrieved_at": "2026-12-03T00:16:53.262550+00:00",
+    "price_archive_sha256": "e78738e0f0b06a6f8941c660861b0f184bd8cd18dfee77d65dc53e661c7316e3",
+    "expected_order_allowed": false
+  }
+]

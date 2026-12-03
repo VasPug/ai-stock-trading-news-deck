@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "error": {
+    "code": "API_422",
+    "message": "Extra inputs are not permitted",
+    "detail": {
+      "code": "bad_evaluation_config",
+      "detail": "Extra inputs are not permitted"
+    }
+  }
+}

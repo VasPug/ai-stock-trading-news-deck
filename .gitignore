@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+*.sqlite*
+.runtime/
+ai-news-desk/.apollo/
+ai-news-desk/bundle/src/secrets.yaml
+.DS_Store
+artifacts/
+.ruff_cache/
+.venv/
+ai-news-desk/.claude/
+ai-news-desk/.cursor/
+ai-news-desk/schemas/
+ai-news-desk/AGENTS.md
+ai-news-desk/CLAUDE.md
+ai-news-desk/mockdb-guide.md

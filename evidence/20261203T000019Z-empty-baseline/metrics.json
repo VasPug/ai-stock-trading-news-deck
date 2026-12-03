@@ -1,0 +1,31 @@
+{
+  "label": "empty-baseline",
+  "started_at": "2026-12-03T00:00:15.443079+00:00",
+  "command": [
+    "apollo",
+    "--json",
+    "chat",
+    "Process this news event and record the appropriate simulated outcome.",
+    "--local",
+    ".",
+    "--var",
+    "event.id=accepted",
+    "--trace"
+  ],
+  "exit_code": 0,
+  "client_wall_s": 3.685977041,
+  "authored_tree_sha256": "8c4020d371f0c7afae719b0d326bb2211ecf8575fc5e0c082643abd22a593dc8",
+  "traces": [
+    {
+      "fingerprint": "309e5c427f1e463f9b8a6360cd725b837869cf90f7fffd663cf85dec380919ba",
+      "engine_build": "release:0.11.24+meaning-merge-factory",
+      "runtime_ms": null,
+      "reported_usd": null,
+      "usage": null,
+      "model_calls": null,
+      "wrote": null,
+      "error": null
+    }
+  ],
+  "evidence": "evidence/20261203T000019Z-empty-baseline"
+}

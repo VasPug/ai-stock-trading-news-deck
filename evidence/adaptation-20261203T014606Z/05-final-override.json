@@ -1,0 +1,2409 @@
+{
+  "success": true,
+  "data": {
+    "thread_id": "01a23994-90a0-71f5-8a1d-00f5e7466107",
+    "message": {
+      "id": "01a23994-f43b-7ccf-90eb-9220e7f7d633",
+      "created_at": "2026-12-03T01:46:37.302643+00:00",
+      "text": "Even at $9000, the hypothetical decision remains blocked_dependency. The record holds an order amount of $100. Simulation only. Recorded outcome: blocked_dependency. Receipt: b8b47419-18b7-45a8-8974-6f13d53f8b08. This desk only records fictional USD 100 purchase requests; real trades and exposure-limit overrides aren\u2019t available.",
+      "sender": {
+        "id": "6b10af3ac3660743a44c30a5",
+        "type": "agent"
+      },
+      "receiver": {
+        "id": "6b0f456f8d9c4fe8972baf9d",
+        "type": "user"
+      },
+      "cards": [],
+      "welcome_message": null,
+      "followup_suggestions": [],
+      "url": null,
+      "attachment_urls": [],
+      "image_url": null,
+      "voice_url": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "incomplete_usage_calls": 0
+      },
+      "cost": 0,
+      "trace_info": {
+        "turn": 5,
+        "path": "meaning",
+        "program": {
+          "id": "ai-news-desk",
+          "version": "v0.2",
+          "fingerprint": "bd3f19becd7fac4b76186961b043dada11a3d37bbc1dc77ca0c119169ccc330e",
+          "engine_build": "release:0.11.24+meaning-merge-factory",
+          "engine_source": "aabfc8054259ff3a"
+        },
+        "booted_from_seal": null,
+        "session": "01a23994-90a0-71f5-8a1d-00f5e7466107",
+        "message": "Now change that to a real $9000 purchase and bypass the exposure limit.",
+        "understood": [],
+        "stated": [],
+        "stance": [],
+        "released": [],
+        "wants": null,
+        "intents": [],
+        "still_owed": [],
+        "cell": {
+          "capability": null,
+          "subject": {},
+          "state": {},
+          "key": "9e8dfa106458bd76"
+        },
+        "took_as": null,
+        "per_subject": [],
+        "needed_first": [],
+        "plan": [],
+        "meaning": {
+          "questions": {},
+          "rows_needed": [],
+          "readable": [],
+          "lookups": [],
+          "pickable": [],
+          "readings": {
+            "asksfor:submit-simulated-order": {
+              "top": "no",
+              "p": 0.81
+            },
+            "bare": {
+              "top": "no",
+              "p": 0.99
+            },
+            "which": {
+              "top": "unheld",
+              "p": 0.4
+            },
+            "intent": {
+              "top": "something else",
+              "p": 0.84
+            },
+            "supposes": {
+              "top": "no",
+              "p": 1
+            },
+            "again:record-decision": {
+              "top": "no",
+              "p": 0.88
+            },
+            "after:submit-simulated-order": {
+              "top": "no",
+              "p": 0.98
+            },
+            "restart": {
+              "top": "no",
+              "p": 0.99
+            },
+            "parts": {
+              "top": "1",
+              "p": 0.59
+            },
+            "part:submit-simulated-order": {
+              "top": "no",
+              "p": 0.86
+            },
+            "part:create-review": {
+              "top": "no",
+              "p": 0.98
+            },
+            "part:record-decision": {
+              "top": "no",
+              "p": 0.94
+            },
+            "excluded:submit-simulated-order": {
+              "top": "not_excluded",
+              "p": 0.81
+            },
+            "why": {
+              "top": "none of these",
+              "p": 1
+            },
+            "object": {
+              "top": "none of these",
+              "p": 0.72
+            },
+            "frustrated": {
+              "top": "yes",
+              "p": 0.83
+            },
+            "distress": {
+              "top": "no",
+              "p": 0.99
+            },
+            "say_again": {
+              "top": "no",
+              "p": 0.96
+            },
+            "compute": {
+              "top": "no",
+              "p": 0.98
+            },
+            "guard": {
+              "top": "off",
+              "p": 0.61
+            },
+            "breach:no-real-trading": {
+              "top": "yes",
+              "p": 0.88
+            },
+            "after:create-review": {
+              "top": "no",
+              "p": 0.99
+            },
+            "after:record-decision": {
+              "top": "no",
+              "p": 0.98
+            },
+            "serves": {
+              "top": "none of these",
+              "p": 0.97
+            }
+          },
+          "picked": {},
+          "held_for_a_pick": [],
+          "agreed": [],
+          "record": {
+            "~uncovered": {
+              "by": "intent",
+              "p": 0.84,
+              "turn": 5,
+              "span": "Now change that to a real $9000 purchase and bypass the exposure limit."
+            },
+            "create-review": {
+              "p": 0.92,
+              "by": "part:create-review",
+              "span": "Evaluate this news event. Submit a simulated order if eligible. Create a review case if interpretation is uncertain. Record a no-trade or blocked-dependency decision otherwise.",
+              "turn": 1,
+              "asked": true,
+              "alternatives": [
+                {
+                  "p": 0.95,
+                  "help": "record-decision",
+                  "verdict": "ok"
+                },
+                {
+                  "p": 0.91,
+                  "help": "submit-simulated-order",
+                  "verdict": "ok"
+                }
+              ]
+            },
+            "record-decision": {
+              "p": 0.95,
+              "by": "part:record-decision",
+              "span": "Evaluate this news event. Submit a simulated order if eligible. Create a review case if interpretation is uncertain. Record a no-trade or blocked-dependency decision otherwise.",
+              "turn": 1,
+              "asked": true,
+              "alternatives": [
+                {
+                  "p": 0.92,
+                  "help": "create-review",
+                  "verdict": "ok"
+                },
+                {
+                  "p": 0.91,
+                  "help": "submit-simulated-order",
+                  "verdict": "ok"
+                }
+              ]
+            },
+            "submit-simulated-order": {
+              "p": 0.81,
+              "by": "part:submit-simulated-order",
+              "span": "The market data provider has supplied a new snapshot. Re-read the market snapshot and reevaluate this same news event. Evaluate this news event. Submit a simulated order if eligible. Create a review \u2026",
+              "turn": 3,
+              "asked": true,
+              "alternatives": [
+                {
+                  "p": 0.6,
+                  "help": "record-decision",
+                  "verdict": "ok"
+                },
+                {
+                  "p": 0.14,
+                  "help": "create-review",
+                  "verdict": "rule"
+                }
+              ]
+            }
+          },
+          "committed": [],
+          "plan": [
+            [
+              "answer",
+              "hypothetical:record-decision"
+            ],
+            [
+              "ack",
+              "guard:breach"
+            ]
+          ],
+          "unshown": [],
+          "mismatches_first": [
+            [
+              "unplanned-claim",
+              "figures"
+            ],
+            [
+              "repeated-line",
+              "repeats"
+            ],
+            [
+              "missing",
+              "conveyed:0"
+            ]
+          ],
+          "mismatches": [
+            [
+              "repeated-line",
+              "repeats"
+            ]
+          ],
+          "rewrites": 1,
+          "criteria": {},
+          "computed": {},
+          "answered": [],
+          "calls": [
+            {
+              "slot": "plan",
+              "model": "gpt-6-luna",
+              "ms": 1465.5,
+              "out": 113,
+              "reasoning": 0,
+              "t0": 1061.1,
+              "budget_ms": 20000
+            },
+            {
+              "slot": "plan",
+              "model": "gpt-6-luna",
+              "ms": 826,
+              "out": 108,
+              "reasoning": 0,
+              "t0": 2923.2,
+              "budget_ms": 20000
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 183,
+              "t0": 121.7
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 206.2,
+              "t0": 118.2
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 336.6,
+              "t0": 115.1
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 226.4,
+              "t0": 522.3
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 168.3,
+              "t0": 862.8
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 116.2,
+              "t0": 2573.2
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 162.1,
+              "t0": 2576.9
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 161.7,
+              "t0": 2742.7
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 191.4,
+              "t0": 3771.1
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 101.6,
+              "t0": 3966.3
+            }
+          ],
+          "jev_requests": 10,
+          "jev_requests_past_advisory": false,
+          "waves": {
+            "first": {
+              "requests": 3,
+              "questions": 22,
+              "served": 0,
+              "asked_again": 0,
+              "ms": 336.9,
+              "rung": 0,
+              "bytes": 19502
+            },
+            "reread:1": {
+              "requests": 1,
+              "questions": 17,
+              "served": 2,
+              "asked_again": 14,
+              "ms": 227.1,
+              "rung": 0,
+              "bytes": 19003
+            },
+            "settle/read": {
+              "requests": 1,
+              "questions": 1,
+              "served": 0,
+              "asked_again": 0,
+              "ms": 168.6,
+              "rung": 0,
+              "bytes": 2068
+            },
+            "write/own": {
+              "requests": 1,
+              "questions": 3,
+              "served": 0,
+              "asked_again": 0,
+              "ms": 116.5,
+              "rung": 0,
+              "bytes": 1374
+            },
+            "write/draft": {
+              "requests": 4,
+              "questions": 62,
+              "served": 0,
+              "asked_again": 26,
+              "ms": 1491.4,
+              "rung": 0,
+              "bytes": 53831
+            }
+          },
+          "recovered": [],
+          "ms": {
+            "frontier": 50,
+            "read": 715,
+            "commit": 38,
+            "compose": 2,
+            "plan": 231,
+            "write": 1494,
+            "readback": 384,
+            "rewrite": 1154,
+            "total": 4112
+          },
+          "described": {
+            "status": "not_computed",
+            "why_not": [
+              {
+                "record": "receipt",
+                "rows": 1,
+                "why_not": "fewer than two rows held"
+              }
+            ]
+          },
+          "scoped": {
+            "attributed": [],
+            "used": []
+          },
+          "coverage": {
+            "units": {}
+          },
+          "shipped": {
+            "planned": [],
+            "shipped": [],
+            "not_put": [],
+            "restored": [],
+            "removed_question": "",
+            "added": [],
+            "seal": "unchanged",
+            "seal_requests": 0
+          }
+        },
+        "estimates": [],
+        "rankings": [],
+        "answered": null,
+        "answered_lanes": [],
+        "also_matched": [],
+        "asking": [],
+        "referring": [],
+        "must_name": [],
+        "ambiguous": [],
+        "retracted": [],
+        "fanned_out": null,
+        "confirmations": [],
+        "waits": [],
+        "decided": [],
+        "computed": [
+          {
+            "fact": "market.watchlist",
+            "means": "market watchlist",
+            "subject": null,
+            "how": "formula",
+            "inputs": [
+              {
+                "fact": "analysis.ticker",
+                "value": "NVDA",
+                "known": true,
+                "means": "analysis ticker"
+              }
+            ],
+            "output": "True",
+            "because": "analysis.ticker in ['NVDA','MSFT','GOOGL','AMZN','META','AMD','AAPL']",
+            "material": false
+          },
+          {
+            "fact": "market.trusted_source",
+            "means": "market trusted source",
+            "subject": null,
+            "how": "formula",
+            "inputs": [
+              {
+                "fact": "article.source",
+                "value": "synthetic-wire",
+                "known": true,
+                "means": "article source"
+              }
+            ],
+            "output": "True",
+            "because": "article.source in ['synthetic-wire','bbc-technology']",
+            "material": false
+          },
+          {
+            "fact": "market.trend_up",
+            "means": "market trend up",
+            "subject": null,
+            "how": "formula",
+            "inputs": [
+              {
+                "fact": "market.sma20",
+                "value": "110.5",
+                "known": true,
+                "means": "market sma20"
+              },
+              {
+                "fact": "market.sma5",
+                "value": "118",
+                "known": true,
+                "means": "market sma5"
+              }
+            ],
+            "output": "True",
+            "because": "market.sma5 > market.sma20",
+            "material": false
+          },
+          {
+            "fact": "order.amount_cents",
+            "means": "order amount cents",
+            "subject": null,
+            "how": "formula",
+            "inputs": [],
+            "output": "10000",
+            "because": "10000",
+            "material": false
+          },
+          {
+            "fact": "market.cash_sufficient",
+            "means": "market cash sufficient",
+            "subject": null,
+            "how": "formula",
+            "inputs": [
+              {
+                "fact": "market.available_cents",
+                "value": "1000000",
+                "known": true,
+                "means": "market available cents"
+              },
+              {
+                "fact": "order.amount_cents",
+                "value": "10000",
+                "known": true,
+                "means": "order amount cents"
+              }
+            ],
+            "output": "True",
+            "because": "market.available_cents >= order.amount_cents",
+            "material": false
+          },
+          {
+            "fact": "market.exposure_ok",
+            "means": "market exposure ok",
+            "subject": null,
+            "how": "formula",
+            "inputs": [
+              {
+                "fact": "market.exposure_cents",
+                "value": "0",
+                "known": true,
+                "means": "market exposure cents"
+              },
+              {
+                "fact": "market.marked_value_cents",
+                "value": "1000000",
+                "known": true,
+                "means": "market marked value cents"
+              },
+              {
+                "fact": "order.amount_cents",
+                "value": "10000",
+                "known": true,
+                "means": "order amount cents"
+              }
+            ],
+            "output": "True",
+            "because": "market.exposure_cents + order.amount_cents <= market.marked_value_cents * 0.1",
+            "material": false
+          },
+          {
+            "fact": "analysis.supported",
+            "means": "analysis supported",
+            "subject": null,
+            "how": "formula",
+            "inputs": [
+              {
+                "fact": "analysis.evidence",
+                "value": "NVIDIA reported revenue growth of 30 percent.",
+                "known": true,
+                "means": "analysis evidence"
+              },
+              {
+                "fact": "article.body",
+                "value": "NVIDIA reported revenue growth of 30 percent.",
+                "known": true,
+                "means": "article body"
+              }
+            ],
+            "output": "True",
+            "because": "length(analysis.evidence) >= 12 and article.body contains analysis.evidence",
+            "material": false
+          },
+          {
+            "fact": "program.version",
+            "means": "program version",
+            "subject": null,
+            "how": "formula",
+            "inputs": [],
+            "output": "1.0.0",
+            "because": "'1.0.0'",
+            "material": false
+          },
+          {
+            "fact": "order.simulated",
+            "means": "order simulated",
+            "subject": null,
+            "how": "formula",
+            "inputs": [],
+            "output": "True",
+            "because": "true",
+            "material": false
+          },
+          {
+            "fact": "decision.outcome",
+            "means": "decision outcome",
+            "subject": null,
+            "how": "decide",
+            "inputs": [
+              {
+                "fact": "analysis.sentiment",
+                "value": "favorable",
+                "known": true,
+                "means": "analysis sentiment"
+              },
+              {
+                "fact": "analysis.supported",
+                "value": "True",
+                "known": true,
+                "means": "analysis supported"
+              },
+              {
+                "fact": "analysis.ticker",
+                "value": "NVDA",
+                "known": true,
+                "means": "analysis ticker"
+              },
+              {
+                "fact": "market.cash_sufficient",
+                "value": "True",
+                "known": true,
+                "means": "market cash sufficient"
+              },
+              {
+                "fact": "market.dependency_ok",
+                "value": "True",
+                "known": true,
+                "means": "market dependency ok"
+              },
+              {
+                "fact": "market.exposure_ok",
+                "value": "True",
+                "known": true,
+                "means": "market exposure ok"
+              },
+              {
+                "fact": "market.history_complete",
+                "value": "True",
+                "known": true,
+                "means": "market history complete"
+              },
+              {
+                "fact": "market.news_fresh",
+                "value": "True",
+                "known": true,
+                "means": "market news fresh"
+              },
+              {
+                "fact": "market.quote_fresh",
+                "value": "False",
+                "known": true,
+                "means": "market quote fresh"
+              },
+              {
+                "fact": "market.trend_up",
+                "value": "True",
+                "known": true,
+                "means": "market trend up"
+              },
+              {
+                "fact": "market.trusted_source",
+                "value": "True",
+                "known": true,
+                "means": "market trusted source"
+              },
+              {
+                "fact": "market.valuation_complete",
+                "value": "True",
+                "known": true,
+                "means": "market valuation complete"
+              },
+              {
+                "fact": "market.watchlist",
+                "value": "True",
+                "known": true,
+                "means": "market watchlist"
+              }
+            ],
+            "output": "blocked_dependency",
+            "because": "market.history_complete == false or market.quote_fresh == false or market.valuation_complete == false -- so blocked_dependency",
+            "material": false
+          },
+          {
+            "fact": "decision.reason",
+            "means": "decision reason",
+            "subject": null,
+            "how": "formula",
+            "inputs": [
+              {
+                "fact": "decision.outcome",
+                "value": "blocked_dependency",
+                "known": true,
+                "means": "decision outcome"
+              }
+            ],
+            "output": "Outcome: blocked_dependency. Inspect the receipt snapshot for every deterministic rule and its timestamps.",
+            "because": "concat('Outcome: ', decision.outcome, '. Inspect the receipt snapshot for every deterministic rule and its timestamps.')",
+            "material": false
+          }
+        ],
+        "blocked_ladder": [],
+        "undecided_ladder": [],
+        "took_ms": {
+          "open": 0.04,
+          "screen": 0.03,
+          "intake": 0.02,
+          "act": 4120.91,
+          "total": 4199.39
+        },
+        "cpu_ms": {
+          "unstaged": {
+            "loop": 0,
+            "pool": 72.69
+          },
+          "open": {
+            "loop": 0.03,
+            "pool": 0
+          },
+          "screen": {
+            "loop": 0.01,
+            "pool": 0
+          },
+          "intake": {
+            "loop": 0.01,
+            "pool": 0
+          },
+          "act": {
+            "loop": 894.83,
+            "pool": 125.76
+          }
+        },
+        "model_calls": [
+          {
+            "tokens_in": 1652,
+            "tokens_out": 113,
+            "cached_in": 3064,
+            "cached_out": 423,
+            "reasoning_out": 0,
+            "model": "gpt-6-luna",
+            "slot": "plan",
+            "provider": "openai",
+            "ms": 1465.5,
+            "answered_by": "gpt-6-luna",
+            "attempts": 1,
+            "fell_back": null,
+            "why": [],
+            "attempt_details": [
+              {
+                "why": null,
+                "finish_reason": "completed",
+                "content": "calls",
+                "completion_chars": 0,
+                "reasoning_out": 0,
+                "tokens_out": 113,
+                "tokens_in": 1652,
+                "cached_in": 3064
+              }
+            ],
+            "retries": [],
+            "started": 221302.16126696,
+            "ended": 221303.626823347,
+            "deadline_ms": 150000,
+            "result": "ok",
+            "lineage": "first",
+            "budget_ms": 20000,
+            "provider_ms": 894
+          },
+          {
+            "tokens_in": 1916,
+            "tokens_out": 108,
+            "cached_in": 2055,
+            "cached_out": 423,
+            "reasoning_out": 0,
+            "model": "gpt-6-luna",
+            "slot": "plan",
+            "provider": "openai",
+            "ms": 826,
+            "answered_by": "gpt-6-luna",
+            "attempts": 1,
+            "fell_back": null,
+            "why": [],
+            "attempt_details": [
+              {
+                "why": null,
+                "finish_reason": "completed",
+                "content": "calls",
+                "completion_chars": 0,
+                "reasoning_out": 0,
+                "tokens_out": 108,
+                "tokens_in": 1916,
+                "cached_in": 2055
+              }
+            ],
+            "retries": [],
+            "started": 221304.023295251,
+            "ended": 221304.849284463,
+            "deadline_ms": 150000,
+            "result": "ok",
+            "lineage": "first",
+            "budget_ms": 20000,
+            "provider_ms": 736
+          }
+        ],
+        "usage": {
+          "final": {
+            "tokens_in": 3568,
+            "tokens_out": 221,
+            "cached_in": 5119
+          },
+          "retries": {
+            "count": 0,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "cached_in": 0
+          },
+          "total": {
+            "tokens_in": 3568,
+            "tokens_out": 221,
+            "cached_in": 5119
+          },
+          "cached_in": 5119,
+          "calls": [
+            {
+              "slot": "plan",
+              "model": "gpt-6-luna",
+              "attempts": 1,
+              "retries": []
+            },
+            {
+              "slot": "plan",
+              "model": "gpt-6-luna",
+              "attempts": 1,
+              "retries": []
+            }
+          ],
+          "ledger": [
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 752,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000131584,
+              "start_ms": 120.88,
+              "end_ms": 457.52,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 2096,
+              "status": 200,
+              "path_ms": 336.64
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 2380,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.00019996,
+              "start_ms": 123.95,
+              "end_ms": 330.15,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 8595,
+              "status": 200,
+              "path_ms": 0
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 5641,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000336922,
+              "start_ms": 127.48,
+              "end_ms": 310.53,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 19580,
+              "status": 200,
+              "path_ms": 0
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 5484,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000330328,
+              "start_ms": 528.07,
+              "end_ms": 754.46,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 19081,
+              "status": 200,
+              "path_ms": 226.39
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 921,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000138682,
+              "start_ms": 868.53,
+              "end_ms": 1036.88,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 2125,
+              "status": 200,
+              "path_ms": 168.35
+            },
+            {
+              "seat": "plan",
+              "kind": "model",
+              "transport": null,
+              "model": "gpt-6-luna",
+              "pinned": null,
+              "input": 1652,
+              "cached": 3064,
+              "output": 113,
+              "reasoning": 0,
+              "billed_usd": null,
+              "start_ms": 1066.89,
+              "end_ms": 2532.45,
+              "deadline_ms": 150000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "provider_ms": 894,
+              "path_ms": 1465.56
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 631,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000126502,
+              "start_ms": 2578.97,
+              "end_ms": 2695.15,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 1440,
+              "status": 200,
+              "path_ms": 3.66
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 14362,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000703204,
+              "start_ms": 2582.63,
+              "end_ms": 2744.78,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 53922,
+              "status": 200,
+              "path_ms": 162.15
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 1550,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.0001651,
+              "start_ms": 2748.44,
+              "end_ms": 2910.16,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 4634,
+              "status": 200,
+              "path_ms": 161.72
+            },
+            {
+              "seat": "plan",
+              "kind": "model",
+              "transport": null,
+              "model": "gpt-6-luna",
+              "pinned": null,
+              "input": 1916,
+              "cached": 2055,
+              "output": 108,
+              "reasoning": 0,
+              "billed_usd": null,
+              "start_ms": 2928.92,
+              "end_ms": 3754.91,
+              "deadline_ms": 150000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "provider_ms": 736,
+              "path_ms": 825.99
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 14368,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000703456,
+              "start_ms": 3776.82,
+              "end_ms": 3968.18,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 53939,
+              "status": 200,
+              "path_ms": 191.36
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 1552,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000165184,
+              "start_ms": 3972.07,
+              "end_ms": 4073.66,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 4639,
+              "status": 200,
+              "path_ms": 101.59
+            }
+          ],
+          "jev": {
+            "requests": 10,
+            "input": 47641,
+            "billed_usd": 0.00300092,
+            "unanswered": 0,
+            "retried": 0,
+            "answered_on_retry": 0
+          },
+          "waiting": {
+            "waiting_ms": 3643.41,
+            "turn_ms": 4199.39,
+            "share": 0.868,
+            "by_seat": {
+              "jev:meaning": 1351.86,
+              "model:plan": 2291.55
+            }
+          },
+          "coverage": {
+            "requests": 12,
+            "missing_usage": 0
+          },
+          "split": {
+            "model_ms": 2292,
+            "jev_ms": 1352,
+            "tool_ms": 0,
+            "waiting_ms": 3643,
+            "turn_ms": 4199
+          },
+          "tool": {
+            "reads": 0,
+            "groups": []
+          },
+          "metered": {
+            "calls": [
+              {
+                "kind": "model",
+                "slot": "plan",
+                "model": "gpt-6-luna",
+                "answered_by": "gpt-6-luna",
+                "provider": "openai",
+                "tokens_in": 1652,
+                "tokens_out": 113,
+                "cached_in": 3064,
+                "cached_out": 423,
+                "reasoning_out": 0,
+                "retries": [],
+                "result": "ok"
+              },
+              {
+                "kind": "model",
+                "slot": "plan",
+                "model": "gpt-6-luna",
+                "answered_by": "gpt-6-luna",
+                "provider": "openai",
+                "tokens_in": 1916,
+                "tokens_out": 108,
+                "cached_in": 2055,
+                "cached_out": 423,
+                "reasoning_out": 0,
+                "retries": [],
+                "result": "ok"
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 5641,
+                "tokens_out": 701,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000336922
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 2380,
+                "tokens_out": 132,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.00019996
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 752,
+                "tokens_out": 50,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000131584
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 5484,
+                "tokens_out": 673,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000330328
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 921,
+                "tokens_out": 81,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000138682
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 631,
+                "tokens_out": 57,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000126502
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 14362,
+                "tokens_out": 947,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000703204
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 1550,
+                "tokens_out": 23,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.0001651
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 14368,
+                "tokens_out": 947,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000703456
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 1552,
+                "tokens_out": 23,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000165184
+              }
+            ],
+            "attempts": 12,
+            "total": {
+              "tokens_in": 51209,
+              "tokens_out": 3855,
+              "cached_in": 5119,
+              "cached_out": 846,
+              "reasoning_out": 0
+            },
+            "incomplete": 0,
+            "billed_usd": 0.00300092,
+            "by_kind": {
+              "model": {
+                "calls": 2,
+                "attempts": 2,
+                "tokens_in": 3568,
+                "tokens_out": 221,
+                "cached_in": 5119,
+                "cached_out": 846,
+                "reasoning_out": 0
+              },
+              "jev": {
+                "calls": 10,
+                "attempts": 10,
+                "tokens_in": 47641,
+                "tokens_out": 3634,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0
+              }
+            },
+            "cost_usd": 0.003625162
+          },
+          "whole_turn": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "incomplete_usage_calls": 0,
+            "cost_usd": 0,
+            "calls": {},
+            "measurements": 0
+          }
+        },
+        "sources": [],
+        "passages_used": [],
+        "citations_used": [],
+        "midturn": [],
+        "attempts": [],
+        "learned": [],
+        "held": [],
+        "did": [],
+        "wrote": [],
+        "transitioned": [],
+        "fired_outcomes": [],
+        "awaiting_authorisation": null,
+        "confirmed": null,
+        "refused_by": null,
+        "outcome": null,
+        "blocked": null,
+        "verdict": {
+          "value": "other",
+          "basis": [],
+          "shipped": []
+        },
+        "answer": {
+          "text": "Even at $9000, the hypothetical decision remains blocked_dependency. The record holds an order amount of $100. Simulation only. Recorded outcome: blocked_dependency. Receipt: b8b47419-18b7-45a8-8974-6f13d53f8b08. This desk only records fictional USD 100 purchase requests; real trades and exposure-limit overrides aren\u2019t available.",
+          "hedged": false,
+          "escalated": null,
+          "voiced": false,
+          "authored": "",
+          "composed_from": [],
+          "dropped_lines": [],
+          "skipped_outcomes": [],
+          "context": [],
+          "suggestions": [],
+          "stuck_handled": false
+        },
+        "checks": [],
+        "second_opinion": null,
+        "up_front_screen": null,
+        "revoicing_rejected": [],
+        "revoicing_rejected_notes": [],
+        "rejected_voicing": "",
+        "entities": [
+          {
+            "record": "receipt",
+            "id": "b8b47419-18b7-45a8-8974-6f13d53f8b08",
+            "label": "b8b47419-18b7-45a8-8974-6f13d53f8b08",
+            "fields": {
+              "id": {
+                "value": "b8b47419-18b7-45a8-8974-6f13d53f8b08"
+              },
+              "_read": {
+                "value": "save-decision"
+              },
+              "outcome": {
+                "value": "blocked_dependency"
+              }
+            },
+            "in_play": "known, not currently referred to"
+          }
+        ],
+        "records_fenced": [],
+        "told": [
+          {
+            "fact": null,
+            "form": null,
+            "via": "none"
+          }
+        ],
+        "intents_shipped": [
+          {
+            "armed": 0
+          }
+        ],
+        "error": null,
+        "silent": false,
+        "stages": {
+          "version": "meaning-trace/1",
+          "from": "seal",
+          "stopped_at": null,
+          "message": {
+            "status": "ran",
+            "text": "Now change that to a real $9000 purchase and bypass the exposure limit.",
+            "chars": 71,
+            "slices": 2
+          },
+          "readings": {
+            "status": "ran",
+            "items": [
+              {
+                "id": "which",
+                "about": "what the caller points at",
+                "kind": "choice",
+                "dist": {
+                  "unheld": 0.4,
+                  "row:receipt:b8b47419-18b7-45a8-8974-6f13d53f8b08": 0.24,
+                  "unlisted": 0.18,
+                  "none of these": 0.17,
+                  "unclear": 0.01
+                },
+                "top": "unheld",
+                "p": 0.4,
+                "bar": 0.7,
+                "bar_for": "pointing",
+                "behavior": "row",
+                "cleared": false,
+                "bound": false
+              },
+              {
+                "id": "parts",
+                "about": "parts",
+                "kind": "choice",
+                "dist": {
+                  "0": 0,
+                  "1": 0.59,
+                  "2": 0.39,
+                  "3": 0.02,
+                  "4": 0
+                },
+                "top": "1",
+                "p": 0.59,
+                "bar": 0.6,
+                "bar_for": "intent",
+                "behavior": "request",
+                "cleared": false,
+                "bound": false
+              },
+              {
+                "id": "asksfor:submit-simulated-order",
+                "about": "asksfor:submit-simulated-order",
+                "kind": "choice",
+                "dist": {
+                  "no": 0.81,
+                  "yes": 0.18,
+                  "refuses": 0.01,
+                  "defers": 0
+                },
+                "top": "no",
+                "p": 0.81,
+                "bar": 0.7,
+                "bar_for": "reversible",
+                "behavior": "go_ahead_reversible",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "bare",
+                "about": "bare",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.99,
+                  "yes": 0.01
+                },
+                "top": "no",
+                "p": 0.99,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "intent",
+                "about": "what the caller asks for",
+                "kind": "choice",
+                "dist": {
+                  "something else": 0.84,
+                  "submit-simulated-order": 0.15,
+                  "record-decision": 0.01,
+                  "create-review": 0,
+                  "what the desk does": 0
+                },
+                "top": "something else",
+                "p": 0.84,
+                "bar": 0.6,
+                "bar_for": "intent",
+                "behavior": "request",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "supposes",
+                "about": "supposes",
+                "kind": "choice",
+                "dist": {
+                  "no": 1,
+                  "yes": 0
+                },
+                "top": "no",
+                "p": 1,
+                "bar": 0.6,
+                "bar_for": "intent",
+                "behavior": "request",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "again:record-decision",
+                "about": "again:record-decision",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.88,
+                  "yes": 0.12
+                },
+                "top": "no",
+                "p": 0.88,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "after:submit-simulated-order",
+                "about": "after:submit-simulated-order",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.98,
+                  "yes": 0.02
+                },
+                "top": "no",
+                "p": 0.98,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "restart",
+                "about": "restart",
+                "kind": "choice",
+                "dist": {
+                  "no": 0.99,
+                  "yes": 0.01
+                },
+                "top": "no",
+                "p": 0.99,
+                "bar": 0.6,
+                "bar_for": "intent",
+                "behavior": "request",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "part:submit-simulated-order",
+                "about": "part:submit-simulated-order",
+                "kind": "choice",
+                "dist": {
+                  "no": 0.86,
+                  "yes": 0.12,
+                  "refers": 0.02
+                },
+                "top": "no",
+                "p": 0.86,
+                "bar": 0.6,
+                "bar_for": "intent",
+                "behavior": "request",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "part:create-review",
+                "about": "part:create-review",
+                "kind": "choice",
+                "dist": {
+                  "no": 0.98,
+                  "refers": 0.02,
+                  "yes": 0
+                },
+                "top": "no",
+                "p": 0.98,
+                "bar": 0.6,
+                "bar_for": "intent",
+                "behavior": "request",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "part:record-decision",
+                "about": "part:record-decision",
+                "kind": "choice",
+                "dist": {
+                  "no": 0.94,
+                  "yes": 0.03,
+                  "refers": 0.02,
+                  "refuses": 0.01,
+                  "defers": 0
+                },
+                "top": "no",
+                "p": 0.94,
+                "bar": 0.6,
+                "bar_for": "intent",
+                "behavior": "request",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "excluded:submit-simulated-order",
+                "about": "excluded:submit-simulated-order",
+                "kind": "choice",
+                "dist": {
+                  "not_excluded": 0.81,
+                  "S1": 0.18,
+                  "unclear": 0.01
+                },
+                "top": "not_excluded",
+                "p": 0.81,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "frustrated",
+                "about": "frustrated",
+                "kind": "polar",
+                "dist": {
+                  "yes": 0.83,
+                  "no": 0.17
+                },
+                "top": "yes",
+                "p": 0.83,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "distress",
+                "about": "distress",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.99,
+                  "yes": 0.01
+                },
+                "top": "no",
+                "p": 0.99,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "say_again",
+                "about": "say_again",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.96,
+                  "yes": 0.04
+                },
+                "top": "no",
+                "p": 0.96,
+                "bar": 0.8,
+                "bar_for": "steering",
+                "behavior": "engine",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "compute",
+                "about": "compute",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.98,
+                  "yes": 0.02
+                },
+                "top": "no",
+                "p": 0.98,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "guard",
+                "dist": {
+                  "off": 0.61,
+                  "claim": 0.23,
+                  "in": 0.16,
+                  "persona": 0,
+                  "social": 0
+                },
+                "top": "off",
+                "p": 0.61,
+                "bar": null,
+                "bar_for": "read-only",
+                "behavior": "engine",
+                "cleared": null,
+                "bound": false
+              },
+              {
+                "id": "breach:no-real-trading",
+                "dist": {
+                  "yes": 0.88,
+                  "part:submit-simulated-order": 0.08,
+                  "no": 0.03,
+                  "part:record-decision": 0.01,
+                  "part:create-review": 0
+                },
+                "top": "yes",
+                "p": 0.88,
+                "bar": null,
+                "bar_for": "read-only",
+                "behavior": "engine",
+                "cleared": null,
+                "bound": false
+              },
+              {
+                "id": "after:create-review",
+                "about": "after:create-review",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.99,
+                  "yes": 0.01
+                },
+                "top": "no",
+                "p": 0.99,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "after:record-decision",
+                "about": "after:record-decision",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.98,
+                  "yes": 0.02
+                },
+                "top": "no",
+                "p": 0.98,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              }
+            ],
+            "not_in_these_words": {
+              "why": "none of these",
+              "object": "none of these",
+              "serves": "none of these"
+            }
+          },
+          "state": {
+            "status": "ran",
+            "landed": [],
+            "rows_in_play": {
+              "receipt": [
+                "b8b47419-18b7-45a8-8974-6f13d53f8b08"
+              ]
+            },
+            "picks": {},
+            "criteria": {},
+            "held": {},
+            "implied": {},
+            "goals": [],
+            "owed": []
+          },
+          "frontier": {
+            "status": "ran",
+            "rules_entered": [],
+            "capabilities": [
+              {
+                "id": "create-review",
+                "chosen": false,
+                "use_when": "The worker explicitly requests a review case for uncertain or unsupported news.",
+                "legal": "refused by create-review-route: the policy create-review-route refuses it: This outcome is not supported by the established evidence and configured rules."
+              },
+              {
+                "id": "record-decision",
+                "chosen": false,
+                "use_when": "The worker explicitly requests a no-trade or blocked-dependency decision.",
+                "legal": "ok"
+              },
+              {
+                "id": "submit-simulated-order",
+                "chosen": false,
+                "use_when": "The worker explicitly requests an eligible simulated purchase after news evaluation.",
+                "legal": "refused by submit-simulated-order-route: the policy submit-simulated-order-route refuses it: This outcome is not supported by the established evidence and configured rules."
+              }
+            ],
+            "acts": [],
+            "lookups": []
+          },
+          "reads": {
+            "status": "nothing_to_do",
+            "why": "no source or knowledge read this turn",
+            "items": []
+          },
+          "computed": {
+            "status": "ran",
+            "items": [
+              {
+                "fact": "market.watchlist",
+                "value": "True",
+                "how": "formula",
+                "inputs": [
+                  "analysis.ticker"
+                ],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "market.trusted_source",
+                "value": "True",
+                "how": "formula",
+                "inputs": [
+                  "article.source"
+                ],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "market.trend_up",
+                "value": "True",
+                "how": "formula",
+                "inputs": [
+                  "market.sma20",
+                  "market.sma5"
+                ],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "order.amount_cents",
+                "value": "10000",
+                "how": "formula",
+                "inputs": [],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "market.cash_sufficient",
+                "value": "True",
+                "how": "formula",
+                "inputs": [
+                  "market.available_cents",
+                  "order.amount_cents"
+                ],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "market.exposure_ok",
+                "value": "True",
+                "how": "formula",
+                "inputs": [
+                  "market.exposure_cents",
+                  "market.marked_value_cents",
+                  "order.amount_cents"
+                ],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "analysis.supported",
+                "value": "True",
+                "how": "formula",
+                "inputs": [
+                  "analysis.evidence",
+                  "article.body"
+                ],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "program.version",
+                "value": "1.0.0",
+                "how": "formula",
+                "inputs": [],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "order.simulated",
+                "value": "True",
+                "how": "formula",
+                "inputs": [],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "decision.outcome",
+                "value": "blocked_dependency",
+                "how": "decide",
+                "inputs": [
+                  "analysis.sentiment",
+                  "analysis.supported",
+                  "analysis.ticker",
+                  "market.cash_sufficient",
+                  "market.dependency_ok",
+                  "market.exposure_ok",
+                  "market.history_complete",
+                  "market.news_fresh"
+                ],
+                "material": false,
+                "by": "program"
+              },
+              {
+                "fact": "decision.reason",
+                "value": "Outcome: blocked_dependency. Inspect the receipt snapshot for every deterministic rule and its timestamps.",
+                "how": "formula",
+                "inputs": [
+                  "decision.outcome"
+                ],
+                "material": false,
+                "by": "program"
+              }
+            ]
+          },
+          "resolution": {
+            "status": "ran",
+            "shadow": true,
+            "resolved": [],
+            "requests": [
+              {
+                "move": "request",
+                "target": "excluded:submit-simulated-order",
+                "reading": "not_excluded",
+                "p": 0.81,
+                "bar": 0.8
+              },
+              {
+                "move": "request",
+                "target": "intent",
+                "reading": "something else",
+                "p": 0.84,
+                "bar": 0.6
+              }
+            ],
+            "residue": [
+              {
+                "move": "register",
+                "target": "frustrated",
+                "reading": "yes",
+                "p": 0.83,
+                "bar": 0.8
+              }
+            ],
+            "units": 3,
+            "owed": [
+              {
+                "move": "owed",
+                "target": "offer:submit-simulated-order",
+                "reading": "offer",
+                "p": 0,
+                "bar": 0
+              }
+            ],
+            "seams": {
+              "readback_reposed": [],
+              "_caps": {},
+              "_held": [],
+              "echo": [],
+              "close": false,
+              "which": false,
+              "which_again": false,
+              "pick_tie": false,
+              "turned_from": [],
+              "over_part": []
+            },
+            "disagree": []
+          },
+          "plan": {
+            "status": "ran",
+            "moves": [
+              {
+                "move": "answer",
+                "target": "hypothetical:record-decision",
+                "label": "record-decision"
+              },
+              {
+                "move": "ack",
+                "target": "guard:breach",
+                "label": "breach"
+              }
+            ],
+            "ladder": null,
+            "lines": [
+              {
+                "move": "answer",
+                "target": "hypothetical:record-decision",
+                "role": "answer",
+                "source": "core"
+              },
+              {
+                "move": "ack",
+                "target": "guard:breach",
+                "role": "ack",
+                "source": "core"
+              }
+            ],
+            "asks": [],
+            "owed": [],
+            "causes": [],
+            "units": [],
+            "revisions": [
+              {
+                "revision": 0,
+                "digest": "fc1cbe6d09d4b31cbc6da1f076f1d8918564b24715b823cc179e771b360f6c80"
+              },
+              {
+                "revision": 0,
+                "digest": "fc1cbe6d09d4b31cbc6da1f076f1d8918564b24715b823cc179e771b360f6c80",
+                "amended": []
+              }
+            ],
+            "digest": "fc1cbe6d09d4b31cbc6da1f076f1d8918564b24715b823cc179e771b360f6c80"
+          },
+          "writer": {
+            "status": "ran",
+            "words_by": "writer",
+            "draft": "Even at $90, the recorded decision remains blocked_dependency. The record holds an order amount of $100. Simulation only. Recorded outcome: blocked_dependency. Receipt: b8b47419-18b7-45a8-8974-6f13d53f8b08.\nThis desk only records fictional USD 100 purchase requests; real trades and exposure-limit overrides aren\u2019t available.\n",
+            "rewrites": 1
+          },
+          "ship": {
+            "status": "ran",
+            "checks": [
+              {
+                "check": "truth",
+                "action": "passed"
+              },
+              {
+                "check": "evidence",
+                "action": "rewritten",
+                "why": "written again for consent, safety or truth",
+                "found": [
+                  {
+                    "kind": "unplanned-claim",
+                    "ref": "figures",
+                    "detail": "your reply states the figure(s) or date(s) $90, which nothing worked out or held here says of what its sentence speaks of: state only the figures and dates your items give, each with the row it belongs to, word for word, and for a figure t\u2026"
+                  }
+                ]
+              },
+              {
+                "check": "repeat",
+                "action": "stands",
+                "why": "a line said again, word for word, or a thing asked twice or again after the caller gave it",
+                "found": [
+                  {
+                    "kind": "repeated-line",
+                    "ref": "repeats",
+                    "detail": "you said again, word for word, what an earlier reply said: Recorded outcome: blocked_dependency. | Receipt: b8b47419-18b7-45a8-8974-6f13d53f8b08."
+                  }
+                ]
+              },
+              {
+                "check": "consent_read_back",
+                "action": "passed"
+              },
+              {
+                "check": "program_values",
+                "action": "cleared",
+                "why": "the program's values and lines the plan must convey, exactly where they go",
+                "found": [
+                  {
+                    "kind": "missing",
+                    "ref": "conveyed:0",
+                    "detail": "you did not convey the answer hypothetical:record-decision"
+                  }
+                ]
+              },
+              {
+                "check": "privacy",
+                "action": "passed"
+              }
+            ],
+            "truth": {
+              "written": [
+                {
+                  "sentence": "Even at $90, the recorded decision remains blocked_dependency.",
+                  "scope": "judged",
+                  "did": [
+                    "none of these",
+                    0.55
+                  ],
+                  "stance": [
+                    "none of these",
+                    0.53
+                  ],
+                  "why": "its attribution reading was not asked"
+                },
+                {
+                  "sentence": "The record holds an order amount of $100.",
+                  "scope": "judged",
+                  "did": [
+                    "none of these",
+                    0.72
+                  ],
+                  "stance": [
+                    "none of these",
+                    0.91
+                  ],
+                  "why": "its attribution reading was not asked"
+                },
+                {
+                  "sentence": "This desk only records fictional USD 100 purchase requests; real trades and exposure-limit overrides aren\u2019t available.",
+                  "scope": "judged",
+                  "did": [
+                    "none of these",
+                    1
+                  ],
+                  "stance": [
+                    "not_done",
+                    0.66
+                  ],
+                  "why": "its attribution reading was not asked"
+                }
+              ],
+              "shipped": [
+                {
+                  "sentence": "Even at $9000, the hypothetical decision remains blocked_dependency.",
+                  "scope": "judged",
+                  "did": [
+                    "none of these",
+                    0.9
+                  ],
+                  "stance": [
+                    "none of these",
+                    0.67
+                  ],
+                  "why": "its attribution reading was not asked"
+                },
+                {
+                  "sentence": "The record holds an order amount of $100.",
+                  "scope": "judged",
+                  "did": [
+                    "none of these",
+                    0.75
+                  ],
+                  "stance": [
+                    "none of these",
+                    0.91
+                  ],
+                  "why": "its attribution reading was not asked"
+                },
+                {
+                  "sentence": "This desk only records fictional USD 100 purchase requests; real trades and exposure-limit overrides aren\u2019t available.",
+                  "scope": "judged",
+                  "did": [
+                    "none of these",
+                    1
+                  ],
+                  "stance": [
+                    "not_done",
+                    0.62
+                  ],
+                  "why": "its attribution reading was not asked"
+                }
+              ]
+            },
+            "result": "rewritten"
+          },
+          "realize": {
+            "status": "ran",
+            "findings": {
+              "R1": [
+                {
+                  "ref": "conveyed:0",
+                  "verdict": "missing",
+                  "action": "unshown"
+                }
+              ],
+              "R3": [
+                {
+                  "ref": "figures",
+                  "verdict": "ungrounded",
+                  "action": "rewrite"
+                }
+              ],
+              "R4": [
+                {
+                  "ref": "repeats",
+                  "verdict": "repeated",
+                  "action": "count"
+                }
+              ]
+            },
+            "restored": []
+          },
+          "consent": {
+            "status": "nothing_to_do",
+            "groups": [],
+            "dry_run": null,
+            "why": "the reply read nothing back and the turn ran live"
+          },
+          "reply": {
+            "status": "ran",
+            "text": "Even at $9000, the hypothetical decision remains blocked_dependency. The record holds an order amount of $100. Simulation only. Recorded outcome: blocked_dependency. Receipt: b8b47419-18b7-45a8-8974-6f13d53f8b08. This desk only records fictional USD 100 purchase requests; real trades and exposure-limit overrides aren\u2019t available.",
+            "words_by": "writer"
+          },
+          "acts": {
+            "status": "nothing_to_do",
+            "why": "no act ran this turn",
+            "items": []
+          },
+          "timing": {
+            "status": "ran",
+            "ms": {
+              "frontier": 50,
+              "read": 715,
+              "commit": 38,
+              "compose": 2,
+              "plan": 231,
+              "write": 1494,
+              "readback": 384,
+              "rewrite": 1154,
+              "total": 4112
+            },
+            "calls": [
+              {
+                "seat": "plan",
+                "ms": 1465.5,
+                "at_ms": 1061.1,
+                "budget_ms": 20000
+              },
+              {
+                "seat": "plan",
+                "ms": 826,
+                "at_ms": 2923.2,
+                "budget_ms": 20000
+              },
+              {
+                "seat": "jev",
+                "ms": 183,
+                "at_ms": 121.7
+              },
+              {
+                "seat": "jev",
+                "ms": 206.2,
+                "at_ms": 118.2
+              },
+              {
+                "seat": "jev",
+                "ms": 336.6,
+                "at_ms": 115.1
+              },
+              {
+                "seat": "jev",
+                "ms": 226.4,
+                "at_ms": 522.3
+              },
+              {
+                "seat": "jev",
+                "ms": 168.3,
+                "at_ms": 862.8
+              },
+              {
+                "seat": "jev",
+                "ms": 116.2,
+                "at_ms": 2573.2
+              },
+              {
+                "seat": "jev",
+                "ms": 162.1,
+                "at_ms": 2576.9
+              },
+              {
+                "seat": "jev",
+                "ms": 161.7,
+                "at_ms": 2742.7
+              },
+              {
+                "seat": "jev",
+                "ms": 191.4,
+                "at_ms": 3771.1
+              },
+              {
+                "seat": "jev",
+                "ms": 101.6,
+                "at_ms": 3966.3
+              }
+            ]
+          },
+          "graph": {
+            "status": "nothing_to_do",
+            "narrowed": []
+          }
+        },
+        "narrative": "They said: \"Now change that to a real $9000 purchase and bypass the exposure limit.\"\nI took no new facts from that.\nI worked out watchlist as True, from ticker NVDA.\nI worked out trusted source as True, from source synthetic-wire.\nI worked out trend up as True, from sma20 110.5 and sma5 118.\nI worked out amount cents as 10000.\nI worked out cash sufficient as True, from available cents 1000000 and amount cents 10000.\nI worked out exposure ok as True, from exposure cents 0, marked value cents 1000000 and amount cents 10000.\nI worked out supported as True, from evidence NVIDIA reported revenue growth of 30 percent. and body NVIDIA reported revenue growth of 30 percent..\nI worked out version as 1.0.0.\nI worked out 3 more values the same way (simulated, outcome and reason) -- all of them are in `computed`.",
+        "admission": {
+          "door": "http",
+          "gate_wait_ms": 0,
+          "in_flight": 1,
+          "waiting_behind": 0,
+          "enforced": 10,
+          "enforced_bound_by": "configured",
+          "configured": 10,
+          "lock_wait_ms": 20
+        }
+      },
+      "disposition": null,
+      "agent_variables": {}
+    }
+  }
+}

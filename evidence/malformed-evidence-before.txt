@@ -1,0 +1,17 @@
+.............
+======================================================================
+ERROR: test_unfavorable_or_unsupported_interpretation_refused (test_desk.LedgerTests) (changes={'evidence': 123})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_desk.py", line 87, in test_unfavorable_or_unsupported_interpretation_refused
+    self.submit(**changes)
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_desk.py", line 34, in submit
+    return self.desk.submit_order(body)
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/desk/ledger.py", line 286, in submit_order
+    or len(evidence.strip()) < 12
+AttributeError: 'int' object has no attribute 'strip'
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.334s
+
+FAILED (errors=1)

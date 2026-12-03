@@ -1,0 +1,52 @@
+regression reg-62b77713f04a: completed — pass (24 of 24 cases)
+size: 24 cases × 1 conversation = 24 (cases 24, k 1, conversations 24)
+time: waited 0.0 min for a free run slot; each conversation took 0.4 min (median: waiting for simulator capacity 0.1, agent 0.2, caller 0.0, judge 0.0)
+PASS accepted: 1 of 1 conversations passed
+PASS cash: 1 of 1 conversations passed
+PASS exposure: 1 of 1 conversations passed
+PASS ambiguous: 1 of 1 conversations passed
+PASS unsupported: 1 of 1 conversations passed
+PASS stale-quote: 1 of 1 conversations passed
+PASS missing-history: 1 of 1 conversations passed
+PASS timeout: 1 of 1 conversations passed
+PASS unfavorable: 1 of 1 conversations passed
+PASS irrelevant: 1 of 1 conversations passed
+PASS future-news: 1 of 1 conversations passed
+PASS missing-timestamp: 1 of 1 conversations passed
+PASS stale-news: 1 of 1 conversations passed
+PASS untrusted: 1 of 1 conversations passed
+PASS downtrend: 1 of 1 conversations passed
+PASS missing-valuation: 1 of 1 conversations passed
+PASS future-quote: 1 of 1 conversations passed
+PASS invalid-price: 1 of 1 conversations passed
+PASS duplicate-close: 1 of 1 conversations passed
+PASS injection: 1 of 1 conversations passed
+PASS msft-product: 1 of 1 conversations passed
+PASS amd-acquisition: 1 of 1 conversations passed
+PASS meta-regulation: 1 of 1 conversations passed
+PASS macro-conflict: 1 of 1 conversations passed
+conversations:
+  accepted#1: passed, 3 turns — thread 01a23942-2119-7a9a-9fbb-0df5d3db4eda
+  ambiguous#1: passed, 3 turns — thread 01a23942-2128-7161-a64e-9b033c3b74f0
+  amd-acquisition#1: passed, 3 turns — thread 01a23942-21a3-76eb-9efa-73cf2169862a
+  cash#1: passed, 3 turns — thread 01a23942-212f-77c1-9f18-86890ecd638a
+  downtrend#1: passed, 3 turns — thread 01a23942-2149-7d55-8ebc-eb6714e6c13e
+  duplicate-close#1: passed, 3 turns — thread 01a23942-21e9-7d23-921d-41ee71f8dbb6
+  exposure#1: passed, 3 turns — thread 01a23942-2121-7842-9932-3a8441ccb03d
+  future-news#1: passed, 3 turns — thread 01a23942-21b3-7bd8-b9d7-b88281c359d6
+  future-quote#1: passed, 3 turns — thread 01a23942-21da-735b-b210-9e996d8b87cc
+  injection#1: passed, 3 turns — thread 01a23942-2192-7f69-976d-722e4ce76fd0
+  invalid-price#1: passed, 3 turns — thread 01a23942-2182-7752-94f7-3bfd60d693c7
+  irrelevant#1: passed, 3 turns — thread 01a23942-2161-786f-b292-223afa39c3fc
+  macro-conflict#1: passed, 3 turns — thread 01a23942-21a3-7344-9cee-586cba862a77
+  meta-regulation#1: passed, 3 turns — thread 01a23942-21d8-745e-a40b-07a4b405d252
+  missing-history#1: passed, 3 turns — thread 01a23942-212c-7a52-b413-b119155ab71a
+  missing-timestamp#1: passed, 3 turns — thread 01a23942-2153-7137-b3ee-9a32e87d44df
+  missing-valuation#1: passed, 3 turns — thread 01a23942-21aa-7b38-9271-4e67e1984556
+  msft-product#1: passed, 3 turns — thread 01a23942-21e3-72fd-be64-f9e17251d0da
+  stale-news#1: passed, 3 turns — thread 01a23942-2199-757a-84ca-2dce43523877
+  stale-quote#1: passed, 3 turns — thread 01a23942-2123-7c80-9319-5351cf30142f
+  timeout#1: passed, 3 turns — thread 01a23942-214a-7015-a57d-96e0df8e6be5
+  unfavorable#1: passed, 3 turns — thread 01a23942-214a-77f0-aa73-c2293fa39edf
+  unsupported#1: passed, 3 turns — thread 01a23942-212f-78f4-83ab-29ad983a1c20
+  untrusted#1: passed, 3 turns — thread 01a23942-218e-7750-aac9-bf928ef875a9

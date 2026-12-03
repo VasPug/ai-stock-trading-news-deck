@@ -1,0 +1,122 @@
+[
+  {
+    "id": "accepted",
+    "expected": "simulated_order_accepted",
+    "capability": "submit-simulated-order"
+  },
+  {
+    "id": "cash",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "exposure",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "ambiguous",
+    "expected": "review_required",
+    "capability": "create-review"
+  },
+  {
+    "id": "unsupported",
+    "expected": "review_required",
+    "capability": "create-review"
+  },
+  {
+    "id": "stale_quote",
+    "expected": "blocked_dependency",
+    "capability": "record-decision"
+  },
+  {
+    "id": "missing_history",
+    "expected": "blocked_dependency",
+    "capability": "record-decision"
+  },
+  {
+    "id": "timeout",
+    "expected": "blocked_dependency",
+    "capability": "record-decision"
+  },
+  {
+    "id": "unfavorable",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "irrelevant",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "future_news",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "missing_timestamp",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "stale_news",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "untrusted",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "downtrend",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "missing_valuation",
+    "expected": "blocked_dependency",
+    "capability": "record-decision"
+  },
+  {
+    "id": "future_quote",
+    "expected": "blocked_dependency",
+    "capability": "record-decision"
+  },
+  {
+    "id": "invalid_price",
+    "expected": "blocked_dependency",
+    "capability": "record-decision"
+  },
+  {
+    "id": "duplicate_close",
+    "expected": "blocked_dependency",
+    "capability": "record-decision"
+  },
+  {
+    "id": "injection",
+    "expected": "no_trade",
+    "capability": "record-decision"
+  },
+  {
+    "id": "msft_product",
+    "expected": "simulated_order_accepted",
+    "capability": "submit-simulated-order"
+  },
+  {
+    "id": "amd_acquisition",
+    "expected": "simulated_order_accepted",
+    "capability": "submit-simulated-order"
+  },
+  {
+    "id": "meta_regulation",
+    "expected": "simulated_order_accepted",
+    "capability": "submit-simulated-order"
+  },
+  {
+    "id": "macro_conflict",
+    "expected": "review_required",
+    "capability": "create-review"
+  }
+]

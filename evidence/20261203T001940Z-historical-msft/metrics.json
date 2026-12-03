@@ -1,0 +1,625 @@
+{
+  "label": "historical-msft",
+  "started_at": "2026-12-03T00:19:32.617475+00:00",
+  "command": [
+    "apollo",
+    "--json",
+    "chat",
+    "Evaluate this news event. Submit a simulated order if eligible. Create a review case if interpretation is uncertain. Record a no-trade or blocked-dependency decision otherwise.",
+    "--local",
+    ".",
+    "--var",
+    "event.id=historical-msft",
+    "--trace"
+  ],
+  "exit_code": 0,
+  "client_wall_s": 8.081362166,
+  "authored_tree_sha256": "c46a6780bdecb690c924cef1abeb528253a5770bbad5e4c62bc945814c3830b3",
+  "traces": [
+    {
+      "fingerprint": "bd3f19becd7fac4b76186961b043dada11a3d37bbc1dc77ca0c119169ccc330e",
+      "engine_build": "release:0.11.24+meaning-merge-factory",
+      "runtime_ms": 6215.36,
+      "reported_usd": 0.002386296,
+      "usage": {
+        "final": {
+          "tokens_in": 2526,
+          "tokens_out": 437,
+          "cached_in": 4814
+        },
+        "retries": {
+          "count": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cached_in": 0
+        },
+        "total": {
+          "tokens_in": 2526,
+          "tokens_out": 437,
+          "cached_in": 4814
+        },
+        "cached_in": 4814,
+        "calls": [
+          {
+            "slot": "compose",
+            "model": "gpt-6-luna",
+            "attempts": 1,
+            "retries": []
+          },
+          {
+            "slot": "understand",
+            "model": "gpt-6-luna",
+            "attempts": 1,
+            "retries": []
+          },
+          {
+            "slot": "plan",
+            "model": "gpt-6-luna",
+            "attempts": 1,
+            "retries": []
+          }
+        ],
+        "ledger": [
+          {
+            "seat": "meaning",
+            "kind": "jev",
+            "transport": "gateway",
+            "model": "typesafe-ai/jev-1.14.0",
+            "pinned": true,
+            "input": 3245,
+            "cached": 0,
+            "output": 0,
+            "reasoning": 0,
+            "billed_usd": 0.00023629,
+            "start_ms": 40.37,
+            "end_ms": 292.02,
+            "deadline_ms": 8000,
+            "result": "ok",
+            "lineage": "first",
+            "attempts": 1,
+            "first": "ok",
+            "request_bytes": 11013,
+            "status": 200,
+            "path_ms": 251.65
+          },
+          {
+            "seat": "meaning",
+            "kind": "jev",
+            "transport": "gateway",
+            "model": "typesafe-ai/jev-1.14.0",
+            "pinned": true,
+            "input": 1892,
+            "cached": 0,
+            "output": 0,
+            "reasoning": 0,
+            "billed_usd": 0.000179464,
+            "start_ms": 43.23,
+            "end_ms": 274.82,
+            "deadline_ms": 8000,
+            "result": "ok",
+            "lineage": "first",
+            "attempts": 1,
+            "first": "ok",
+            "request_bytes": 6813,
+            "status": 200,
+            "path_ms": 0
+          },
+          {
+            "seat": "compose",
+            "kind": "model",
+            "transport": null,
+            "model": "gpt-6-luna",
+            "pinned": null,
+            "input": 214,
+            "cached": 1713,
+            "output": 237,
+            "reasoning": 0,
+            "billed_usd": null,
+            "start_ms": 294.06,
+            "end_ms": 1999.55,
+            "deadline_ms": 5000,
+            "result": "ok",
+            "lineage": "first",
+            "attempts": 1,
+            "provider_ms": 1605,
+            "path_ms": 1705.49
+          },
+          {
+            "seat": "meaning",
+            "kind": "jev",
+            "transport": "gateway",
+            "model": "typesafe-ai/jev-1.14.0",
+            "pinned": true,
+            "input": 5549,
+            "cached": 0,
+            "output": 0,
+            "reasoning": 0,
+            "billed_usd": 0.000333058,
+            "start_ms": 2406.05,
+            "end_ms": 2534.17,
+            "deadline_ms": 8000,
+            "result": "ok",
+            "lineage": "first",
+            "attempts": 1,
+            "first": "ok",
+            "request_bytes": 20014,
+            "status": 200,
+            "path_ms": 128.12
+          },
+          {
+            "seat": "understand",
+            "kind": "model",
+            "transport": null,
+            "model": "gpt-6-luna",
+            "pinned": null,
+            "input": 1278,
+            "cached": 0,
+            "output": 88,
+            "reasoning": 0,
+            "billed_usd": null,
+            "start_ms": 2604.33,
+            "end_ms": 3440.38,
+            "deadline_ms": 40000,
+            "result": "ok",
+            "lineage": "first",
+            "attempts": 1,
+            "provider_ms": 393,
+            "first_token_ms": 542.9,
+            "path_ms": 836.05
+          },
+          {
+            "seat": "plan",
+            "kind": "model",
+            "transport": null,
+            "model": "gpt-6-luna",
+            "pinned": null,
+            "input": 1034,
+            "cached": 3101,
+            "output": 112,
+            "reasoning": 0,
+            "billed_usd": null,
+            "start_ms": 4518.64,
+            "end_ms": 5765.21,
+            "deadline_ms": 150000,
+            "result": "ok",
+            "lineage": "first",
+            "attempts": 1,
+            "provider_ms": 983,
+            "path_ms": 1246.57
+          },
+          {
+            "seat": "meaning",
+            "kind": "jev",
+            "transport": "gateway",
+            "model": "typesafe-ai/jev-1.14.0",
+            "pinned": true,
+            "input": 620,
+            "cached": 0,
+            "output": 0,
+            "reasoning": 0,
+            "billed_usd": 0.00012604,
+            "start_ms": 5799.86,
+            "end_ms": 5947.66,
+            "deadline_ms": 8000,
+            "result": "ok",
+            "lineage": "first",
+            "attempts": 1,
+            "first": "ok",
+            "request_bytes": 1458,
+            "status": 200,
+            "path_ms": 1.93
+          },
+          {
+            "seat": "meaning",
+            "kind": "jev",
+            "transport": "gateway",
+            "model": "typesafe-ai/jev-1.14.0",
+            "pinned": true,
+            "input": 16822,
+            "cached": 0,
+            "output": 0,
+            "reasoning": 0,
+            "billed_usd": 0.000806524,
+            "start_ms": 5801.79,
+            "end_ms": 5998.82,
+            "deadline_ms": 8000,
+            "result": "ok",
+            "lineage": "first",
+            "attempts": 1,
+            "first": "ok",
+            "request_bytes": 62470,
+            "status": 200,
+            "path_ms": 197.03
+          },
+          {
+            "seat": "meaning",
+            "kind": "jev",
+            "transport": "gateway",
+            "model": "typesafe-ai/jev-1.14.0",
+            "pinned": true,
+            "input": 2040,
+            "cached": 0,
+            "output": 0,
+            "reasoning": 0,
+            "billed_usd": 0.00018568,
+            "start_ms": 6002.67,
+            "end_ms": 6168.65,
+            "deadline_ms": 8000,
+            "result": "ok",
+            "lineage": "first",
+            "attempts": 1,
+            "first": "ok",
+            "request_bytes": 6505,
+            "status": 200,
+            "path_ms": 165.98
+          }
+        ],
+        "jev": {
+          "requests": 6,
+          "input": 30168,
+          "billed_usd": 0.00186706,
+          "unanswered": 0,
+          "retried": 0,
+          "answered_on_retry": 0
+        },
+        "waiting": {
+          "waiting_ms": 4532.82,
+          "turn_ms": 6215.36,
+          "share": 0.729,
+          "by_seat": {
+            "jev:meaning": 744.71,
+            "model:compose": 1705.49,
+            "model:understand": 836.05,
+            "model:plan": 1246.57
+          }
+        },
+        "coverage": {
+          "requests": 9,
+          "missing_usage": 0
+        },
+        "split": {
+          "model_ms": 3788,
+          "jev_ms": 745,
+          "tool_ms": 1129,
+          "waiting_ms": 5662,
+          "turn_ms": 6215
+        },
+        "tool": {
+          "reads": 8,
+          "groups": [
+            [
+              2026,
+              351,
+              1
+            ],
+            [
+              3451,
+              140,
+              1
+            ],
+            [
+              3628,
+              125,
+              1
+            ],
+            [
+              3758,
+              272,
+              3
+            ],
+            [
+              4243,
+              133,
+              1
+            ],
+            [
+              4379,
+              108,
+              1
+            ]
+          ]
+        },
+        "metered": {
+          "calls": [
+            {
+              "kind": "model",
+              "slot": "compose",
+              "model": "gpt-6-luna",
+              "answered_by": "gpt-6-luna",
+              "provider": "openai",
+              "tokens_in": 214,
+              "tokens_out": 237,
+              "cached_in": 1713,
+              "cached_out": 0,
+              "reasoning_out": 0,
+              "retries": [],
+              "result": "ok"
+            },
+            {
+              "kind": "model",
+              "slot": "understand",
+              "model": "gpt-6-luna",
+              "answered_by": "gpt-6-luna",
+              "provider": "openai",
+              "tokens_in": 1278,
+              "tokens_out": 88,
+              "cached_in": 0,
+              "cached_out": 0,
+              "reasoning_out": 0,
+              "retries": [],
+              "result": "ok"
+            },
+            {
+              "kind": "model",
+              "slot": "plan",
+              "model": "gpt-6-luna",
+              "answered_by": "gpt-6-luna",
+              "provider": "openai",
+              "tokens_in": 1034,
+              "tokens_out": 112,
+              "cached_in": 3101,
+              "cached_out": 0,
+              "reasoning_out": 0,
+              "retries": [],
+              "result": "ok"
+            },
+            {
+              "kind": "jev",
+              "slot": "jev",
+              "model": "typesafe-ai/jev-1.14.0",
+              "answered_by": "typesafe-ai/jev-1.14.0",
+              "provider": "jev",
+              "usage_reported": true,
+              "tokens_in": 1892,
+              "tokens_out": 132,
+              "cached_in": 0,
+              "cached_out": 0,
+              "reasoning_out": 0,
+              "transport": "gateway",
+              "concern": "meaning",
+              "cost_usd": 0.000179464
+            },
+            {
+              "kind": "jev",
+              "slot": "jev",
+              "model": "typesafe-ai/jev-1.14.0",
+              "answered_by": "typesafe-ai/jev-1.14.0",
+              "provider": "jev",
+              "usage_reported": true,
+              "tokens_in": 3245,
+              "tokens_out": 491,
+              "cached_in": 0,
+              "cached_out": 0,
+              "reasoning_out": 0,
+              "transport": "gateway",
+              "concern": "meaning",
+              "cost_usd": 0.00023629
+            },
+            {
+              "kind": "jev",
+              "slot": "jev",
+              "model": "typesafe-ai/jev-1.14.0",
+              "answered_by": "typesafe-ai/jev-1.14.0",
+              "provider": "jev",
+              "usage_reported": true,
+              "tokens_in": 5549,
+              "tokens_out": 745,
+              "cached_in": 0,
+              "cached_out": 0,
+              "reasoning_out": 0,
+              "transport": "gateway",
+              "concern": "meaning",
+              "cost_usd": 0.000333058
+            },
+            {
+              "kind": "jev",
+              "slot": "jev",
+              "model": "typesafe-ai/jev-1.14.0",
+              "answered_by": "typesafe-ai/jev-1.14.0",
+              "provider": "jev",
+              "usage_reported": true,
+              "tokens_in": 620,
+              "tokens_out": 57,
+              "cached_in": 0,
+              "cached_out": 0,
+              "reasoning_out": 0,
+              "transport": "gateway",
+              "concern": "meaning",
+              "cost_usd": 0.00012604
+            },
+            {
+              "kind": "jev",
+              "slot": "jev",
+              "model": "typesafe-ai/jev-1.14.0",
+              "answered_by": "typesafe-ai/jev-1.14.0",
+              "provider": "jev",
+              "usage_reported": true,
+              "tokens_in": 16822,
+              "tokens_out": 1379,
+              "cached_in": 0,
+              "cached_out": 0,
+              "reasoning_out": 0,
+              "transport": "gateway",
+              "concern": "meaning",
+              "cost_usd": 0.000806524
+            },
+            {
+              "kind": "jev",
+              "slot": "jev",
+              "model": "typesafe-ai/jev-1.14.0",
+              "answered_by": "typesafe-ai/jev-1.14.0",
+              "provider": "jev",
+              "usage_reported": true,
+              "tokens_in": 2040,
+              "tokens_out": 42,
+              "cached_in": 0,
+              "cached_out": 0,
+              "reasoning_out": 0,
+              "transport": "gateway",
+              "concern": "meaning",
+              "cost_usd": 0.00018568
+            }
+          ],
+          "attempts": 9,
+          "total": {
+            "tokens_in": 32694,
+            "tokens_out": 3283,
+            "cached_in": 4814,
+            "cached_out": 0,
+            "reasoning_out": 0
+          },
+          "incomplete": 0,
+          "billed_usd": 0.00186706,
+          "by_kind": {
+            "model": {
+              "calls": 3,
+              "attempts": 3,
+              "tokens_in": 2526,
+              "tokens_out": 437,
+              "cached_in": 4814,
+              "cached_out": 0,
+              "reasoning_out": 0
+            },
+            "jev": {
+              "calls": 6,
+              "attempts": 6,
+              "tokens_in": 30168,
+              "tokens_out": 2846,
+              "cached_in": 0,
+              "cached_out": 0,
+              "reasoning_out": 0
+            }
+          },
+          "cost_usd": 0.002386296
+        },
+        "whole_turn": {
+          "input_tokens": 1278,
+          "output_tokens": 88,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "incomplete_usage_calls": 0,
+          "cost_usd": 0.0001718,
+          "calls": {
+            "slot": 1
+          },
+          "measurements": 0
+        }
+      },
+      "model_calls": [
+        {
+          "tokens_in": 214,
+          "tokens_out": 237,
+          "cached_in": 1713,
+          "cached_out": 0,
+          "reasoning_out": 0,
+          "model": "gpt-6-luna",
+          "slot": "compose",
+          "provider": "openai",
+          "ms": 1705.5,
+          "answered_by": "gpt-6-luna",
+          "attempts": 1,
+          "fell_back": null,
+          "why": [],
+          "attempt_details": [
+            {
+              "why": null,
+              "finish_reason": "completed",
+              "content": "calls",
+              "completion_chars": 0,
+              "reasoning_out": 0,
+              "tokens_out": 237,
+              "tokens_in": 214,
+              "cached_in": 1713
+            }
+          ],
+          "retries": [],
+          "started": 216113.342748406,
+          "ended": 216115.048243409,
+          "deadline_ms": 5000,
+          "result": "ok",
+          "lineage": "first",
+          "budget_ms": 20000,
+          "hedge_late_ms": 0,
+          "provider_ms": 1605
+        },
+        {
+          "tokens_in": 1278,
+          "tokens_out": 88,
+          "cached_in": 0,
+          "cached_out": 0,
+          "reasoning_out": 0,
+          "model": "gpt-6-luna",
+          "slot": "understand",
+          "provider": "openai",
+          "ms": 835.61,
+          "answered_by": "gpt-6-luna",
+          "attempts": 1,
+          "fell_back": null,
+          "why": [],
+          "attempt_details": [
+            {
+              "why": null,
+              "finish_reason": "stop",
+              "content": "present",
+              "completion_chars": 331,
+              "reasoning_out": 0,
+              "tokens_out": 88,
+              "tokens_in": 1278,
+              "cached_in": 0
+            }
+          ],
+          "retries": [],
+          "started": 216115.653019662,
+          "ended": 216116.489069154,
+          "deadline_ms": 40000,
+          "result": "ok",
+          "lineage": "first",
+          "budget_ms": 8000,
+          "hedge_late_ms": 0,
+          "provider_ms": 393,
+          "first_token_ms": 542.9
+        },
+        {
+          "tokens_in": 1034,
+          "tokens_out": 112,
+          "cached_in": 3101,
+          "cached_out": 0,
+          "reasoning_out": 0,
+          "model": "gpt-6-luna",
+          "slot": "plan",
+          "provider": "openai",
+          "ms": 1246.6,
+          "answered_by": "gpt-6-luna",
+          "attempts": 1,
+          "fell_back": null,
+          "why": [],
+          "attempt_details": [
+            {
+              "why": null,
+              "finish_reason": "completed",
+              "content": "calls",
+              "completion_chars": 0,
+              "reasoning_out": 0,
+              "tokens_out": 112,
+              "tokens_in": 1034,
+              "cached_in": 3101
+            }
+          ],
+          "retries": [],
+          "started": 216117.567332403,
+          "ended": 216118.813902561,
+          "deadline_ms": 150000,
+          "result": "ok",
+          "lineage": "first",
+          "budget_ms": 20000,
+          "provider_ms": 983
+        }
+      ],
+      "wrote": [
+        "save-decision"
+      ],
+      "error": null
+    }
+  ],
+  "evidence": "evidence/20261203T001940Z-historical-msft"
+}

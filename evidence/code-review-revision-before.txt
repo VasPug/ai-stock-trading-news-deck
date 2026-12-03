@@ -1,0 +1,21 @@
+...FF
+======================================================================
+FAIL: test_stale_decision_retry_cannot_block_a_new_revision (test_adaptation.AdaptationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_adaptation.py", line 77, in test_stale_decision_retry_cannot_block_a_new_revision
+    self.desk.record(dict(self.body, market_revision=0))
+AssertionError: GuardError not raised
+
+======================================================================
+FAIL: test_stale_review_cannot_replace_a_dependency_block (test_adaptation.AdaptationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_adaptation.py", line 85, in test_stale_review_cannot_replace_a_dependency_block
+    self.desk.record(dict(self.body, outcome="review_required", market_revision=0), review=True)
+AssertionError: GuardError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.106s
+
+FAILED (failures=2)

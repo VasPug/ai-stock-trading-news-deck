@@ -1,0 +1,16 @@
+{
+  "success": false,
+  "error": {
+    "code": "API_422",
+    "message": "a test run writes only in the agent's sandbox, and a regression reads only there too; this one would reach outside it: connection 'desk' can write (operation 'article' is a POST), is outside the sandbox (it does not point at this agent's sandbox) and has no stand-in. Give each such connection a stand-in of the same name and operations in build/sandbox/connections.yaml, pointing at the agent's mock database with the conversation's own session key.",
+    "detail": {
+      "code": "outside_the_sandbox",
+      "detail": "a test run writes only in the agent's sandbox, and a regression reads only there too; this one would reach outside it: connection 'desk' can write (operation 'article' is a POST), is outside the sandbox (it does not point at this agent's sandbox) and has no stand-in. Give each such connection a stand-in of the same name and operations in build/sandbox/connections.yaml, pointing at the agent's mock database with the conversation's own session key.",
+      "data": {
+        "reasons": [
+          "connection 'desk' can write (operation 'article' is a POST), is outside the sandbox (it does not point at this agent's sandbox) and has no stand-in"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+policies:
+- id: record-decision-route
+  applies_to:
+  - record-decision
+  requires: decision.outcome in ['no_trade', 'blocked_dependency']
+  otherwise:
+    refuse: This outcome is not supported by the established evidence and configured
+      rules.
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.

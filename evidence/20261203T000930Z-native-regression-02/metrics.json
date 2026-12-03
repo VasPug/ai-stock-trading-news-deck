@@ -1,0 +1,18 @@
+{
+  "label": "native-regression-02",
+  "started_at": "2026-12-03T00:09:29.234080+00:00",
+  "command": [
+    "apollo",
+    "--json",
+    "regress",
+    "--scenarios",
+    "accepted,cash,ambiguous,stale-quote,missing-history,timeout",
+    "--message",
+    "Six-case baseline with native sandbox stand-ins; transaction safety is tested separately"
+  ],
+  "exit_code": 1,
+  "client_wall_s": 1.44928725,
+  "authored_tree_sha256": "c46a6780bdecb690c924cef1abeb528253a5770bbad5e4c62bc945814c3830b3",
+  "traces": [],
+  "evidence": "evidence/20261203T000930Z-native-regression-02"
+}

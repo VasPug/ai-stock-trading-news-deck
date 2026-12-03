@@ -1,0 +1,1 @@
+{"success":true,"data":{"evaluation_id":"eval-b9d22e1eba5c","kind":"evaluation","mode":"guided","status":"queued","queued_ahead":0,"scope":"guided","cases":2,"simulations":2,"judge_model":"openai:gpt-6.1-sol","jev_model":"typesafe-ai/jev","effort":"medium","tests":0,"k":1,"conversations":2,"size":"2 cases × 1 conversation = 2"}}

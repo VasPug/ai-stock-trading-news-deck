@@ -1,0 +1,1 @@
+{"date":"2026-12-02","kind":"apollo_advisor","session_id":"s-8171a1901632","turn_id":"turn-723777414b5b","reported_usd":0.205055,"reported_wall_time_s":50.597,"input_tokens":228428,"output_tokens":1946,"cache_read_tokens":157525,"cache_write_tokens":56072,"scope":"architecture advice only; not serving cost","source":"Apollo advisor CLI result"}

@@ -1,0 +1,13 @@
+E....
+======================================================================
+ERROR: test_cli_delivery_uses_host_identity_and_retains_trace (test_worker.WorkerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_worker.py", line 13, in test_cli_delivery_uses_host_identity_and_retains_trace
+    from desk.worker import deliver_cli
+ImportError: cannot import name 'deliver_cli' from 'desk.worker' (/Users/vasanth/Documents/ChatGPT/Apollo Testing/desk/worker.py)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.026s
+
+FAILED (errors=1)

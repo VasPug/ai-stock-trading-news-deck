@@ -1,0 +1,18 @@
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "default-on-non-caller-fact: 'event.market_revision' has a default_from but is 'given', not the caller's to give. A source fact already has a value; a default is for a blank the caller leaves.",
+    "detail": {
+      "findings": [
+        {
+          "file": "",
+          "path": "default-on-non-caller-fact",
+          "message": "'event.market_revision' has a default_from but is 'given', not the caller's to give. A source fact already has a value; a default is for a blank the caller leaves.",
+          "code": "default-on-non-caller-fact",
+          "level": "error"
+        }
+      ]
+    }
+  }
+}

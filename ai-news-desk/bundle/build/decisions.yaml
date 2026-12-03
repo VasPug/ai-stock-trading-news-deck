@@ -1,0 +1,15 @@
+decisions:
+- id: transactional-ledger
+  date: '2026-12-02'
+  title: Use transactional SQLite for simulated reservations
+  status: accepted
+  kind: technical
+  decided_by: builder
+  context: Owner allows SQLite when the sandbox cannot enforce atomic updates and
+    uniqueness.
+  decision: Keep interpretation and policy in Apollo; enforce cash, freshness, exposure
+    and uniqueness again inside the ledger transaction.
+  alternatives:
+  - Apollo mockdb shared overlay
+  rationale: Apollo advisor confirms the documented mockdb endpoint interface lacks
+    the required atomic transaction and composite uniqueness controls.

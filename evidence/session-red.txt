@@ -1,0 +1,41 @@
+test_dependency_failure_has_no_success_rows (test_service.ServiceTests) ... ERROR
+test_platform_conversations_have_isolated_cash (test_service.ServiceTests) ... ERROR
+test_read_and_order_receipt (test_service.ServiceTests) ... ERROR
+test_requires_bearer_auth (test_service.ServiceTests) ... ERROR
+
+======================================================================
+ERROR: test_dependency_failure_has_no_success_rows (test_service.ServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_service.py", line 17, in setUp
+    self.server=make_server(self.desk,'test-secret',port=0,fixture_sessions=Path(self.tmp.name)/'sessions')
+TypeError: make_server() got an unexpected keyword argument 'fixture_sessions'
+
+======================================================================
+ERROR: test_platform_conversations_have_isolated_cash (test_service.ServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_service.py", line 17, in setUp
+    self.server=make_server(self.desk,'test-secret',port=0,fixture_sessions=Path(self.tmp.name)/'sessions')
+TypeError: make_server() got an unexpected keyword argument 'fixture_sessions'
+
+======================================================================
+ERROR: test_read_and_order_receipt (test_service.ServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_service.py", line 17, in setUp
+    self.server=make_server(self.desk,'test-secret',port=0,fixture_sessions=Path(self.tmp.name)/'sessions')
+TypeError: make_server() got an unexpected keyword argument 'fixture_sessions'
+
+======================================================================
+ERROR: test_requires_bearer_auth (test_service.ServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_service.py", line 17, in setUp
+    self.server=make_server(self.desk,'test-secret',port=0,fixture_sessions=Path(self.tmp.name)/'sessions')
+TypeError: make_server() got an unexpected keyword argument 'fixture_sessions'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.264s
+
+FAILED (errors=4)

@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "error": {
+    "code": "API_422",
+    "message": "simulated_customers_first: simulated customers lead a new agent's build: until the operator approves a test list, a regression starts only once simulated customers have played this same program to the end. Run `evaluate` on it first; one the platform could not finish does not count.",
+    "detail": {
+      "code": "simulated_customers_first",
+      "detail": "simulated_customers_first: simulated customers lead a new agent's build: until the operator approves a test list, a regression starts only once simulated customers have played this same program to the end. Run `evaluate` on it first; one the platform could not finish does not count."
+    }
+  }
+}

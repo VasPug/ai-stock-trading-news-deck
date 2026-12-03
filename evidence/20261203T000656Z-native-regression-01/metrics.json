@@ -1,0 +1,18 @@
+{
+  "label": "native-regression-01",
+  "started_at": "2026-12-03T00:06:55.673702+00:00",
+  "command": [
+    "apollo",
+    "--json",
+    "regress",
+    "--scenarios",
+    "accepted,cash,ambiguous,stale-quote,missing-history,timeout",
+    "--message",
+    "First six behavioral cases; expected action and refusal coverage before broader run"
+  ],
+  "exit_code": 1,
+  "client_wall_s": 1.1221707079999999,
+  "authored_tree_sha256": "fd33fdfea7d8d62baafaff2a51b094c32f6e3092022f3ca06d01427d8cf8c4fc",
+  "traces": [],
+  "evidence": "evidence/20261203T000656Z-native-regression-01"
+}

@@ -1,0 +1,14 @@
+id: ai-news-desk
+schema_version: '2'
+caller:
+  kind: system
+context:
+  given:
+  - event.id
+  - event.market_revision
+  refresh:
+  - event.market_revision
+voice:
+  tone: Plain and precise. Attribute article claims and interpretations. Report only acknowledged
+    receipts.
+  format: plain

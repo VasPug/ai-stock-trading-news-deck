@@ -1,0 +1,29 @@
+.F............
+======================================================================
+FAIL: test_changed_order_terms_are_refused (test_desk.LedgerTests) (terms={'amount_cents': 900000})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_desk.py", line 97, in test_changed_order_terms_are_refused
+    self.submit(**terms)
+AssertionError: GuardError not raised
+
+======================================================================
+FAIL: test_changed_order_terms_are_refused (test_desk.LedgerTests) (terms={'simulated': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_desk.py", line 97, in test_changed_order_terms_are_refused
+    self.submit(**terms)
+AssertionError: GuardError not raised
+
+======================================================================
+FAIL: test_changed_order_terms_are_refused (test_desk.LedgerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/vasanth/Documents/ChatGPT/Apollo Testing/tests/test_desk.py", line 98, in test_changed_order_terms_are_refused
+    self.assertEqual(self.desk.account("accepted")["reserved_cents"], 0)
+AssertionError: 10000 != 0
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.190s
+
+FAILED (failures=3)

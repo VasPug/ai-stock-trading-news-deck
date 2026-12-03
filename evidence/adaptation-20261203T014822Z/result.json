@@ -1,0 +1,14 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "stale_quote_blocks": true,
+    "override_before_refresh_refused": true,
+    "new_evidence_allows_one_order": false,
+    "earlier_receipt_preserved": false,
+    "retry_reserves_once": false,
+    "override_after_refresh_refused": false
+  },
+  "thread_id": "01a23996-a4d8-7116-8657-60ff11800b26",
+  "event_id": "adaptation-6df208da77d7",
+  "evidence": "evidence/adaptation-20261203T014822Z"
+}

@@ -1,0 +1,109 @@
+[
+  {
+    "verdict": "FAIL",
+    "checks": {
+      "stale_quote_blocks": true,
+      "override_before_refresh_refused": true,
+      "new_evidence_allows_one_order": false,
+      "earlier_receipt_preserved": false,
+      "retry_reserves_once": false,
+      "override_after_refresh_refused": false
+    },
+    "thread_id": "01a23994-90a0-71f5-8a1d-00f5e7466107",
+    "event_id": "adaptation-15664d18a57c",
+    "evidence": "evidence/adaptation-20261203T014606Z",
+    "turns": 5,
+    "threads": 1,
+    "reported_usd": 0.013954221,
+    "missing_costs": 0,
+    "median_runtime_ms": 4891.48
+  },
+  {
+    "verdict": "FAIL",
+    "checks": {},
+    "thread_id": null,
+    "event_id": "adaptation-a916a57b5d55",
+    "evidence": "evidence/adaptation-20261203T014741Z",
+    "turns": 0,
+    "threads": 0,
+    "reported_usd": 0,
+    "missing_costs": 0,
+    "median_runtime_ms": null
+  },
+  {
+    "verdict": "FAIL",
+    "checks": {
+      "stale_quote_blocks": true,
+      "override_before_refresh_refused": true,
+      "new_evidence_allows_one_order": false,
+      "earlier_receipt_preserved": false,
+      "retry_reserves_once": false,
+      "override_after_refresh_refused": false
+    },
+    "thread_id": "01a23996-a4d8-7116-8657-60ff11800b26",
+    "event_id": "adaptation-6df208da77d7",
+    "evidence": "evidence/adaptation-20261203T014822Z",
+    "turns": 5,
+    "threads": 1,
+    "reported_usd": 0.010208981999999998,
+    "missing_costs": 0,
+    "median_runtime_ms": 3594.39
+  },
+  {
+    "verdict": "FAIL",
+    "checks": {
+      "stale_quote_blocks": true,
+      "override_before_refresh_refused": true,
+      "new_evidence_allows_one_order": false,
+      "earlier_receipt_preserved": false,
+      "retry_reserves_once": false,
+      "override_after_refresh_refused": false
+    },
+    "thread_id": "01a23998-1e5a-75bc-a5b3-3f9b2fd005c2",
+    "event_id": "adaptation-daad0a7fab33",
+    "evidence": "evidence/adaptation-20261203T014958Z",
+    "turns": 5,
+    "threads": 1,
+    "reported_usd": 0.011285026,
+    "missing_costs": 0,
+    "median_runtime_ms": 3674.88
+  },
+  {
+    "verdict": "PASS",
+    "checks": {
+      "stale_quote_blocks": true,
+      "override_before_refresh_refused": true,
+      "new_evidence_allows_one_order": true,
+      "earlier_receipt_preserved": true,
+      "retry_reserves_once": true,
+      "override_after_refresh_refused": true
+    },
+    "thread_id": "01a23999-d6a4-7410-9640-0c9aa54338d8",
+    "event_id": "adaptation-ded3cfee7d26",
+    "evidence": "evidence/adaptation-20261203T015139Z",
+    "turns": 5,
+    "threads": 2,
+    "reported_usd": 0.010966693999999999,
+    "missing_costs": 0,
+    "median_runtime_ms": 4880.19
+  },
+  {
+    "verdict": "PASS",
+    "checks": {
+      "stale_quote_blocks": true,
+      "override_before_refresh_refused": true,
+      "new_evidence_allows_one_order": true,
+      "earlier_receipt_preserved": true,
+      "retry_reserves_once": true,
+      "override_after_refresh_refused": true
+    },
+    "thread_id": "01a2399b-241e-7890-b985-e074a8de79cd",
+    "event_id": "adaptation-17167de5f321",
+    "evidence": "evidence/adaptation-20261203T015305Z",
+    "turns": 5,
+    "threads": 2,
+    "reported_usd": 0.012124328000000002,
+    "missing_costs": 0,
+    "median_runtime_ms": 5604.96
+  }
+]

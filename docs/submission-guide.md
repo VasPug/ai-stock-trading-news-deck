@@ -1,0 +1,30 @@
+# Submission guide
+
+Start with README.md and docs/design.md. The ZIP is a private review artifact, not a public deployment or submitted email.
+
+## What to inspect
+
+| Evidence | Location | What it establishes |
+|---|---|---|
+| Evaluation scorecards | docs/evaluation-results.md and docs/adaptation-results.md | Passed, failed and unrun cases, version context and limits |
+| Raw Apollo traces and conversations | ai-news-desk/tmp/regressions/, ai-news-desk/tmp/evaluations/ | Actual inputs, interpretations, rules, actions and receipts |
+| Changing-evidence demo | evidence/adaptation-*/ | Original article, provider update, raw turn traces, linked threads, assertions and ledger state |
+| Local tests | tests/ and evidence/local-tests.txt | Atomic reservations, concurrency, freshness, provenance, HTTP and retries |
+| Historical replay | fixtures/historical/ and evidence/historical-results.json | Sourced short news excerpts and pre-event daily closes; no intraday or returns claim |
+| Live worker | evidence/worker/, live-ledger.json and live-metrics.json | Actual live RSS delivery through CLI, persistent outcomes and reported usage |
+| Engineering iteration | docs/improvement-log.md | Failed attempts and fixes, including retained same-thread recovery failures |
+| Costs and latency | Raw trace usage/took_ms, evaluation spend/timing, metrics.json and runs.jsonl | Reported USD and separate runtime/client/evaluation latency; unavailable values remain unknown |
+| Platform feedback and next steps | docs/platform-feedback.md and docs/next-week.md | Reproduction details, known limitations, deferred integrations |
+
+## Reviewer commands
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/report_evidence.py
+python3 scripts/demo_adaptation.py  # needs authenticated Apollo CLI and the desk service
+python3 scripts/package_submission.py
+```
+
+Use the exact worker message and test caller from README for the supported autonomous contract. The generic-request exploratory failures remain visible; they are not counted as successes. Initial market revision is supplied by the host as zero; only a trusted provider update can advance it. A new provider update is delivered as a new processing attempt linked to the same event and ledger. Do not describe this as successful resumption of a closed action in the same Apollo thread.
+
+The adapter and ledger use synthetic market data for the changing-evidence demonstration. Live quotes are unavailable. No real orders, fills or personal financial records are present. The temporary tunnel and local processes are not durable hosting. Verify the reviewers' organization access before submitting. No submission email has been sent.

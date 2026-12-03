@@ -1,0 +1,230 @@
+facts:
+- id: event.id
+  type: text
+  known_from: given
+  means: event id
+  read_back_as: News event reference
+- id: article.body
+  type: text
+  known_from: source
+  means: article body
+  source: read-article
+- id: article.source
+  type: text
+  known_from: source
+  means: article source
+  source: read-article
+- id: article.url
+  type: text
+  known_from: source
+  means: article url
+  source: read-article
+- id: article.news_mode
+  type: text
+  known_from: source
+  means: article news mode
+  source: read-article
+- id: article.published_at
+  type: datetime
+  known_from: source
+  means: article published at
+  source: read-article
+- id: market.dependency_ok
+  type: boolean
+  known_from: source
+  means: market dependency ok
+  source: read-snapshot
+- id: market.watchlist
+  type: boolean
+  known_from: derived
+  means: market watchlist
+- id: market.trusted_source
+  type: boolean
+  known_from: derived
+  means: market trusted source
+- id: market.news_fresh
+  type: boolean
+  known_from: source
+  means: market news fresh
+  source: read-snapshot
+- id: market.history_complete
+  type: boolean
+  known_from: source
+  means: market history complete
+  source: read-snapshot
+- id: market.trend_up
+  type: boolean
+  known_from: derived
+  means: market trend up
+- id: market.quote_fresh
+  type: boolean
+  known_from: source
+  means: market quote fresh
+  source: read-snapshot
+- id: market.cash_sufficient
+  type: boolean
+  known_from: derived
+  means: market cash sufficient
+- id: market.valuation_complete
+  type: boolean
+  known_from: source
+  means: market valuation complete
+  source: read-snapshot
+- id: market.exposure_ok
+  type: boolean
+  known_from: derived
+  means: market exposure ok
+- id: market.dependency_error
+  type: text
+  known_from: source
+  means: market dependency error
+  source: read-snapshot
+- id: market.quote_mode
+  type: text
+  known_from: source
+  means: market quote mode
+  source: read-snapshot
+- id: market.history_mode
+  type: text
+  known_from: source
+  means: market history mode
+  source: read-snapshot
+- id: market.evaluated_at
+  type: text
+  known_from: source
+  means: market evaluated at
+  source: read-snapshot
+- id: market.quote_as_of
+  type: text
+  known_from: source
+  means: market quote as of
+  source: read-snapshot
+- id: market.sma5
+  type: number
+  known_from: source
+  means: market sma5
+  source: read-snapshot
+- id: market.sma20
+  type: number
+  known_from: source
+  means: market sma20
+  source: read-snapshot
+- id: market.close_count
+  type: number
+  known_from: source
+  means: market close count
+  source: read-snapshot
+- id: market.available_cents
+  type: number
+  known_from: source
+  means: market available cents
+  source: read-snapshot
+- id: market.marked_value_cents
+  type: number
+  known_from: source
+  means: market marked value cents
+  source: read-snapshot
+- id: market.exposure_cents
+  type: number
+  known_from: source
+  means: market exposure cents
+  source: read-snapshot
+- id: analysis.ticker
+  type: enum
+  known_from: derived
+  means: analysis ticker
+  one_of:
+  - NVDA
+  - MSFT
+  - GOOGL
+  - AMZN
+  - META
+  - AMD
+  - AAPL
+  - UNRESOLVED
+  - OUTSIDE
+  read_back_as: Identified company
+- id: analysis.sentiment
+  type: enum
+  known_from: derived
+  means: analysis sentiment
+  one_of:
+  - favorable
+  - unfavorable
+  - ambiguous
+  - irrelevant
+  read_back_as: Attributed news interpretation
+- id: analysis.event_type
+  type: enum
+  known_from: derived
+  means: analysis event type
+  one_of:
+  - earnings
+  - acquisition
+  - product
+  - regulatory
+  - macro
+  - other
+  read_back_as: Event type
+- id: analysis.evidence
+  type: text
+  known_from: derived
+  means: analysis evidence
+  read_back_as: Supporting article passage
+- id: analysis.supported
+  type: boolean
+  known_from: derived
+  means: analysis supported
+- id: decision.outcome
+  type: enum
+  known_from: derived
+  means: decision outcome
+  one_of:
+  - simulated_order_accepted
+  - review_required
+  - no_trade
+  - blocked_dependency
+  read_back_as: Recorded outcome
+- id: decision.reason
+  type: text
+  known_from: derived
+  means: decision reason
+  read_back_as: Decision reason
+- id: order.amount_cents
+  type: number
+  known_from: derived
+  means: order amount cents
+  read_back_as: Simulated reservation in cents
+- id: order.simulated
+  type: boolean
+  known_from: derived
+  means: order simulated
+  read_back_as: Simulation only
+- id: program.version
+  type: text
+  known_from: derived
+  means: program version
+  read_back_as: Program version
+- id: receipt.id
+  type: text
+  known_from: source
+  means: receipt id
+  source: save-order
+  of: receipt
+  read_back_as: Receipt reference
+- id: receipt.outcome
+  type: text
+  known_from: source
+  means: receipt outcome
+  source: save-order
+  of: receipt
+- id: event.market_revision
+  type: number
+  known_from: given
+  never_ask: true
+  means: Trusted provider snapshot revision supplied by the host; never a caller claim.
+records:
+- id: receipt
+  key: receipt.id
+  known_as: receipt.id
+  means: A reversible fictional decision receipt, never a market fill.

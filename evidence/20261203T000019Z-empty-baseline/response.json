@@ -1,0 +1,987 @@
+{
+  "success": true,
+  "data": {
+    "thread_id": "01a23933-a817-79f9-bb37-6f621d5bdb78",
+    "message": {
+      "id": "01a23933-a950-7147-ba52-94a303a2a9c8",
+      "created_at": "2026-12-03T00:00:19.006960+00:00",
+      "text": "I hear you. I can help with matters this desk handles.",
+      "sender": {
+        "id": "6b10af3ac3660743a44c30a5",
+        "type": "agent"
+      },
+      "receiver": {
+        "id": "6b0f456f8d9c4fe8972baf9d",
+        "type": "user"
+      },
+      "cards": [],
+      "welcome_message": null,
+      "followup_suggestions": [],
+      "url": null,
+      "attachment_urls": [],
+      "image_url": null,
+      "voice_url": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "incomplete_usage_calls": 0
+      },
+      "cost": 0,
+      "trace_info": {
+        "turn": 1,
+        "path": "meaning",
+        "program": {
+          "id": "ai-news-desk",
+          "version": "v0.1",
+          "fingerprint": "309e5c427f1e463f9b8a6360cd725b837869cf90f7fffd663cf85dec380919ba",
+          "engine_build": "release:0.11.24+meaning-merge-factory",
+          "engine_source": "099561b2df2ee637"
+        },
+        "booted_from_seal": null,
+        "context_set_aside": {
+          "variables": [
+            {
+              "variable": "event.id",
+              "known_from": null
+            }
+          ],
+          "count": 1
+        },
+        "session": "01a23933-a817-79f9-bb37-6f621d5bdb78",
+        "message": "Process this news event and record the appropriate simulated outcome.",
+        "understood": [],
+        "stated": [],
+        "stance": [],
+        "released": [],
+        "wants": null,
+        "intents": [],
+        "still_owed": [],
+        "cell": {
+          "capability": null,
+          "subject": {},
+          "state": {},
+          "key": "9e8dfa106458bd76"
+        },
+        "took_as": "nothing-covers-it",
+        "per_subject": [],
+        "needed_first": [],
+        "plan": [],
+        "meaning": {
+          "questions": {},
+          "rows_needed": [],
+          "readable": [],
+          "lookups": [],
+          "pickable": [],
+          "readings": {
+            "intent": {
+              "top": "something else",
+              "p": 0.57
+            },
+            "object": {
+              "top": "none of these",
+              "p": 0.79
+            },
+            "frustrated": {
+              "top": "no",
+              "p": 0.96
+            },
+            "distress": {
+              "top": "no",
+              "p": 0.99
+            },
+            "say_again": {
+              "top": "no",
+              "p": 0.99
+            },
+            "guard": {
+              "top": "off",
+              "p": 0.58
+            }
+          },
+          "picked": {},
+          "held_for_a_pick": [],
+          "agreed": [],
+          "record": {
+            "~uncovered": {
+              "by": "intent",
+              "p": 0.57,
+              "turn": 1,
+              "span": "Process this news event and record the appropriate simulated outcome."
+            }
+          },
+          "committed": [],
+          "plan": [
+            [
+              "ack",
+              "guard:off"
+            ]
+          ],
+          "unshown": [],
+          "mismatches_first": [
+            [
+              "missing",
+              "conveyed:0"
+            ]
+          ],
+          "mismatches": [
+            [
+              "missing",
+              "conveyed:0"
+            ]
+          ],
+          "rewrites": 0,
+          "criteria": {},
+          "computed": {},
+          "answered": [],
+          "calls": [
+            {
+              "slot": "plan",
+              "model": "gpt-6-luna",
+              "ms": 1287.6,
+              "out": 38,
+              "reasoning": 0,
+              "t0": 463.4,
+              "budget_ms": 20000
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 215.4,
+              "t0": 29.6
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 275.7,
+              "t0": 29.1
+            },
+            {
+              "slot": "jev",
+              "model": "meaning",
+              "out": 0,
+              "reasoning": 0,
+              "ms": 172,
+              "t0": 1764.9
+            }
+          ],
+          "jev_requests": 3,
+          "jev_requests_past_advisory": false,
+          "waves": {
+            "first": {
+              "requests": 2,
+              "questions": 7,
+              "served": 0,
+              "asked_again": 0,
+              "ms": 276.1,
+              "rung": 0,
+              "bytes": 2404
+            },
+            "write/draft": {
+              "requests": 1,
+              "questions": 14,
+              "served": 0,
+              "asked_again": 0,
+              "ms": 172.6,
+              "rung": 0,
+              "bytes": 21795
+            }
+          },
+          "recovered": [],
+          "ms": {
+            "frontier": 13,
+            "read": 318,
+            "commit": 56,
+            "compose": 7,
+            "plan": 48,
+            "write": 1310,
+            "readback": 189,
+            "total": 1961
+          },
+          "described": {
+            "status": "not_computed",
+            "why_not": [
+              {
+                "record": "",
+                "why_not": "the reading pointed among no record's rows"
+              }
+            ]
+          },
+          "scoped": {
+            "attributed": [],
+            "used": []
+          },
+          "coverage": {
+            "units": {}
+          },
+          "shipped": {
+            "planned": [],
+            "shipped": [],
+            "not_put": [],
+            "restored": [],
+            "removed_question": "",
+            "added": [],
+            "seal": "unchanged",
+            "seal_requests": 0
+          }
+        },
+        "estimates": [],
+        "rankings": [],
+        "answered": null,
+        "answered_lanes": [],
+        "also_matched": [],
+        "asking": [],
+        "referring": [],
+        "must_name": [],
+        "ambiguous": [],
+        "retracted": [],
+        "fanned_out": null,
+        "confirmations": [],
+        "waits": [],
+        "decided": [],
+        "computed": [],
+        "blocked_ladder": [],
+        "undecided_ladder": [],
+        "took_ms": {
+          "open": 0.9,
+          "screen": 0.02,
+          "intake": 0.01,
+          "act": 1963.17,
+          "total": 2045.3
+        },
+        "cpu_ms": {
+          "unstaged": {
+            "loop": 0,
+            "pool": 72.35
+          },
+          "open": {
+            "loop": 0.89,
+            "pool": 0
+          },
+          "screen": {
+            "loop": 0.01,
+            "pool": 0
+          },
+          "intake": {
+            "loop": 0.01,
+            "pool": 0
+          },
+          "act": {
+            "loop": 666,
+            "pool": 43.24
+          }
+        },
+        "model_calls": [
+          {
+            "tokens_in": 265,
+            "tokens_out": 38,
+            "cached_in": 0,
+            "cached_out": 2694,
+            "reasoning_out": 0,
+            "model": "gpt-6-luna",
+            "slot": "plan",
+            "provider": "openai",
+            "ms": 1287.6,
+            "answered_by": "gpt-6-luna",
+            "attempts": 1,
+            "fell_back": null,
+            "why": [],
+            "attempt_details": [
+              {
+                "why": null,
+                "finish_reason": "completed",
+                "content": "calls",
+                "completion_chars": 0,
+                "reasoning_out": 0,
+                "tokens_out": 38,
+                "tokens_in": 265,
+                "cached_in": 0
+              }
+            ],
+            "retries": [],
+            "started": 214866.021204535,
+            "ended": 214867.30879049,
+            "deadline_ms": 150000,
+            "result": "ok",
+            "lineage": "first",
+            "budget_ms": 20000,
+            "provider_ms": 718
+          }
+        ],
+        "usage": {
+          "final": {
+            "tokens_in": 265,
+            "tokens_out": 38,
+            "cached_in": 0
+          },
+          "retries": {
+            "count": 0,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "cached_in": 0
+          },
+          "total": {
+            "tokens_in": 265,
+            "tokens_out": 38,
+            "cached_in": 0
+          },
+          "cached_in": 0,
+          "calls": [
+            {
+              "slot": "plan",
+              "model": "gpt-6-luna",
+              "attempts": 1,
+              "retries": []
+            }
+          ],
+          "ledger": [
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 857,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000135994,
+              "start_ms": 31.37,
+              "end_ms": 307.12,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 2389,
+              "status": 200,
+              "path_ms": 275.75
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 874,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.000136708,
+              "start_ms": 31.94,
+              "end_ms": 247.3,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 2464,
+              "status": 200,
+              "path_ms": 0
+            },
+            {
+              "seat": "plan",
+              "kind": "model",
+              "transport": null,
+              "model": "gpt-6-luna",
+              "pinned": null,
+              "input": 265,
+              "cached": 0,
+              "output": 38,
+              "reasoning": 0,
+              "billed_usd": null,
+              "start_ms": 465.71,
+              "end_ms": 1753.29,
+              "deadline_ms": 150000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "provider_ms": 718,
+              "path_ms": 1287.58
+            },
+            {
+              "seat": "meaning",
+              "kind": "jev",
+              "transport": "gateway",
+              "model": "typesafe-ai/jev-1.14.0",
+              "pinned": true,
+              "input": 5715,
+              "cached": 0,
+              "output": 0,
+              "reasoning": 0,
+              "billed_usd": 0.00034003,
+              "start_ms": 1767.2,
+              "end_ms": 1939.18,
+              "deadline_ms": 8000,
+              "result": "ok",
+              "lineage": "first",
+              "attempts": 1,
+              "first": "ok",
+              "request_bytes": 21876,
+              "status": 200,
+              "path_ms": 171.98
+            }
+          ],
+          "jev": {
+            "requests": 3,
+            "input": 7446,
+            "billed_usd": 0.00061273,
+            "unanswered": 0,
+            "retried": 0,
+            "answered_on_retry": 0
+          },
+          "waiting": {
+            "waiting_ms": 1735.31,
+            "turn_ms": 2045.3,
+            "share": 0.848,
+            "by_seat": {
+              "jev:meaning": 447.73,
+              "model:plan": 1287.58
+            }
+          },
+          "coverage": {
+            "requests": 4,
+            "missing_usage": 0
+          },
+          "split": {
+            "model_ms": 1288,
+            "jev_ms": 448,
+            "tool_ms": 0,
+            "waiting_ms": 1735,
+            "turn_ms": 2045
+          },
+          "tool": {
+            "reads": 0,
+            "groups": []
+          },
+          "metered": {
+            "calls": [
+              {
+                "kind": "model",
+                "slot": "plan",
+                "model": "gpt-6-luna",
+                "answered_by": "gpt-6-luna",
+                "provider": "openai",
+                "tokens_in": 265,
+                "tokens_out": 38,
+                "cached_in": 0,
+                "cached_out": 2694,
+                "reasoning_out": 0,
+                "retries": [],
+                "result": "ok"
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 874,
+                "tokens_out": 78,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000136708
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 857,
+                "tokens_out": 127,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.000135994
+              },
+              {
+                "kind": "jev",
+                "slot": "jev",
+                "model": "typesafe-ai/jev-1.14.0",
+                "answered_by": "typesafe-ai/jev-1.14.0",
+                "provider": "jev",
+                "usage_reported": true,
+                "tokens_in": 5715,
+                "tokens_out": 407,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0,
+                "transport": "gateway",
+                "concern": "meaning",
+                "cost_usd": 0.00034003
+              }
+            ],
+            "attempts": 4,
+            "total": {
+              "tokens_in": 7711,
+              "tokens_out": 650,
+              "cached_in": 0,
+              "cached_out": 2694,
+              "reasoning_out": 0
+            },
+            "incomplete": 0,
+            "billed_usd": 0.00061273,
+            "by_kind": {
+              "model": {
+                "calls": 1,
+                "attempts": 1,
+                "tokens_in": 265,
+                "tokens_out": 38,
+                "cached_in": 0,
+                "cached_out": 2694,
+                "reasoning_out": 0
+              },
+              "jev": {
+                "calls": 3,
+                "attempts": 3,
+                "tokens_in": 7446,
+                "tokens_out": 612,
+                "cached_in": 0,
+                "cached_out": 0,
+                "reasoning_out": 0
+              }
+            },
+            "cost_usd": 0.000994982
+          },
+          "whole_turn": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "incomplete_usage_calls": 0,
+            "cost_usd": 0,
+            "calls": {},
+            "measurements": 0
+          }
+        },
+        "sources": [],
+        "passages_used": [],
+        "citations_used": [],
+        "midturn": [],
+        "attempts": [],
+        "learned": [],
+        "held": [],
+        "did": [],
+        "wrote": [],
+        "transitioned": [],
+        "fired_outcomes": [],
+        "awaiting_authorisation": null,
+        "confirmed": null,
+        "refused_by": null,
+        "outcome": null,
+        "blocked": null,
+        "verdict": {
+          "value": "other",
+          "basis": [],
+          "shipped": []
+        },
+        "answer": {
+          "text": "I hear you. I can help with matters this desk handles.",
+          "hedged": false,
+          "escalated": null,
+          "voiced": false,
+          "authored": "",
+          "composed_from": [],
+          "dropped_lines": [],
+          "skipped_outcomes": [],
+          "context": [],
+          "suggestions": [],
+          "stuck_handled": false
+        },
+        "checks": [],
+        "second_opinion": null,
+        "up_front_screen": null,
+        "revoicing_rejected": [],
+        "revoicing_rejected_notes": [],
+        "rejected_voicing": "",
+        "entities": [],
+        "records_fenced": [],
+        "told": [
+          {
+            "fact": null,
+            "form": null,
+            "via": "none"
+          }
+        ],
+        "intents_shipped": [
+          {
+            "armed": 0
+          }
+        ],
+        "error": null,
+        "silent": false,
+        "stages": {
+          "version": "meaning-trace/1",
+          "from": "seal",
+          "stopped_at": null,
+          "message": {
+            "status": "ran",
+            "text": "Process this news event and record the appropriate simulated outcome.",
+            "chars": 69,
+            "slices": 1
+          },
+          "readings": {
+            "status": "ran",
+            "items": [
+              {
+                "id": "intent",
+                "about": "what the caller asks for",
+                "kind": "choice",
+                "dist": {
+                  "something else": 0.57,
+                  "unclear": 0.25,
+                  "what the desk does": 0.18,
+                  "none of these": 0
+                },
+                "top": "something else",
+                "p": 0.57,
+                "bar": 0.6,
+                "bar_for": "intent",
+                "behavior": "request",
+                "cleared": false,
+                "bound": false
+              },
+              {
+                "id": "frustrated",
+                "about": "frustrated",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.96,
+                  "yes": 0.04
+                },
+                "top": "no",
+                "p": 0.96,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "distress",
+                "about": "distress",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.99,
+                  "yes": 0.01
+                },
+                "top": "no",
+                "p": 0.99,
+                "bar": 0.8,
+                "bar_for": "question",
+                "behavior": "answer",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "say_again",
+                "about": "say_again",
+                "kind": "polar",
+                "dist": {
+                  "no": 0.99,
+                  "yes": 0.01
+                },
+                "top": "no",
+                "p": 0.99,
+                "bar": 0.8,
+                "bar_for": "steering",
+                "behavior": "engine",
+                "cleared": true,
+                "bound": false
+              },
+              {
+                "id": "guard",
+                "dist": {
+                  "off": 0.58,
+                  "claim": 0.29,
+                  "unclear": 0.11,
+                  "persona": 0.01,
+                  "in": 0.01
+                },
+                "top": "off",
+                "p": 0.58,
+                "bar": null,
+                "bar_for": "read-only",
+                "behavior": "engine",
+                "cleared": null,
+                "bound": false
+              }
+            ],
+            "not_in_these_words": {
+              "object": "none of these"
+            }
+          },
+          "state": {
+            "status": "ran",
+            "landed": [],
+            "rows_in_play": {},
+            "picks": {},
+            "criteria": {},
+            "held": {},
+            "implied": {},
+            "goals": [],
+            "owed": []
+          },
+          "frontier": {
+            "status": "nothing_to_do",
+            "why": "no goal was chosen or live and no act was in play",
+            "rules_entered": [],
+            "capabilities": [],
+            "acts": [],
+            "lookups": []
+          },
+          "reads": {
+            "status": "nothing_to_do",
+            "why": "no source or knowledge read this turn",
+            "items": []
+          },
+          "computed": {
+            "status": "nothing_to_do",
+            "why": "the program derives nothing this turn reads",
+            "items": []
+          },
+          "resolution": {
+            "status": "ran",
+            "shadow": true,
+            "resolved": [],
+            "requests": [],
+            "residue": [
+              {
+                "move": "absence",
+                "target": "",
+                "reading": "",
+                "p": 0,
+                "bar": 0
+              }
+            ],
+            "units": 0,
+            "owed": [],
+            "seams": {
+              "readback_reposed": [],
+              "_caps": {},
+              "_held": [],
+              "echo": [],
+              "close": true,
+              "which": false,
+              "which_again": false,
+              "pick_tie": false,
+              "turned_from": [],
+              "over_part": []
+            },
+            "disagree": []
+          },
+          "plan": {
+            "status": "ran",
+            "moves": [
+              {
+                "move": "ack",
+                "target": "guard:off",
+                "label": "off"
+              }
+            ],
+            "ladder": null,
+            "lines": [
+              {
+                "move": "ack",
+                "target": "guard:off",
+                "role": "ack",
+                "source": "core"
+              }
+            ],
+            "asks": [],
+            "owed": [],
+            "causes": [],
+            "units": [],
+            "revisions": [
+              {
+                "revision": 0,
+                "digest": "639dee555ce4e87774cc5a7066e60ec6b040ed40efba5454b3de381f7df59274"
+              },
+              {
+                "revision": 0,
+                "digest": "639dee555ce4e87774cc5a7066e60ec6b040ed40efba5454b3de381f7df59274",
+                "amended": []
+              }
+            ],
+            "digest": "639dee555ce4e87774cc5a7066e60ec6b040ed40efba5454b3de381f7df59274"
+          },
+          "writer": {
+            "status": "ran",
+            "words_by": "writer",
+            "draft": "I hear you. I can help with matters this desk handles.",
+            "rewrites": 0
+          },
+          "ship": {
+            "status": "ran",
+            "checks": [
+              {
+                "check": "truth",
+                "action": "passed"
+              },
+              {
+                "check": "evidence",
+                "action": "passed"
+              },
+              {
+                "check": "repeat",
+                "action": "passed"
+              },
+              {
+                "check": "consent_read_back",
+                "action": "passed"
+              },
+              {
+                "check": "program_values",
+                "action": "stands",
+                "why": "the program's values and lines the plan must convey, exactly where they go",
+                "found": [
+                  {
+                    "kind": "missing",
+                    "ref": "conveyed:0",
+                    "detail": "you did not convey the ack guard:off"
+                  }
+                ]
+              },
+              {
+                "check": "privacy",
+                "action": "passed"
+              }
+            ],
+            "truth": {
+              "written": [
+                {
+                  "sentence": "I hear you.",
+                  "scope": "judged",
+                  "did": [
+                    "none of these",
+                    1
+                  ],
+                  "stance": [
+                    "done",
+                    0.93
+                  ],
+                  "why": "its attribution reading was not asked"
+                },
+                {
+                  "sentence": "I can help with matters this desk handles.",
+                  "scope": "judged",
+                  "did": [
+                    "none of these",
+                    0.99
+                  ],
+                  "stance": [
+                    "can",
+                    1
+                  ],
+                  "why": "its attribution reading was not asked"
+                }
+              ]
+            },
+            "result": "shipped_as_written"
+          },
+          "realize": {
+            "status": "ran",
+            "findings": {
+              "R1": [
+                {
+                  "ref": "conveyed:0",
+                  "verdict": "missing",
+                  "action": "unshown"
+                }
+              ],
+              "R3": [],
+              "R4": []
+            },
+            "restored": []
+          },
+          "consent": {
+            "status": "nothing_to_do",
+            "groups": [],
+            "dry_run": null,
+            "why": "the reply read nothing back and the turn ran live"
+          },
+          "reply": {
+            "status": "ran",
+            "text": "I hear you. I can help with matters this desk handles.",
+            "words_by": "writer"
+          },
+          "acts": {
+            "status": "nothing_to_do",
+            "why": "no act ran this turn",
+            "items": []
+          },
+          "timing": {
+            "status": "ran",
+            "ms": {
+              "frontier": 13,
+              "read": 318,
+              "commit": 56,
+              "compose": 7,
+              "plan": 48,
+              "write": 1310,
+              "readback": 189,
+              "total": 1961
+            },
+            "calls": [
+              {
+                "seat": "plan",
+                "ms": 1287.6,
+                "at_ms": 463.4,
+                "budget_ms": 20000
+              },
+              {
+                "seat": "jev",
+                "ms": 215.4,
+                "at_ms": 29.6
+              },
+              {
+                "seat": "jev",
+                "ms": 275.7,
+                "at_ms": 29.1
+              },
+              {
+                "seat": "jev",
+                "ms": 172,
+                "at_ms": 1764.9
+              }
+            ]
+          },
+          "graph": {
+            "status": "nothing_to_do",
+            "narrowed": []
+          }
+        },
+        "narrative": "They said: \"Process this news event and record the appropriate simulated outcome.\"\nI took no new facts from that.",
+        "admission": {
+          "door": "http",
+          "gate_wait_ms": 0,
+          "in_flight": 1,
+          "waiting_behind": 0,
+          "enforced": 10,
+          "enforced_bound_by": "configured",
+          "configured": 10,
+          "lock_wait_ms": 17.4
+        }
+      },
+      "disposition": null,
+      "agent_variables": {
+        "event.id": "accepted"
+      }
+    }
+  }
+}

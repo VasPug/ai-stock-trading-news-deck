@@ -1,0 +1,17 @@
+test_accept_reserves_without_fill (test_desk.LedgerTests) ... ok
+test_concurrent_duplicate_reserves_once (test_desk.LedgerTests) ... ok
+test_dependency_timeout_never_becomes_fixture_success (test_desk.LedgerTests) ... ok
+test_distinct_events_cannot_race_past_exposure (test_desk.LedgerTests) ... ok
+test_event_id_collision_does_not_replace_evidence (test_desk.LedgerTests) ... ok
+test_quote_rechecked_at_commit (test_desk.LedgerTests) ... ok
+test_refusals_leave_cash_unchanged (test_desk.LedgerTests) ... ok
+test_retry_after_commit_returns_identical_receipt (test_desk.LedgerTests) ... ok
+test_review_and_decision_idempotent (test_desk.LedgerTests) ... ok
+test_simulation_can_be_voided_without_refunding_twice (test_desk.LedgerTests) ... ok
+test_twenty_completed_closes_only (test_desk.LedgerTests) ... ok
+test_unfavorable_or_unsupported_interpretation_refused (test_desk.LedgerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.741s
+
+OK

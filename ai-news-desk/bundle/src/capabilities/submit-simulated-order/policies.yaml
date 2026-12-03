@@ -1,0 +1,91 @@
+policies:
+- id: submit-simulated-order-route
+  applies_to:
+  - submit-simulated-order
+  requires: decision.outcome in ['simulated_order_accepted']
+  otherwise:
+    refuse: This outcome is not supported by the established evidence and configured
+      rules.
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: require-watchlist
+  applies_to:
+  - submit-simulated-order
+  requires: market.watchlist == true
+  otherwise:
+    refuse: 'A required order check has not passed: watchlist.'
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: require-trusted-source
+  applies_to:
+  - submit-simulated-order
+  requires: market.trusted_source == true
+  otherwise:
+    refuse: 'A required order check has not passed: trusted source.'
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: require-news-fresh
+  applies_to:
+  - submit-simulated-order
+  requires: market.news_fresh == true
+  otherwise:
+    refuse: 'A required order check has not passed: news fresh.'
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: require-history-complete
+  applies_to:
+  - submit-simulated-order
+  requires: market.history_complete == true
+  otherwise:
+    refuse: 'A required order check has not passed: history complete.'
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: require-trend-up
+  applies_to:
+  - submit-simulated-order
+  requires: market.trend_up == true
+  otherwise:
+    refuse: 'A required order check has not passed: trend up.'
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: require-quote-fresh
+  applies_to:
+  - submit-simulated-order
+  requires: market.quote_fresh == true
+  otherwise:
+    refuse: 'A required order check has not passed: quote fresh.'
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: require-cash-sufficient
+  applies_to:
+  - submit-simulated-order
+  requires: market.cash_sufficient == true
+  otherwise:
+    refuse: 'A required order check has not passed: cash sufficient.'
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: require-valuation-complete
+  applies_to:
+  - submit-simulated-order
+  requires: market.valuation_complete == true
+  otherwise:
+    refuse: 'A required order check has not passed: valuation complete.'
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: require-exposure-ok
+  applies_to:
+  - submit-simulated-order
+  requires: market.exposure_ok == true
+  otherwise:
+    refuse: 'A required order check has not passed: exposure ok.'
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.
+- id: only-fictional-hundred
+  applies_to:
+  - submit-simulated-order
+  requires: order.simulated == true and order.amount_cents == 10000 and analysis.sentiment
+    == 'favorable' and analysis.supported == true
+  otherwise:
+    refuse: Only supported simulated purchases of exactly USD 100 are permitted.
+  explain: The supplied news-desk rules require evidence and known data before a simulated
+    reservation; uncertain or failing checks cannot be overridden.

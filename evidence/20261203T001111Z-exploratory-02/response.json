@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "data": {
+    "evaluation_id": "eval-4d43f131d82a",
+    "kind": "evaluation",
+    "mode": "guided",
+    "status": "queued",
+    "queued_ahead": 0,
+    "scope": "guided",
+    "cases": 5,
+    "simulations": 5,
+    "judge_model": "openai:gpt-6.1-sol",
+    "jev_model": "typesafe-ai/jev",
+    "effort": "medium",
+    "tests": 0,
+    "k": 1,
+    "conversations": 5,
+    "size": "5 cases \u00d7 1 conversation = 5"
+  }
+}

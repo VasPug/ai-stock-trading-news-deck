@@ -1,0 +1,144 @@
+sources:
+- id: read-article
+  kind: system_of_record
+  means: Immutable source article and attribution retained by the ingestion worker.
+  holds:
+  - article.body
+  - article.source
+  - article.url
+  - article.news_mode
+  - article.published_at
+  keyed_by:
+    event_id: event.id
+  connection: desk
+  endpoint: article
+- id: read-snapshot
+  kind: system_of_record
+  means: Deterministic price, timestamp and fictional portfolio checks, with source modes.
+  holds:
+  - market.dependency_ok
+  - market.news_fresh
+  - market.history_complete
+  - market.quote_fresh
+  - market.valuation_complete
+  - market.dependency_error
+  - market.quote_mode
+  - market.history_mode
+  - market.evaluated_at
+  - market.quote_as_of
+  - market.sma5
+  - market.sma20
+  - market.close_count
+  - market.available_cents
+  - market.marked_value_cents
+  - market.exposure_cents
+  keyed_by:
+    event_id: event.id
+    ticker: analysis.ticker
+    revision: event.market_revision
+  connection: desk
+  endpoint: snapshot
+- id: save-order
+  kind: system_of_record
+  means: Stores an auditable reversible simulated outcome; never sends a brokerage order.
+  writes: receipt
+  reversible: true
+  identified_by:
+  - event_id
+  - ticker
+  - market_revision
+  connection: desk
+  endpoint: order
+  body: &id001
+    event_id: event.id
+    ticker: analysis.ticker
+    sentiment: analysis.sentiment
+    evidence: analysis.evidence
+    event_type: analysis.event_type
+    program_version: program.version
+    outcome: decision.outcome
+    reason: decision.reason
+    amount_cents: order.amount_cents
+    simulated: order.simulated
+    market_revision: event.market_revision
+  internal:
+  - sentiment
+  - evidence
+  - event_type
+  - program_version
+  - outcome
+  - reason
+  - amount_cents
+  - simulated
+  holds:
+  - receipt.id
+  - receipt.outcome
+  map:
+    receipt_id: id
+  errors:
+  - id: ledger-refused
+    when: status == 409
+    means: The transactional ledger refused the request; no new reservation was made.
+    recover: refuse
+- id: save-review
+  kind: system_of_record
+  means: Stores an auditable reversible simulated outcome; never sends a brokerage order.
+  writes: receipt
+  reversible: true
+  identified_by:
+  - event_id
+  - ticker
+  - market_revision
+  connection: desk
+  endpoint: review
+  body: *id001
+  internal:
+  - sentiment
+  - evidence
+  - event_type
+  - program_version
+  - outcome
+  - reason
+  - amount_cents
+  - simulated
+  holds:
+  - receipt.id
+  - receipt.outcome
+  map:
+    receipt_id: id
+  errors:
+  - id: ledger-refused
+    when: status == 409
+    means: The transactional ledger refused the request; no new reservation was made.
+    recover: refuse
+- id: save-decision
+  kind: system_of_record
+  means: Stores an auditable reversible simulated outcome; never sends a brokerage order.
+  writes: receipt
+  reversible: true
+  identified_by:
+  - event_id
+  - ticker
+  - market_revision
+  connection: desk
+  endpoint: decision
+  body: *id001
+  internal:
+  - sentiment
+  - evidence
+  - event_type
+  - program_version
+  - outcome
+  - reason
+  - amount_cents
+  - simulated
+  holds:
+  - receipt.id
+  - receipt.outcome
+  map:
+    receipt_id: id
+  errors:
+  - id: ledger-refused
+    when: status == 409
+    means: The transactional ledger refused the request; no new reservation was made.
+    recover: refuse

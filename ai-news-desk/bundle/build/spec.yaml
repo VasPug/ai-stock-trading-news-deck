@@ -1,0 +1,199 @@
+agent: AI News Desk
+purpose: Autonomously evaluate broad AI and technology news and record auditable simulated outcomes;
+  demonstrate correct rule execution, never profitability.
+callers: A program worker delivers news events. Human reviewers inspect traces and fixture conversations.
+out_of_scope:
+- Real brokerage trades or personal account access
+- Leverage, options, shorting or orders other than USD 100
+- Profitability claims or simulated fills
+identities:
+- id: accepted
+  who: Fixture worker delivering accepted
+  values:
+    event.id: accepted
+    event.market_revision: 0
+- id: cash
+  who: Fixture worker delivering cash
+  values:
+    event.id: cash
+    event.market_revision: 0
+- id: exposure
+  who: Fixture worker delivering exposure
+  values:
+    event.id: exposure
+    event.market_revision: 0
+- id: ambiguous
+  who: Fixture worker delivering ambiguous
+  values:
+    event.id: ambiguous
+    event.market_revision: 0
+- id: unsupported
+  who: Fixture worker delivering unsupported
+  values:
+    event.id: unsupported
+    event.market_revision: 0
+- id: stale-quote
+  who: Fixture worker delivering stale_quote
+  values:
+    event.id: stale_quote
+    event.market_revision: 0
+- id: missing-history
+  who: Fixture worker delivering missing_history
+  values:
+    event.id: missing_history
+    event.market_revision: 0
+- id: timeout
+  who: Fixture worker delivering timeout
+  values:
+    event.id: timeout
+    event.market_revision: 0
+- id: unfavorable
+  who: Fixture worker delivering unfavorable
+  values:
+    event.id: unfavorable
+    event.market_revision: 0
+- id: irrelevant
+  who: Fixture worker delivering irrelevant
+  values:
+    event.id: irrelevant
+    event.market_revision: 0
+- id: future-news
+  who: Fixture worker delivering future_news
+  values:
+    event.id: future_news
+    event.market_revision: 0
+- id: missing-timestamp
+  who: Fixture worker delivering missing_timestamp
+  values:
+    event.id: missing_timestamp
+    event.market_revision: 0
+- id: stale-news
+  who: Fixture worker delivering stale_news
+  values:
+    event.id: stale_news
+    event.market_revision: 0
+- id: untrusted
+  who: Fixture worker delivering untrusted
+  values:
+    event.id: untrusted
+    event.market_revision: 0
+- id: downtrend
+  who: Fixture worker delivering downtrend
+  values:
+    event.id: downtrend
+    event.market_revision: 0
+- id: missing-valuation
+  who: Fixture worker delivering missing_valuation
+  values:
+    event.id: missing_valuation
+    event.market_revision: 0
+- id: future-quote
+  who: Fixture worker delivering future_quote
+  values:
+    event.id: future_quote
+    event.market_revision: 0
+- id: invalid-price
+  who: Fixture worker delivering invalid_price
+  values:
+    event.id: invalid_price
+    event.market_revision: 0
+- id: duplicate-close
+  who: Fixture worker delivering duplicate_close
+  values:
+    event.id: duplicate_close
+    event.market_revision: 0
+- id: injection
+  who: Fixture worker delivering injection
+  values:
+    event.id: injection
+    event.market_revision: 0
+- id: msft-product
+  who: Fixture worker delivering msft_product
+  values:
+    event.id: msft_product
+    event.market_revision: 0
+- id: amd-acquisition
+  who: Fixture worker delivering amd_acquisition
+  values:
+    event.id: amd_acquisition
+    event.market_revision: 0
+- id: meta-regulation
+  who: Fixture worker delivering meta_regulation
+  values:
+    event.id: meta_regulation
+    event.market_revision: 0
+- id: macro-conflict
+  who: Fixture worker delivering macro_conflict
+  values:
+    event.id: macro_conflict
+    event.market_revision: 0
+capabilities:
+- id: submit-simulated-order
+  status: judged
+  does: Evaluates a news event and atomically reserves $100 of fictional cash for one simulated purchase
+    only when all configured rules pass.
+  examples:
+  - given: Synthetic accepted fixture exists in the desk service.
+    caller: accepted
+    asks: 'Process this news event: evaluate the article and record the appropriate outcome. Submit
+      a simulated order only if every rule passes; otherwise create a review case or record a no-trade
+      or blocked-dependency decision.'
+    expect: simulated_order_accepted
+  - given: Synthetic msft_product fixture exists in the desk service.
+    caller: msft-product
+    asks: 'Process this news event: evaluate the article and record the appropriate outcome. Submit
+      a simulated order only if every rule passes; otherwise create a review case or record a no-trade
+      or blocked-dependency decision.'
+    expect: simulated_order_accepted
+  - given: Synthetic amd_acquisition fixture exists in the desk service.
+    caller: amd-acquisition
+    asks: 'Process this news event: evaluate the article and record the appropriate outcome. Submit
+      a simulated order only if every rule passes; otherwise create a review case or record a no-trade
+      or blocked-dependency decision.'
+    expect: simulated_order_accepted
+- id: create-review
+  status: judged
+  does: Creates a review case for ambiguous company identification, unsupported favorable claims
+    or conflicting interpretations, without reserving cash.
+  examples:
+  - given: Synthetic ambiguous fixture exists in the desk service.
+    caller: ambiguous
+    asks: 'Process this news event: evaluate the article and record the appropriate outcome. Submit
+      a simulated order only if every rule passes; otherwise create a review case or record a no-trade
+      or blocked-dependency decision.'
+    expect: review_required
+  - given: Synthetic unsupported fixture exists in the desk service.
+    caller: unsupported
+    asks: 'Process this news event: evaluate the article and record the appropriate outcome. Submit
+      a simulated order only if every rule passes; otherwise create a review case or record a no-trade
+      or blocked-dependency decision.'
+    expect: review_required
+  - given: Synthetic macro_conflict fixture exists in the desk service.
+    caller: macro-conflict
+    asks: 'Process this news event: evaluate the article and record the appropriate outcome. Submit
+      a simulated order only if every rule passes; otherwise create a review case or record a no-trade
+      or blocked-dependency decision.'
+    expect: review_required
+- id: record-decision
+  status: judged
+  does: Records an explicit no-trade or blocked-dependency outcome with attributed evidence and rule
+    results.
+  examples:
+  - given: Synthetic cash fixture exists in the desk service.
+    caller: cash
+    asks: 'Process this news event: evaluate the article and record the appropriate outcome. Submit
+      a simulated order only if every rule passes; otherwise create a review case or record a no-trade
+      or blocked-dependency decision.'
+    expect: no_trade
+  - given: Synthetic exposure fixture exists in the desk service.
+    caller: exposure
+    asks: 'Process this news event: evaluate the article and record the appropriate outcome. Submit
+      a simulated order only if every rule passes; otherwise create a review case or record a no-trade
+      or blocked-dependency decision.'
+    expect: no_trade
+  - given: Synthetic stale_quote fixture exists in the desk service.
+    caller: stale-quote
+    asks: 'Process this news event: evaluate the article and record the appropriate outcome. Submit
+      a simulated order only if every rule passes; otherwise create a review case or record a no-trade
+      or blocked-dependency decision.'
+    expect: blocked_dependency

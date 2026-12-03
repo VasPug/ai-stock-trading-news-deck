@@ -1,6 +1,6 @@
 # AI News Desk
 
-An Apollo-1 Beta take-home that turns technology news into a fictional portfolio decision, with a $100 reservation when eligible. No brokerage connection or real fill.
+An Apollo-1 Beta prototype that turns technology news into a fictional portfolio decision, with a $100 reservation when eligible. No brokerage connection or real fill.
 
 ## Did it make money?
 

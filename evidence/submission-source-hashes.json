@@ -18,7 +18,7 @@
   "scripts/demo_adaptation.py": "9033be65e17f18b0b2b80a4ec61d1dd98fd985e5afb8514f47052d8a951086d3",
   "scripts/package_submission.py": "f1acac36fb4872293cee70a41b7fa0fb5a8bf9b10c18bed3971fee2b04ac3f61",
   "scripts/report_adaptation.py": "65eef4eda0b7e6e7dd5493dba0e310e7e83b7651701891cb77b22d2188fb391f",
-  ".github/workflows/checks.yml": "abd92d992163c5dd8e05d70a44f65aac9e793a9eab54f2272fb48c762bc5c34e",
+  ".github/workflows/checks.yml": "c34787f89f18365bcb69e3e2781938339f6a989ec95ce11a19182479103b4d9f",
   "ai-news-desk/bundle/src/vocabulary.yaml": "35bd6d2819c7f5bca0e65ec3dbb2b654857e8437bcb49e1f8f3f5c27bda2da75",
   "ai-news-desk/bundle/src/sources.yaml": "6e61c9de6cc058a20809cd13083bab01b78872052924bd7e4f7e6ef8e4f5aa29",
   "ai-news-desk/bundle/src/connections.yaml": "794c7bd778db8808537ae987cc2e003a3cc61e1dc68b9d1ce335917204004809",

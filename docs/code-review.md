@@ -14,3 +14,5 @@ Cleanup keeps the implementation small: one shared revision check, no new framew
 The existing native Apollo evaluation results remain historical records for the unchanged declaration tree. Local tests cover these backend fixes; CI verifies the committed repository. Generic-request clarification, same-thread closed-action resumption, temporary hosting and unverified live Events API delivery remain documented limitations, not silently waived review findings.
 
 Follow-up independent review confirmed both findings resolved with no remaining actionable issues in the targeted scope. All 15 focused adaptation/worker tests passed during re-review. The full local suite and GitHub CI are recorded separately. Removed the unused PyYAML development dependency; Ruff is the only development package.
+
+The first CI attempt did not run tests: `ubuntu-latest` resolved to Ubuntu 26.04, whose setup-python manifest lacks Python 3.9. Pinned Ubuntu 22.04, verified against the official Python distribution manifest, so the declared minimum Python version remains tested instead of silently dropping it.

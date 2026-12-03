@@ -7,7 +7,7 @@ A private Apollo-1 Beta take-home that turns technology news into an auditable *
 ## What it does
 
 1. A worker saves a BBC technology RSS excerpt and delivers its event ID to Apollo.
-2. Apollo identifies one of seven watched companies, classifies the development, and quotes exact supporting text. Declared rules choose an order, no trade, dependency block, or review.
+2. Apollo identifies a watched company or marks it unresolved/outside, classifies the development, and quotes exact supporting text. Declared rules choose an order, no trade, dependency block, or review.
 3. The service checks the order rules again inside a SQLite transaction. It stores a receipt; retries return the same result.
 
 A simulated purchase needs trusted news no more than 24 hours old, a favorable supported interpretation, 20 completed closes with SMA5 > SMA20, a quote no more than 15 minutes old, at least $100 available, and post-order ticker exposure at most 10%. Missing or future timestamps fail. See the [declarations](ai-news-desk/bundle/src), [worker](desk/worker.py), and [ledger](desk/ledger.py).

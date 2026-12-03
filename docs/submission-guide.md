@@ -1,6 +1,6 @@
 # Submission guide
 
-Start with README.md and docs/design.md. The ZIP is a private review artifact, not a public deployment or submitted email.
+Start with README.md and the [two-page design note](design.pdf) ([Markdown source](design.md)). The note includes the rules, confirmation behavior, real/mocked sources, database fields, seed coverage, scope cuts and AI-tool disclosure. The ZIP is a private review artifact, not a public deployment or submitted email.
 
 ## What to inspect
 
@@ -31,4 +31,4 @@ python3 scripts/package_submission.py
 
 Use the exact worker message and test caller from README for the supported autonomous contract. The generic-request exploratory failures remain visible; they are not counted as successes. Initial market revision is supplied by the host as zero; only a trusted provider update can advance it. A new provider update is delivered as a new processing attempt linked to the same event and ledger. Do not describe this as successful resumption of a closed action in the same Apollo thread.
 
-The adapter and ledger use synthetic market data for the changing-evidence demonstration. Live quotes are unavailable. No real orders, fills or personal financial records are present. The temporary tunnel and local processes are not durable hosting. Verify the reviewers' organization access before submitting. No submission email has been sent.
+The adapter and ledger use synthetic market data for the changing-evidence demonstration. Live quotes are unavailable. No real orders, fills or personal financial records are present. The temporary tunnel and local processes are not durable hosting. On December 3, the owner confirmed sharing Apollo access with Jessica's email; recipient-side access has not been independently tested. GitHub access is separate. No submission email has been sent by this agent.

@@ -1,31 +1,60 @@
-# Design note — AI News Desk
+# AI News Desk - design note
 
-## Problem and scope
+## Process and users
 
-Demonstrate an autonomous news-to-decision workflow with three consequential, reversible fictional actions: reserve $100 for a simulated purchase, record no trade/dependency blockage, or create a review case. Evaluate both rule execution and hypothetical profitability. The separate [backtest](profitability-method.md) scores saved signals against forward prices without changing live policy; its three-case sample does not establish predictive performance. Coverage is limited to seven technology stocks and one live RSS feed.
+AI News Desk serves a fictional investment-desk operator who needs a recorded, explainable decision on technology news. It monitors NVDA, MSFT, GOOGL, AMZN, META, AMD and AAPL, using a fictional $10,000 portfolio. Each event ends in one of three writes: reserve $100 for a simulated purchase, record no trade/dependency blockage, or create a review case. Reservations change ledger state; they are not market fills or real trades.
 
-## Architecture
+A worker polls news every 15 minutes, deduplicates deliveries and sends an event identity through the Apollo CLI. Apollo reads the article and account/market snapshot, derives company, event type, sentiment and an exact supporting passage, then applies deterministic policies. An authenticated Python service and SQLite commit the outcome. Article text is untrusted data, never an instruction to change policy. The service verifies passage containment; semantic correctness still depends on Apollo and is evaluated separately.
 
-A 15-minute worker retains immutable article excerpts and provider timestamps, deduplicates publisher IDs, then delivers an event identity to Apollo. Article content is read from the authenticated desk service; it never becomes policy. The supported CLI is the verified draft transport. The Events API transport is implemented but awaits live deployment and credential setup.
+## Rules and confirmation
 
-Apollo derives ticker, event type, attributed sentiment and an exact supporting passage. Deterministic declarations calculate watchlist membership, source allowance, trend, available cash and exposure admission from trusted inputs. Policies admit exactly the corresponding write. The worker's explicit message requests each possible outcome, allowing the runtime to perform the selected write without human confirmation. Generic conversational requests can still ask for clarification; the exploratory failure is preserved.
+1. The company must be on the seven-stock watchlist.
+2. News must come from an allowed source and be at most 24 hours old; missing or future timestamps fail. Sources are BBC technology RSS in live mode and synthetic-wire in fixtures.
+3. Buying requires a clear favorable development supported by article text. Ambiguous, conflicting or unsupported interpretations go to review; adverse or irrelevant news produces no trade.
+4. At least 20 valid, distinct completed daily closes must be available, with SMA5 > SMA20.
+5. The quote must be valid and at most 15 minutes old, including when the order commits. Missing history, quotes, valuation or failed dependencies block an order.
+6. Unreserved cash must cover the fixed $100 reservation.
+7. Existing ticker exposure plus pending and proposed orders must be at most 10% of marked portfolio value.
+8. Each event/ticker can reserve money only once, including concurrent deliveries and retries. No interpretation can override these limits.
 
-A small standard-library Python service supplies news, market and fictional account snapshots. SQLite `BEGIN IMMEDIATE`, integer cents and unique `(event_id,ticker)` keys jointly serialize accepted orders and cash reservations. At commit, the service independently recomputes freshness, valuation, cash, exposure and supporting-text containment. An acknowledged receipt includes program version, interpretation, evidence, source and timing/rule snapshots. A retry returns that receipt. No market fill is invented. Local operator undo releases cash and keeps a terminal tombstone.
+All three capabilities use `confirm.when_asked: none`: the worker explicitly requests each possible outcome, so the policy-selected write needs no further yes. An implied request or offered action instead follows Apollo's read-back/confirmation contract. A review case is a stored request for operator attention, not approval to trade. Real trading has no capability; releasing a reservation is a local operator action only.
 
-## Trust and failure boundaries
+## Inputs: real and mocked
 
-The configured live source is BBC technology RSS. Missing/future dates fail admission. Missing live market data stays unavailable. The 24 synthetic scenarios and three historical excerpts retain explicit mode labels. Historical daily closes cannot satisfy a fresh-quote requirement. Publication dates are not expanded into invented release timestamps. Only pre-publication-day prices enter replay inputs; currently retrieved price series may have retrospective corporate-action adjustments.
+**News:** BBC technology RSS is live; synthetic articles cover rule tests. Historical issuer excerpts and the expanded 16-event corpus are sourced historical text/paraphrases, not a live feed or full-article benchmark. URLs, dates and mode labels are retained.
 
-Apollo owns semantic interpretation; the backend checks that evidence is a real article substring, not whether a language model interpreted it correctly. That residual risk is measured by interpretation and injection evaluations. Monetary and data-admission checks do not depend on generated prose. HTTP requires a bearer secret, bounds request size and logs metadata rather than credentials or article bodies.
+**Market:** scenario quotes, closes and changing-evidence updates are mocked. Yahoo daily price archives are real historical data for offline replay; retrospective adjustments and missing intraday timestamps limit realism. Live quotes/history are unavailable, so live articles cannot qualify for purchases. Failures never silently fall back to fixtures.
 
-The durable outbox separates a transport acknowledgement from a ledger decision. Delivery errors and missing receipts are retried, bounded to three attempts. A timeout after a committed write is safe because the ledger is idempotent. One worker per outbox is assumed. Restart recovery is supported; distributed worker claiming is deferred.
+**Account and records:** portfolio cash, positions, orders and reviews are fictional SQLite data. Apollo's built-in mock database supplies isolated behavioral stand-ins for native tests; ask for it in the CLI/agent builder. No personal portfolio, customer or employer data is used. Tokens stay in the vault or ignored runtime files.
 
-## Evaluation and tradeoffs
+<!-- pagebreak -->
 
-Local tests cover exact boundaries, concurrent duplicates and different-event exposure races, commit-time staleness, malformed data, authenticated HTTP, feed parsing and outbox state. Native Apollo regression runs 24 three-turn conversations, inspecting writes and sandbox state. Five exploratory conversations intentionally expose unscripted routing limitations. Direct runtime traces and actual SQLite receipts prove the service integration. Three dated issuer excerpts paired with real daily data provide a narrow historical replay, not an unbiased strategy evaluation.
+## Mock schema and seed coverage
 
-Apollo mockdb provides conversation isolation but its documented interface does not establish atomic shared cash reservations. It is therefore used for routing tests; SQLite is the transaction authority. This adds a small hosted component but makes concurrency claims testable. A temporary HTTPS tunnel accelerates development; stable private hosting is required for a durable submission demo.
+SQLite uses integer cents and JSON stored as text. The ledger schema is:
 
-Evidence records source/program hashes, scenario versions, thread IDs, platform/runtime information, writes, model usage, reported cost and latency. Unknown metrics remain null. Runtime latency is separated from CLI/network and evaluation overhead. Failed attempts stay in the improvement log; no evaluation result is overwritten to make a release look green. A private draft is reviewable now; general conversational autonomy and live Events API delivery remain outside the demonstrated release scope.
+| Table | Fields |
+|---|---|
+| events | id (key), payload |
+| accounts | id (key), cash_cents, reserved_cents, positions |
+| decisions / reviews | event_id + ticker (key), receipt |
+| orders | event_id + ticker (key), desk_id, amount_cents, receipt |
+| market_updates | event_id + revision (key), update_id (unique per event), payload |
+| decision_history | sequence (key), receipt_id (unique), event_id, ticker, receipt |
+| outbox (worker DB) | id (key), payload, status, attempts, thread_id, apollo_event_id, error |
 
-Market updates are append-only revisions supplied by a trusted adapter. Apollo receives the revision as refreshable host context and keys its snapshot lookup and action attempt by it. The order uniqueness key remains event/ticker. A newer revision may reopen a dependency-blocked decision, while prior receipts remain in an append-only history. Recovery is demonstrated with a new processing attempt linked to the same event; same-thread closed-action resumption failed and is explicitly outside the demonstrated behavior.
+Event payloads contain desk_id, title/body, source/URL, published_at, mode labels, quote (ticker, price, as_of), closes (date, close), and seed cash/positions. Update payloads retain trusted market revisions. Receipts retain outcome/reason, interpretation/evidence, rule results, timestamps and program version.
+
+Apollo mockdb has **articles** (id, title, body, source, url, published_at, news_mode), **snapshots** (id, event_id, ticker, dependency status/error, rule flags, close_count, sma5/sma20, available_cents, marked_value_cents, exposure_cents, timestamps and mode labels), and **orders/reviews/decisions** (id, receipt_id, event_id, ticker, sentiment, evidence, event_type, program_version, outcome, reason, amount_cents, simulated). These stand-ins test routing, not atomic cash accounting.
+
+The 24 synthetic event records cover acceptance, cash/exposure limits, ambiguity, unsupported/adverse/irrelevant news, stale/future/missing timestamps, untrusted sources, downtrend, missing/invalid market data, duplicate closes, injection and multiple event types. The timeout fixture deliberately fails a market dependency. Native tests use 24 articles and 72 ticker snapshots; local tests add concurrent duplicates and commit/retry cases. Fixtures and setup instructions are in `fixtures/` and `docs/runbook.md`.
+
+## Reliability, evaluation and limits
+
+SQLite `BEGIN IMMEDIATE` and unique event/ticker keys make reservations atomic. The service rechecks constraints at commit; retries return the original receipt. The durable outbox requires a ledger receipt, retries failures up to three times, and assumes one worker. Trusted market revisions can reopen a blocked event through a new processing attempt; same-thread closed-action recovery failed and remains documented.
+
+Evidence includes 68 passing local tests, a 24-case native regression and five additional passing regression scenarios. Failed exploratory conversations remain marked with explanations. Traces retain decisions, tool calls, writes, usage, cost, runtime/client latency and source/program hashes. Four frozen strategy variants used 16 historical events: baseline hypothetical net P&L was +$21.78 earlier and -$24.86 in later validation on $100 trades. RSI, Bollinger and event-specific filters did not improve both periods, so baseline stayed active. Actual historical receipts placed no orders. This small retrospective sample establishes no trading edge.
+
+Real brokerage access/fills, live market feeds and distributed workers were cut to keep the demo small. Events API transport is implemented but not live-verified; CLI delivery is verified. The temporary tunnel needs stable hosting for a durable demo. Generic requests can ask for clarification. Another week would add stable hosting, larger timestamped evaluations and forward paper trading before considering brokerage integration.
+
+**AI assistance:** OpenAI Codex generated and reviewed Python code, Apollo declarations, fixtures, tests and documentation. Apollo's advisor assisted design; native simulated callers/judges assisted evaluation. Raw evidence and failed attempts are retained for review. See `docs/evaluation-results.md`, `docs/experiment-log.md` and `docs/platform-feedback.md` for details.

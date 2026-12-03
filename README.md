@@ -8,7 +8,7 @@ A private Apollo-1 Beta take-home: interpret technology news, apply explicit rul
 
 ## Review in five minutes
 
-1. Read [the short design note](docs/design.md).
+1. Read [the two-page design note](docs/design.pdf) ([Markdown](docs/design.md)).
 2. Follow one [changing-evidence transcript](docs/adaptation-results.md): stale quote blocks → a trusted fresh snapshot arrives → one $100 reservation → retries and overrides add nothing. Recovery uses a new processing attempt linked to the same event; same-thread resumption failed and is documented.
 3. Inspect [Apollo's declarations](ai-news-desk/bundle/src) and [the transactional ledger](desk/ledger.py).
 4. Run the local checks below. No accounts, credentials or network calls are needed for tests.

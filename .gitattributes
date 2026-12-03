@@ -1,4 +1,5 @@
 # Keep raw evidence available while focusing GitHub diffs on authored code.
+*.pdf binary
 evidence/** linguist-generated=true
 evidence/README.md linguist-generated=false
 ai-news-desk/tmp/** linguist-generated=true

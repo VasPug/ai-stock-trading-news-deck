@@ -15,3 +15,5 @@ ai-news-desk/schemas/
 ai-news-desk/AGENTS.md
 ai-news-desk/CLAUDE.md
 ai-news-desk/mockdb-guide.md
+# Retain committed samples; keep future background captures out of review commits.
+evidence/worker/*.json

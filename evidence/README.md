@@ -17,3 +17,5 @@ Raw evidence is intentionally retained, including failures. Start with the summa
 The `ai-news-desk/tmp/` name comes from Apollo's download convention; those files are deliberate review artifacts, not disposable caches. Native sandbox writes prove routing. Separate SQLite and HTTP tests prove transaction behavior. Old run counts, versions and timings remain historical snapshots rather than being rewritten after fixes.
 
 Live worker captures can grow while a local worker is running; repository commits are fixed evidence snapshots. Known credential values are checked before packaging/pushing, but the scan is not a claim of universal secret detection.
+
+Committed worker samples remain versioned. New background `evidence/worker/*.json` captures are ignored by Git; explicitly select a redacted sample with `git add -f` when updating the review evidence.
